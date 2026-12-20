@@ -272,6 +272,14 @@
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   -webkit-font-smoothing: antialiased;
 }
+a.brand,
+span.brand,
+header .brand,
+footer .brand,
+.nav .brand,
+[data-site-header] .brand {
+  background: transparent;
+}
 .brand [hidden]:not([hidden="until-found"]) {
   display: none !important;
 }
