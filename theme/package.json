@@ -1,0 +1,65 @@
+{
+  "name": "@codepawlhq/theme",
+  "version": "0.1.0",
+  "private": false,
+  "license": "MIT",
+  "type": "module",
+  "description": "Shared CodePawl and Crucible design tokens, CSS primitives, vanilla runtime, icon sprite, DESIGN.md, and manifest sync CLI.",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/codepawl/brand.git",
+    "directory": "theme"
+  },
+  "bin": {
+    "codepawl-theme": "./sync-theme.mjs"
+  },
+  "exports": {
+    "./tokens.css": "./tokens.css",
+    "./tokens.json": "./tokens.json",
+    "./tokens.dtcg.json": "./tokens.dtcg.json",
+    "./brand.css": "./brand.css",
+    "./brand.js": {
+      "types": "./brand.d.ts",
+      "import": "./brand.js",
+      "default": "./brand.js"
+    },
+    "./site-shell.css": "./site-shell.css",
+    "./site-shell.js": {
+      "types": "./site-shell.d.ts",
+      "import": "./site-shell.js",
+      "default": "./site-shell.js"
+    },
+    "./icons.svg": "./icons.svg",
+    "./DESIGN.md": "./DESIGN.md",
+    "./components.md": "./components.md",
+    "./assets/*": "./assets/*"
+  },
+  "files": [
+    "tokens.css",
+    "tokens.json",
+    "tokens.dtcg.json",
+    "brand.css",
+    "brand.js",
+    "brand.d.ts",
+    "site-shell.css",
+    "site-shell.js",
+    "site-shell.d.ts",
+    "icons.svg",
+    "DESIGN.md",
+    "components.md",
+    "sync-theme.mjs",
+    "build.mjs",
+    "img",
+    "assets"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "prepack": "node build.mjs",
+    "check": "node check-brand.mjs ../brandkit.html brand.js icons.svg ../CodePawl ../Crucible",
+    "check:fonts": "node check-fonts.mjs ../brandkit.html",
+    "export:lockups": "node export-lockups.mjs"
+  }
+}

@@ -1,0 +1,629 @@
+{
+  "$schema": "https://tr.designtokens.org/format/",
+  "$description": "W3C DTCG 2025.10 export generated from theme/tokens.json for agent-readable design consumption.",
+  "color": {
+    "palette": {
+      "white": {
+        "$type": "color",
+        "$value": "#ffffff",
+        "$description": "Primary light page canvas, dark-mode ink, primary button text on light"
+      },
+      "paper": {
+        "$type": "color",
+        "$value": "#ffffff",
+        "$description": "Alias of pure white canvas for legacy surfaces and light icon tiles"
+      },
+      "ink": {
+        "$type": "color",
+        "$value": "#0d0d0d",
+        "$description": "Primary light-mode text, 2px monochrome icons, dark-mode primary button ink"
+      },
+      "ink-dark": {
+        "$type": "color",
+        "$value": "#111114",
+        "$description": "Primary dark page canvas (#111114)"
+      },
+      "charcoal": {
+        "$type": "color",
+        "$value": "#181818",
+        "$description": "Primary light-mode pill CTA fill (#181818)"
+      },
+      "charcoal-on-dark": {
+        "$type": "color",
+        "$value": "#222226",
+        "$description": "Elevated dark container surface"
+      },
+      "shadow": {
+        "$type": "color",
+        "$value": "#181818",
+        "$description": "Dark mark shade on light"
+      },
+      "shadow-on-dark": {
+        "$type": "color",
+        "$value": "#1c1c20",
+        "$description": "Dark mark shade on dark"
+      },
+      "face-shadow": {
+        "$type": "color",
+        "$value": "#d4d4d8",
+        "$description": "Soft neutral shade inside marks"
+      },
+      "molten": {
+        "$type": "color",
+        "$value": "#fc9132",
+        "$description": "Reserved strictly for 3D render/product glow, never web chrome or buttons"
+      },
+      "molten-deep": {
+        "$type": "color",
+        "$value": "#df5829",
+        "$description": "Reserved strictly for 3D render/product highlights, never web chrome"
+      },
+      "molten-glow": {
+        "$type": "color",
+        "$value": "#ffb25e",
+        "$description": "Motion peak inside 3D/product glow only"
+      }
+    },
+    "semantic": {
+      "bg": {
+        "$type": "color",
+        "$value": "#ffffff",
+        "$extensions": {
+          "com.codepawl.modes": {
+            "light": "#ffffff",
+            "dark": "#111114"
+          }
+        },
+        "$description": "Flat primary page reading canvas; keep achromatic"
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "#ffffff",
+        "$extensions": {
+          "com.codepawl.modes": {
+            "light": "#ffffff",
+            "dark": "#18181c"
+          }
+        },
+        "$description": "Primary card and control container background"
+      },
+      "surface-2": {
+        "$type": "color",
+        "$value": "rgba(13, 13, 13, 0.04)",
+        "$extensions": {
+          "com.codepawl.modes": {
+            "light": "rgba(13, 13, 13, 0.04)",
+            "dark": "rgba(255, 255, 255, 0.05)"
+          }
+        },
+        "$description": "Subtle neutral fill for secondary buttons, chips, and table rows"
+      },
+      "surface-hover": {
+        "$type": "color",
+        "$value": "rgba(13, 13, 13, 0.06)",
+        "$extensions": {
+          "com.codepawl.modes": {
+            "light": "rgba(13, 13, 13, 0.06)",
+            "dark": "rgba(255, 255, 255, 0.09)"
+          }
+        }
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "#0d0d0d",
+        "$extensions": {
+          "com.codepawl.modes": {
+            "light": "#0d0d0d",
+            "dark": "#ffffff"
+          }
+        }
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "rgba(13, 13, 13, 0.60)",
+        "$extensions": {
+          "com.codepawl.modes": {
+            "light": "rgba(13, 13, 13, 0.60)",
+            "dark": "rgba(255, 255, 255, 0.70)"
+          }
+        }
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "rgba(13, 13, 13, 0.44)",
+        "$extensions": {
+          "com.codepawl.modes": {
+            "light": "rgba(13, 13, 13, 0.44)",
+            "dark": "rgba(255, 255, 255, 0.54)"
+          }
+        }
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "#0d0d0d",
+        "$extensions": {
+          "com.codepawl.modes": {
+            "light": "#0d0d0d",
+            "dark": "#ffffff"
+          }
+        }
+      },
+      "action": {
+        "$type": "color",
+        "$value": "#181818",
+        "$extensions": {
+          "com.codepawl.modes": {
+            "light": "#181818",
+            "dark": "#ffffff"
+          }
+        },
+        "$description": "Monochrome primary CTA pill fill only; never use molten orange"
+      },
+      "action-fg": {
+        "$type": "color",
+        "$value": "#ffffff",
+        "$extensions": {
+          "com.codepawl.modes": {
+            "light": "#ffffff",
+            "dark": "#0d0d0d"
+          }
+        },
+        "$description": "High-contrast text and icon color inside primary CTA pills"
+      },
+      "ok": {
+        "$type": "color",
+        "$value": "#2e7d4f",
+        "$extensions": {
+          "com.codepawl.modes": {
+            "light": "#2e7d4f",
+            "dark": "#5fc48a"
+          }
+        }
+      },
+      "warn": {
+        "$type": "color",
+        "$value": "#b26a00",
+        "$extensions": {
+          "com.codepawl.modes": {
+            "light": "#b26a00",
+            "dark": "#f0b34a"
+          }
+        }
+      },
+      "bad": {
+        "$type": "color",
+        "$value": "#c0392b",
+        "$extensions": {
+          "com.codepawl.modes": {
+            "light": "#c0392b",
+            "dark": "#ee7a6c"
+          }
+        }
+      },
+      "line": {
+        "$type": "color",
+        "$value": "rgba(13, 13, 13, 0.10)",
+        "$extensions": {
+          "com.codepawl.modes": {
+            "light": "rgba(13, 13, 13, 0.10)",
+            "dark": "rgba(255, 255, 255, 0.12)"
+          }
+        }
+      },
+      "layer-charcoal": {
+        "$type": "color",
+        "$value": "#111114",
+        "$extensions": {
+          "com.codepawl.modes": {
+            "light": "#111114",
+            "dark": "#111114"
+          }
+        }
+      },
+      "code-active-line": {
+        "$type": "color",
+        "$value": "rgba(13, 13, 13, 0.05)",
+        "$extensions": {
+          "com.codepawl.modes": {
+            "light": "rgba(13, 13, 13, 0.05)",
+            "dark": "rgba(255, 255, 255, 0.06)"
+          }
+        },
+        "$description": "Highlight active code lines without dimming neighbor lines"
+      },
+      "glass-bg": {
+        "$type": "color",
+        "$value": "rgba(255, 255, 255, 0.72)",
+        "$extensions": {
+          "com.codepawl.modes": {
+            "light": "rgba(255, 255, 255, 0.72)",
+            "dark": "rgba(24, 24, 28, 0.66)"
+          }
+        },
+        "$description": "Floating Liquid Glass overlay surface strictly over media or viewports"
+      },
+      "glass-border": {
+        "$type": "color",
+        "$value": "rgba(255, 255, 255, 0.85)",
+        "$extensions": {
+          "com.codepawl.modes": {
+            "light": "rgba(255, 255, 255, 0.85)",
+            "dark": "rgba(255, 255, 255, 0.16)"
+          }
+        }
+      },
+      "glass-ring": {
+        "$type": "color",
+        "$value": "rgba(13, 13, 13, 0.08)",
+        "$extensions": {
+          "com.codepawl.modes": {
+            "light": "rgba(13, 13, 13, 0.08)",
+            "dark": "rgba(0, 0, 0, 0.36)"
+          }
+        }
+      },
+      "glass-shadow": {
+        "$type": "shadow",
+        "$value": "0 8px 28px rgba(13, 13, 13, 0.08)",
+        "$extensions": {
+          "com.codepawl.modes": {
+            "light": "0 8px 28px rgba(13, 13, 13, 0.08)",
+            "dark": "0 12px 32px rgba(0, 0, 0, 0.38)"
+          }
+        }
+      },
+      "glass-blur": {
+        "$type": "dimension",
+        "$value": "14px",
+        "$extensions": {
+          "com.codepawl.modes": {
+            "light": "14px",
+            "dark": "14px"
+          }
+        },
+        "$description": "Maximum backdrop blur cap; never exceed 18px"
+      },
+      "info": {
+        "$type": "color",
+        "$value": "#1d63b8",
+        "$extensions": {
+          "com.codepawl.modes": {
+            "light": "#1d63b8",
+            "dark": "#6cb2ff"
+          }
+        }
+      },
+      "code-bg": {
+        "$type": "color",
+        "$value": "#f6f6f8",
+        "$extensions": {
+          "com.codepawl.modes": {
+            "light": "#f6f6f8",
+            "dark": "#17161a"
+          }
+        }
+      },
+      "syn-comment": {
+        "$type": "color",
+        "$value": "#6e6e77",
+        "$extensions": {
+          "com.codepawl.modes": {
+            "light": "#6e6e77",
+            "dark": "#8a8a96"
+          }
+        }
+      },
+      "syn-keyword": {
+        "$type": "color",
+        "$value": "#9b3b1e",
+        "$extensions": {
+          "com.codepawl.modes": {
+            "light": "#9b3b1e",
+            "dark": "#ff8f6b"
+          }
+        }
+      },
+      "syn-string": {
+        "$type": "color",
+        "$value": "#236b43",
+        "$extensions": {
+          "com.codepawl.modes": {
+            "light": "#236b43",
+            "dark": "#6ad196"
+          }
+        }
+      },
+      "syn-fn": {
+        "$type": "color",
+        "$value": "#1d5fa8",
+        "$extensions": {
+          "com.codepawl.modes": {
+            "light": "#1d5fa8",
+            "dark": "#7ab8ff"
+          }
+        }
+      },
+      "syn-number": {
+        "$type": "color",
+        "$value": "#a85a00",
+        "$extensions": {
+          "com.codepawl.modes": {
+            "light": "#a85a00",
+            "dark": "#f3b859"
+          }
+        }
+      },
+      "syn-prop": {
+        "$type": "color",
+        "$value": "#4f46a5",
+        "$extensions": {
+          "com.codepawl.modes": {
+            "light": "#4f46a5",
+            "dark": "#c4b5fd"
+          }
+        }
+      },
+      "syn-punct": {
+        "$type": "color",
+        "$value": "#6e6e77",
+        "$extensions": {
+          "com.codepawl.modes": {
+            "light": "#6e6e77",
+            "dark": "#9b9ba8"
+          }
+        }
+      },
+      "axis-x": {
+        "$type": "color",
+        "$value": "#d64545",
+        "$extensions": {
+          "com.codepawl.modes": {
+            "light": "#d64545",
+            "dark": "#f06565"
+          }
+        }
+      },
+      "axis-y": {
+        "$type": "color",
+        "$value": "#2e8b57",
+        "$extensions": {
+          "com.codepawl.modes": {
+            "light": "#2e8b57",
+            "dark": "#5fc48a"
+          }
+        }
+      },
+      "axis-z": {
+        "$type": "color",
+        "$value": "#2b6fd6",
+        "$extensions": {
+          "com.codepawl.modes": {
+            "light": "#2b6fd6",
+            "dark": "#63a4ff"
+          }
+        }
+      },
+      "viewport-select": {
+        "$type": "color",
+        "$value": "#fc9132",
+        "$extensions": {
+          "com.codepawl.modes": {
+            "light": "#fc9132",
+            "dark": "#fc9132"
+          }
+        },
+        "$description": "Reserved strictly for 3D viewport selection and timeline playhead"
+      },
+      "glow-core": {
+        "$type": "color",
+        "$value": "rgba(255, 255, 255, 0.72)",
+        "$extensions": {
+          "com.codepawl.modes": {
+            "light": "rgba(255, 255, 255, 0.72)",
+            "dark": "rgba(255, 255, 255, 0.16)"
+          }
+        }
+      },
+      "glow-warm": {
+        "$type": "color",
+        "$value": "rgba(252, 198, 152, 0.24)",
+        "$extensions": {
+          "com.codepawl.modes": {
+            "light": "rgba(252, 198, 152, 0.24)",
+            "dark": "rgba(252, 165, 108, 0.14)"
+          }
+        }
+      },
+      "glow-cool": {
+        "$type": "color",
+        "$value": "rgba(186, 212, 248, 0.26)",
+        "$extensions": {
+          "com.codepawl.modes": {
+            "light": "rgba(186, 212, 248, 0.26)",
+            "dark": "rgba(148, 188, 255, 0.14)"
+          }
+        }
+      },
+      "glow-edge": {
+        "$type": "color",
+        "$value": "rgba(13, 13, 13, 0.18)",
+        "$extensions": {
+          "com.codepawl.modes": {
+            "light": "rgba(13, 13, 13, 0.18)",
+            "dark": "rgba(255, 255, 255, 0.26)"
+          }
+        }
+      },
+      "ambient-blush-peach": {
+        "$type": "color",
+        "$value": "rgba(255, 176, 150, 0.46)",
+        "$extensions": {
+          "com.codepawl.modes": {
+            "light": "rgba(255, 176, 150, 0.46)",
+            "dark": "rgba(150, 84, 84, 0.26)"
+          }
+        }
+      },
+      "ambient-ice-periwinkle": {
+        "$type": "color",
+        "$value": "rgba(158, 180, 255, 0.46)",
+        "$extensions": {
+          "com.codepawl.modes": {
+            "light": "rgba(158, 180, 255, 0.46)",
+            "dark": "rgba(86, 100, 170, 0.28)"
+          }
+        }
+      },
+      "ambient-celadon-mint": {
+        "$type": "color",
+        "$value": "rgba(150, 226, 190, 0.42)",
+        "$extensions": {
+          "com.codepawl.modes": {
+            "light": "rgba(150, 226, 190, 0.42)",
+            "dark": "rgba(70, 130, 110, 0.24)"
+          }
+        }
+      },
+      "ambient-wisteria-lilac": {
+        "$type": "color",
+        "$value": "rgba(200, 170, 248, 0.42)",
+        "$extensions": {
+          "com.codepawl.modes": {
+            "light": "rgba(200, 170, 248, 0.42)",
+            "dark": "rgba(120, 92, 170, 0.26)"
+          }
+        }
+      },
+      "ambient-warm-champagne": {
+        "$type": "color",
+        "$value": "rgba(250, 218, 156, 0.48)",
+        "$extensions": {
+          "com.codepawl.modes": {
+            "light": "rgba(250, 218, 156, 0.48)",
+            "dark": "rgba(150, 120, 70, 0.22)"
+          }
+        }
+      }
+    }
+  },
+  "dimension": {
+    "radius": {
+      "radius-media": {
+        "$type": "dimension",
+        "$value": "6px"
+      },
+      "radius-plate": {
+        "$type": "dimension",
+        "$value": "16px"
+      },
+      "radius-card": {
+        "$type": "dimension",
+        "$value": "12px"
+      },
+      "radius-chip": {
+        "$type": "dimension",
+        "$value": "6px"
+      },
+      "radius-pill": {
+        "$type": "dimension",
+        "$value": "999px"
+      },
+      "radius-control": {
+        "$type": "dimension",
+        "$value": "8px"
+      }
+    },
+    "space": {
+      "space-1": {
+        "$type": "dimension",
+        "$value": "4px"
+      },
+      "space-2": {
+        "$type": "dimension",
+        "$value": "8px"
+      },
+      "space-3": {
+        "$type": "dimension",
+        "$value": "12px"
+      },
+      "space-4": {
+        "$type": "dimension",
+        "$value": "16px"
+      },
+      "space-5": {
+        "$type": "dimension",
+        "$value": "24px"
+      },
+      "space-6": {
+        "$type": "dimension",
+        "$value": "32px"
+      },
+      "space-7": {
+        "$type": "dimension",
+        "$value": "48px"
+      },
+      "space-8": {
+        "$type": "dimension",
+        "$value": "72px"
+      }
+    }
+  },
+  "duration": {
+    "fast": {
+      "$type": "duration",
+      "$value": "120ms"
+    },
+    "base": {
+      "$type": "duration",
+      "$value": "180ms"
+    },
+    "overlay": {
+      "$type": "duration",
+      "$value": "220ms"
+    },
+    "slow": {
+      "$type": "duration",
+      "$value": "320ms"
+    }
+  },
+  "cubicBezier": {
+    "ease": {
+      "$type": "cubicBezier",
+      "$value": "cubic-bezier(0.22, 1, 0.36, 1)"
+    },
+    "easeOut": {
+      "$type": "cubicBezier",
+      "$value": "cubic-bezier(0.23, 1, 0.32, 1)"
+    },
+    "easeInOut": {
+      "$type": "cubicBezier",
+      "$value": "cubic-bezier(0.77, 0, 0.175, 1)"
+    },
+    "easeSpring": {
+      "$type": "cubicBezier",
+      "$value": "cubic-bezier(0.34, 1.24, 0.64, 1)"
+    }
+  },
+  "typography": {
+    "wordmark": {
+      "$type": "fontFamily",
+      "$value": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+      "$description": "Logo wordmarks only"
+    },
+    "display": {
+      "$type": "fontFamily",
+      "$value": "\"Inter\", system-ui, sans-serif",
+      "$description": "Unified Inter neo-grotesque display with optical sizing"
+    },
+    "text": {
+      "$type": "fontFamily",
+      "$value": "\"Inter\", system-ui, sans-serif",
+      "$description": "Body and UI text with cv02/cv03/cv04/cv11"
+    },
+    "mono": {
+      "$type": "fontFamily",
+      "$value": "\"JetBrains Mono\", ui-monospace, monospace",
+      "$description": "Code, CLI, and 3D numeric coordinates"
+    }
+  }
+}

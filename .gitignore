@@ -1,0 +1,10 @@
+node_modules/
+packages/*/dist/
+theme/assets/
+Crucible/XOA-DI-*/
+CodePawl/x/
+CodePawl/linkedin/
+CodePawl/youtube/
+CodePawl/social-bios.md
+*.tgz
+.DS_Store

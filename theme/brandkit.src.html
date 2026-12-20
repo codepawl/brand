@@ -1,0 +1,2198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CodePawl Brand Kit</title>
+<link rel="icon" href="CodePawl/codepawl-favicon.svg" type="image/svg+xml">
+<meta name="claude:viewport-fit-sides" content="cover">
+<!--brand:fonts-->
+<!--brand:fonts ja-->
+<!--brand:fonts ko-->
+<!--brand:fonts zh-->
+<!--brand:css-->
+<style>
+/* Kit page layout only. Brand values all come from brand.css above. */
+html { scroll-behavior: smooth; }
+body { margin: 0; }
+code { font-family: var(--font-mono); }
+.page { max-width: 1120px; margin: 0 auto; padding: 20px max(16px, env(safe-area-inset-right, 0px)) 96px max(16px, env(safe-area-inset-left, 0px)); display: grid; grid-template-columns: minmax(0, 1fr); gap: 120px; }
+section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; min-width: 0; scroll-margin-top: 24px; }
+h2 { font-size: 22px; }
+.kit-title { font-size: clamp(44px, 7vw, 84px); letter-spacing: -0.04em; margin-top: 24px; }
+.chrome { user-select: none; }
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.top .brand-lockup { font-size: 22px; }
+.top-kit { font: 500 15px var(--font-text); color: var(--muted); margin-left: 10px; }
+.top-left { display: flex; align-items: center; }
+.top-nav { display: flex; align-items: center; gap: 2px; flex-wrap: wrap; }
+.top-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.top-actions { display: inline-flex; align-items: center; gap: 6px; }
+.top-nav a { color: var(--muted); text-decoration: none; font: 500 14px var(--font-text); padding: 8px 10px; border-radius: 999px; }
+.top-nav a:hover { color: var(--fg); background: var(--surface-2); }
+.theme-toggle { min-height: 36px; padding: 0 10px; }
+.cmdk-trigger { min-height: 32px; padding: 0 7px 0 12px; gap: 10px; font-weight: 400; color: var(--muted); }
+.cmdk-trigger:hover { color: var(--fg); }
+.theme-toggle svg { width: 18px; height: 18px; }
+.theme-toggle .moon { display: none; }
+:root[data-theme="dark"] .theme-toggle .moon { display: block; }
+:root[data-theme="dark"] .theme-toggle .sun { display: none; }
+
+.hero { gap: 16px; grid-template-columns: 1fr 1fr; margin-top: -72px; }
+.hero .kit-title { grid-column: 1 / -1; margin-bottom: 24px; }
+.stage { border-radius: var(--radius-plate); padding: 72px 32px 56px; display: grid; justify-items: center; gap: 24px; min-width: 0; }
+.stage.brand-on-paper,
+.stage.brand-on-ink { box-shadow: inset 0 0 0 1px var(--line); }
+.stage .brand-mark { width: 48px; }
+.stage-word { font-size: 40px; }
+
+.bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+.tile { border-radius: var(--radius-plate); padding: 32px; min-width: 0; display: grid; place-items: center; position: relative; }
+.tile:where(:not(.brand-on-ink, .brand-on-paper)) { background: var(--surface); }
+.tile.brand-on-paper { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--shadow) 9%, transparent); }
+.tile.brand-on-ink { box-shadow: inset 0 0 0 1px var(--line); }
+.span-7 { grid-column: span 7; } .span-5 { grid-column: span 5; } .span-6 { grid-column: span 6; } .span-2 { grid-column: span 2; }
+.lockup-pair { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 20px 48px; }
+.lockup-pair .brand-lockup { font-size: clamp(28px, 3.6vw, 44px); }
+.tile-tag { justify-self: start; align-self: start; margin: -12px 0 12px -8px; font: 500 12px var(--font-text); opacity: 0.55; }
+
+.clear-space { --unit: 44px; position: relative; padding: var(--unit); border-radius: 18px; border: 1.5px dashed color-mix(in srgb, var(--fg) 35%, transparent); }
+.clear-space .brand-mark { width: 72px; }
+.clear-space i { position: absolute; font: 600 12px var(--font-mono); font-style: normal; color: var(--accent); }
+.clear-space .x-top { left: 50%; top: calc(var(--unit) / 2 - 8px); transform: translateX(-50%); }
+.clear-space .x-left { left: calc(var(--unit) / 2 - 4px); top: 50%; transform: translateY(-50%); }
+.clear-space .x-bar { position: absolute; left: 50%; bottom: calc(var(--unit) + 30px); width: var(--unit); height: 0; transform: translateX(-50%); }
+
+.icon-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: 18px 22px; }
+.icon-size { margin: 0; display: grid; justify-items: center; gap: 8px; }
+.icon-size figcaption { font: 500 12px var(--font-mono); color: var(--muted); }
+.ink-tile { aspect-ratio: 1; padding: 18%; }
+.ink-tile .brand-mark { width: 100%; }
+.ink-tile.brand-ink-black { background: var(--white); box-shadow: inset 0 0 0 1px var(--line); }
+.ink-tile.brand-ink-white { background: var(--ink-dark); box-shadow: inset 0 0 0 1px var(--line); }
+.ink-tile.brand-ink-soft { background: var(--surface-2); --mark-body: var(--fg); }
+
+.share { display: flex; height: 96px; border-radius: var(--radius-plate); overflow: hidden; box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--fg) 14%, transparent); }
+.share button { all: unset; cursor: pointer; flex: var(--share) 1 0; min-width: 10px; position: relative; }
+.share button:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
+.swatches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.swatches-compact { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.swatch-group-label { font: 500 13px/1.2 var(--font-text); color: var(--muted); margin-top: 6px; }
+.swatch { all: unset; cursor: pointer; user-select: none; border-radius: var(--radius-card); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); padding: 12px; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 2px 12px; align-items: center; transition: box-shadow var(--duration-slow) var(--ease), transform var(--duration-slow) var(--ease); }
+@media (hover: hover) and (pointer: fine) {
+  .swatch:hover { transition-duration: var(--duration-fast); transform: translateY(-1px); box-shadow: inset 0 0 0 1px var(--glow-edge); }
+}
+.swatches-compact .swatch { grid-template-columns: 32px minmax(0, 1fr); padding: 10px 12px; gap: 2px 10px; }
+.swatches-compact .swatch-dot { width: 32px; height: 32px; }
+.swatch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.swatch-dot { grid-row: span 2; width: 44px; height: 44px; border-radius: 50%; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 12%, transparent); }
+.swatch-name { font-weight: 600; align-self: end; }
+.swatch-hex { font: 500 13px var(--font-mono); color: var(--muted); align-self: start; }
+.pairs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.pair { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--fg) 10%, transparent); border-radius: var(--radius-card); padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pair-sample { font: var(--font-display-weight) 34px/1 var(--font-display); }
+.pair-ratio { display: inline-flex; align-items: center; gap: 6px; font: 600 13px var(--font-mono); }
+.pair-ratio svg { width: 18px; height: 18px; }
+
+.type-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 16px; }
+.type-big { font-size: clamp(44px, 7vw, 84px); line-height: 1; }
+.type-tile { place-items: start; align-content: space-between; gap: 28px; }
+.type-name { font: 500 13px var(--font-text); color: var(--muted); }
+.languages { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.language { border-radius: var(--radius-card); background: var(--surface); padding: 16px 18px; display: grid; gap: 10px; justify-items: start; align-content: start; }
+.language .brand-display { font-size: 22px; }
+.language-fonts { font: 500 12px var(--font-text); color: var(--muted); }
+.ladder { display: grid; gap: 10px; width: 100%; }
+.ladder div { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.ladder span:last-child { font: 500 12px var(--font-mono); color: var(--muted); flex: none; }
+
+.ui-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.ui-demo.brand { background: var(--surface); }
+.ui-demo { border-radius: var(--radius-plate); padding: 28px; display: grid; gap: 20px; align-content: start; }
+.ui-demo .brand-lockup { font-size: 20px; }
+.ui-demo h3 { font-size: 32px; }
+.ui-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.ui-card { display: grid; gap: 12px; }
+.ui-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.kit-spec-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.kit-spec { border-radius: var(--radius-card); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); padding: 20px; display: grid; gap: 8px; align-content: start; }
+.kit-spec b { font: 600 15px var(--font-display); }
+.kit-spec p { margin: 0; font-size: 14px; color: var(--muted); }
+.charcoal-strip { border-radius: var(--radius-card); box-shadow: inset 0 0 0 1px var(--line); padding: 18px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+
+.comp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.comp-card { border-radius: var(--radius-plate); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); padding: 22px; display: grid; gap: 16px; align-content: start; min-width: 0; }
+.comp-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.comp-head b { font: 600 15px var(--font-display); }
+.comp-head span { font: 400 12px var(--font-mono); color: var(--muted); }
+.comp-rows { display: grid; gap: 12px; min-width: 0; }
+.comp-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; min-width: 0; }
+.comp-range-row { display: grid; gap: 6px; min-width: 0; }
+.comp-range-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; }
+.comp-range-head span { font-family: var(--font-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.comp-tab-panel { padding: 12px 14px; border-radius: var(--radius-control); background: var(--surface-2); font-size: 13px; color: var(--muted); min-width: 0; transition: opacity var(--duration-base) var(--ease-out), transform var(--duration-base) var(--ease-out); }
+.comp-tab-panel.is-switching { opacity: 0; transform: translateY(4px); }
+.icon-showcase { display: grid; gap: 12px; }
+.icon-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.icon-strip span { font: 500 12px var(--font-mono); color: var(--muted); min-width: 44px; }
+.icon-strip svg { display: block; color: var(--fg); flex: none; }
+.icon-strip.s16 svg { width: 16px; height: 16px; }
+.icon-strip.s24 svg { width: 24px; height: 24px; }
+.interactive-sample { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; }
+.interactive-sample strong { display: block; font: 600 14px/1.3 var(--font-display); }
+.interactive-sample span { font: 400 13px/1.35 var(--font-text); color: var(--muted); }
+
+.glass-stage { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.glass-scene { position: relative; aspect-ratio: 16 / 10; border-radius: var(--radius-plate); overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); display: flex; flex-direction: column; justify-content: space-between; padding: 16px; }
+.glass-scene > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+.glass-hud { position: relative; z-index: 1; border-radius: var(--radius-pill); padding: 8px 10px 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--fg); }
+.glass-hud-dock { position: relative; z-index: 1; align-self: flex-start; border-radius: var(--radius-pill); padding: 6px; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--fg); }
+.glass-hud-title { font: 500 13px/1.2 var(--font-text); }
+.glass-hud-meta { font: 500 12px/1 var(--font-mono); color: var(--muted); }
+
+.topics-stack { display: grid; gap: 16px; }
+.topics-wide { display: grid; grid-template-columns: 1.78fr 1fr; gap: 16px; }
+.topics-pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.topics-flip { display: grid; grid-template-columns: 0.8fr 1.6fr; gap: 16px; }
+.topic { border-radius: var(--radius-plate); padding: 20px; display: grid; grid-template-rows: auto 1fr auto; gap: 16px; align-items: start; container-type: inline-size; }
+.topic.brand-on-paper,
+.topic.brand-on-charcoal { box-shadow: inset 0 0 0 1px var(--line); }
+.topic-media { position: relative; display: block; }
+.topic-badge { position: absolute; left: 10px; top: 10px; z-index: 1; padding: 5px 10px; border-radius: var(--radius-pill); font: 500 12px/1 var(--font-mono); color: var(--fg); pointer-events: none; }
+.frame-21x9 { aspect-ratio: 21 / 9; }
+.frame-16x9 { aspect-ratio: 16 / 9; }
+.frame-16x10 { aspect-ratio: 16 / 10; }
+.frame-4x5 { aspect-ratio: 4 / 5; }
+.frame-1x1 { aspect-ratio: 1 / 1; }
+.topic.brand-on-ink .brand-frame { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12); }
+.topic-title { font: var(--font-display-weight) 22px/1.15 var(--font-display); letter-spacing: var(--font-display-tracking); display: flex; align-items: center; gap: 10px; }
+.topic-foot { display: flex; align-items: center; gap: 8px; }
+.topic-foot .brand-mark { width: 17px; }
+.topic-foot span { font: 700 17px/1 var(--font-wordmark); }
+.layer-legend { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.legend { border-radius: var(--radius-card); background: var(--surface); padding: 18px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.legend b { font: 600 15px var(--font-text); margin-right: 6px; display: inline-flex; align-items: center; gap: 8px; }
+.legend b svg { width: 18px; height: 18px; }
+.dots { display: inline-flex; }
+.dots i { width: 14px; height: 14px; border-radius: 50%; margin-left: -4px; box-shadow: 0 0 0 1.5px var(--surface-2); }
+
+.motion-stage { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; }
+.motion-plate { border-radius: var(--radius-plate); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); padding: 22px; display: grid; gap: 16px; align-content: start; min-width: 0; }
+.curve-list { display: grid; gap: 10px; }
+.curve-row { box-sizing: border-box; width: 100%; border: 0; padding: 10px 12px; border-radius: var(--radius-control); background: var(--surface-2); display: grid; gap: 8px; cursor: pointer; text-align: left; color: inherit; font: inherit; transition: box-shadow var(--duration-fast) var(--ease-out); }
+.curve-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .curve-row:hover { box-shadow: inset 0 0 0 1px var(--line-accent); }
+}
+.curve-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; min-width: 0; }
+.curve-left { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
+.curve-svg { width: 28px; height: 18px; color: var(--fg); flex: none; }
+.curve-token { font: 500 12px/1 var(--font-mono); color: var(--muted); flex: none; }
+.curve-track { position: relative; height: 6px; border-radius: var(--radius-pill); background: var(--surface-hover); overflow: hidden; }
+.curve-puck { position: absolute; left: 0; top: 0; bottom: 0; width: 42px; border-radius: var(--radius-pill); background: var(--fg); transform: translateX(0); will-change: transform; }
+.stagger-list { display: grid; gap: 8px; }
+.stagger-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: var(--radius-control); background: var(--surface-2); font-size: 13px; transition: transform var(--duration-overlay) var(--ease-out), opacity var(--duration-overlay) var(--ease-out); }
+.stagger-item.is-reset { opacity: 0; transform: translateY(8px); transition: none; }
+.motion-marks-bar { border-radius: var(--radius-card); padding: 16px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.motion-marks-pair { display: flex; align-items: center; gap: 20px; }
+.motion-marks-pair .brand-mark { width: 32px; }
+.motion-marks-bar .brand-chip { background: color-mix(in srgb, var(--paper) 12%, transparent); color: var(--paper); font-family: var(--font-mono); }
+.motion-button-icon { width: 15px; height: 15px; }
+.curve-toggle[aria-pressed="true"] { background: var(--action); color: var(--action-fg); }
+.sheen-pad { border-radius: var(--radius-card); padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; gap: 14px; cursor: pointer; min-width: 0; }
+.sheen-pad-copy { display: grid; gap: 3px; min-width: 0; }
+.sheen-pad-copy strong { font: 600 14px/1.3 var(--font-display); }
+.sheen-pad-copy span { font: 400 12.5px/1.4 var(--font-text); color: var(--muted); }
+
+.dev-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 16px; min-width: 0; }
+.agent-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; min-width: 0; }
+.director-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 16px; min-width: 0; }
+.empty-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; min-width: 0; }
+.composer-stage { display: grid; gap: 12px; align-content: space-between; min-width: 0; }
+.cmdk-trigger { min-height: 34px; padding: 0 10px; gap: 8px; }
+.inspector-density-active { box-shadow: inset 0 0 0 1px var(--line-accent); }
+.optical-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; min-width: 0; }
+.fluted-stage { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius-card); overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); display: flex; flex-direction: column; justify-content: space-between; padding: 14px; min-width: 0; cursor: ew-resize; touch-action: none; --split: 52%; user-select: none; }
+.fluted-stage > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; pointer-events: none; }
+.fluted-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2; background: linear-gradient(180deg, transparent 36%, color-mix(in srgb, var(--ink-dark) 84%, transparent) 100%); }
+.fluted-top-tags { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 8px; pointer-events: none; }
+.fluted-tag { padding: 5px 10px; border-radius: var(--radius-pill); font: 500 11.5px/1 var(--font-mono); color: var(--fg); }
+.fluted-stage-copy { position: relative; z-index: 3; display: grid; gap: 4px; max-width: 92%; pointer-events: none; }
+.fluted-stage-copy h3 { margin: 0; font: var(--font-display-weight) clamp(22px, 2.6vw, 30px)/1.08 var(--font-display); letter-spacing: var(--font-display-tracking); }
+.fluted-stage-copy span { font: 400 13px/1.35 var(--font-text); color: var(--muted); }
+.ticker-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; min-width: 0; }
+.scroll-log { max-height: 118px; overflow-y: auto; border-radius: var(--radius-control); background: var(--code-bg); box-shadow: inset 0 0 0 1px var(--line); padding: 10px 12px; display: grid; gap: 6px; font: 400 12px/1.45 var(--font-mono); color: var(--muted); }
+.micro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; min-width: 0; }
+.micro-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.ring-stage { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: var(--radius-control); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); justify-content: space-between; flex-wrap: wrap; }
+.ring-meta { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.ring-copy { display: grid; gap: 2px; }
+.ring-copy strong { font: 600 13.5px/1.3 var(--font-display); }
+.ring-copy span { font: 400 12.5px/1.35 var(--font-text); color: var(--muted); }
+.blur-sample { padding: 14px 16px; border-radius: var(--radius-control); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); display: grid; gap: 6px; }
+.blur-sample h4 { margin: 0; font: var(--font-display-weight) 18px/1.2 var(--font-display); letter-spacing: var(--font-display-tracking); }
+.blur-sample p { margin: 0; font: 400 13px/1.45 var(--font-text); color: var(--muted); }
+.rule-id { font: 500 11px/1.2 var(--font-mono); color: var(--subtle); }
+.usage-head-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.usage-matrix { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; min-width: 0; }
+.usage-rule { border-radius: var(--radius-card); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); padding: 16px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.usage-rule-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.usage-rule-id { font: 600 12.5px/1.2 var(--font-mono); color: var(--fg); }
+.usage-lines { display: grid; gap: 6px; font: 400 13px/1.45 var(--font-text); }
+.usage-line { display: flex; align-items: flex-start; gap: 8px; color: var(--muted); }
+.usage-line svg { width: 15px; height: 15px; flex: none; margin-top: 2px; }
+.usage-line.is-do svg { color: var(--ok); }
+.usage-line.is-dont svg { color: var(--bad); }
+.usage-line strong { color: var(--fg); font-weight: 500; }
+.usage-pipeline { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; max-width: 100%; }
+.usage-pipeline .brand-code { width: 100%; box-sizing: border-box; align-items: flex-start; }
+.usage-pipeline .brand-code code { white-space: normal; overflow-wrap: anywhere; overflow: visible; text-overflow: clip; line-height: 1.5; padding: 2px 0; }
+.studio-demo { display: grid; grid-template-columns: 1.55fr 1fr; gap: 16px; min-width: 0; }
+.viewport-box { position: relative; aspect-ratio: 16 / 10; border-radius: var(--radius-plate); overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); display: flex; flex-direction: column; justify-content: space-between; padding: 16px; min-width: 0; }
+.viewport-box > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+.viewport-top { position: relative; z-index: 1; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.axis-gizmo { width: 58px; height: 58px; border-radius: var(--radius-pill); display: grid; place-items: center; flex: none; }
+.axis-gizmo svg { width: 42px; height: 42px; display: block; }
+.viewport-toolbar { position: relative; z-index: 1; align-self: center; border-radius: var(--radius-pill); padding: 4px; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.inspector-box { border-radius: var(--radius-plate); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); padding: 20px; display: grid; gap: 14px; align-content: start; min-width: 0; }
+.timeline-bar { position: relative; height: 28px; border-radius: var(--radius-control); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); display: flex; align-items: center; padding: 0 12px; }
+.timeline-keys { position: relative; flex: 1; height: 4px; border-radius: var(--radius-pill); background: var(--surface-hover); }
+.timeline-key { position: absolute; top: 50%; width: 7px; height: 7px; border-radius: 2px; background: var(--muted); transform: translate(-50%, -50%) rotate(45deg); pointer-events: none; }
+.timeline-head { position: absolute; top: -6px; width: 2px; height: 16px; border-radius: 1px; background: var(--viewport-select); transform: translateX(-50%); pointer-events: none; }
+
+.rules { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.rule { border-radius: var(--radius-card); background: var(--surface); padding: 12px 12px 14px; display: grid; gap: 12px; }
+.rule-stage { aspect-ratio: 1; border-radius: 14px; display: grid; place-items: center; overflow: hidden; background: var(--white); --mark-body: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.rule-stage .brand-mark { width: 46%; }
+.rule-stage.on-ink { background: var(--ink-dark); --mark-body: var(--white); box-shadow: inset 0 0 0 1px var(--line); }
+.rule-stage.on-molten { background: var(--molten); --mark-body: var(--ink); box-shadow: none; }
+.rule-stage.stretched .brand-mark { transform: scale(1.45, 0.8); }
+.rule-stage.keyline .brand-mark { filter: drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff); }
+.rule-stage .paw { width: 56%; height: auto; fill: var(--charcoal); }
+.rule .brand-status { font-size: 13px; }
+
+.files { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+.file-group { border-radius: var(--radius-plate); background: var(--surface); padding: 22px; display: grid; gap: 14px; align-content: start; }
+.file-group .brand-lockup { font-size: 20px; }
+.file-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.file-list a { text-decoration: none; }
+.file-list a:hover { background: color-mix(in srgb, var(--fg) 14%, var(--surface-2)); }
+.file-list svg { width: 14px; height: 14px; opacity: 0.6; }
+
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 60; background: var(--fg); color: var(--bg); padding: 8px 14px; border-radius: 999px; font: 500 13px var(--font-text); opacity: 0; pointer-events: none; transform: translate(-50%, 8px) scale(0.96); transition: opacity var(--duration-overlay) var(--ease-out), transform var(--duration-overlay) var(--ease-out); }
+.toast[data-open="true"] { opacity: 1; transform: translate(-50%, 0) scale(1); }
+
+@media (max-width: 860px) {
+  .page { gap: 64px; }
+  .hero, .type-grid, .ui-grid, .comp-grid, .empty-grid, .glass-stage, .dev-grid, .agent-grid, .director-grid, .optical-grid, .micro-grid, .ticker-grid, .usage-matrix, .studio-demo, .motion-stage, .layer-legend, .files, .kit-spec-grid { grid-template-columns: 1fr; }
+  .hero { margin-top: -40px; }
+  .span-7, .span-5, .span-6 { grid-column: span 12; }
+  .span-2 { grid-column: span 4; }
+  .swatches, .swatches-compact, .pairs, .languages { grid-template-columns: 1fr 1fr; }
+  .language:last-child { grid-column: 1 / -1; }
+  .language .brand-display { word-break: keep-all; }
+  .topics-wide, .topics-pairs, .topics-flip, .comp-controls { grid-template-columns: 1fr; }
+  .rules { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .top-nav a { display: none; }
+  .tile { padding: 28px 20px; }
+}
+@media (max-width: 420px) {
+  .rules { grid-template-columns: 1fr 1fr; }
+  .swatch { grid-template-columns: 36px minmax(0, 1fr); }
+  .swatch-dot { width: 36px; height: 36px; }
+}
+</style>
+</head>
+<body class="brand">
+<!--brand:sprite-->
+<!--brand:icons-->
+
+<main class="page">
+  <header class="top chrome">
+    <div class="top-left"><span class="brand-lockup"><!--brand:mark codepawl--><span class="brand-wordmark">codepawl</span></span><span class="top-kit">Brand Kit</span></div>
+    <div class="top-right">
+      <nav class="top-nav" aria-label="Sections">
+        <a href="#logo">Logo</a><a href="#mau">Colors</a><a href="#chu">Type</a><a href="#giao-dien">Interface</a><a href="#code-docs-3d">Code &amp; 3D</a><a href="#chu-de">Themes</a><a href="#chuyen-dong">Motion</a><a href="#cach-dung">Usage</a><a href="#file">Files</a>
+      </nav>
+      <div class="top-actions">
+        <button class="brand-button secondary sm cmdk-trigger" type="button" data-cmdk-open="brand-cmdk" aria-label="Open command palette">
+          <span>Search</span>
+          <span class="brand-shortcut-keys"><kbd class="brand-kbd" data-mod-key>Ctrl</kbd><kbd class="brand-kbd">K</kbd></span>
+        </button>
+        <button class="brand-button quiet theme-toggle" type="button" id="theme-toggle" aria-label="Toggle light or dark theme">
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" aria-label="Brand marks">
+    <h1 class="kit-title">Brand kit</h1>
+    <div class="stage brand-on-paper">
+      <!--brand:mark codepawl inline brand-animate-->
+      <span class="brand-wordmark stage-word">codepawl</span>
+    </div>
+    <div class="stage brand-on-ink">
+      <!--brand:mark crucible inline brand-animate-->
+      <span class="brand-wordmark stage-word">crucible</span>
+    </div>
+  </section>
+
+  <section id="logo">
+    <h2>Logo</h2>
+    <div class="bento">
+      <div class="tile span-7 brand-on-paper">
+        <div class="lockup-pair">
+          <span class="brand-lockup"><!--brand:mark codepawl--><span class="brand-wordmark">codepawl</span></span>
+          <span class="brand-lockup"><!--brand:mark crucible--><span class="brand-wordmark">crucible</span></span>
+        </div>
+      </div>
+      <div class="tile span-5">
+        <span class="tile-tag chrome">Minimum clear space = 1/3 mark height</span>
+        <div class="clear-space"><!--brand:mark codepawl--><i class="x-top">x</i><i class="x-left">x</i></div>
+      </div>
+      <div class="tile span-5 brand-on-ink">
+        <div class="lockup-pair">
+          <span class="brand-lockup"><!--brand:mark codepawl--><span class="brand-wordmark">codepawl</span></span>
+          <span class="brand-lockup"><!--brand:mark crucible--><span class="brand-wordmark">crucible</span></span>
+        </div>
+      </div>
+      <div class="tile span-7">
+        <span class="tile-tag chrome">App icon: 22% radius, CodePawl on light &amp; Crucible on dark</span>
+        <div class="icon-row">
+          <figure class="icon-size"><div class="brand-icon-tile" style="--size:112px"><!--brand:mark codepawl--></div><figcaption>112</figcaption></figure>
+          <figure class="icon-size"><div class="brand-icon-tile" style="--size:48px"><!--brand:mark codepawl--></div><figcaption>48</figcaption></figure>
+          <figure class="icon-size"><div class="brand-icon-tile" style="--size:16px"><!--brand:mark codepawl--></div><figcaption>16</figcaption></figure>
+          <figure class="icon-size"><div class="brand-icon-tile brand-on-ink" style="--size:112px"><!--brand:mark crucible--></div><figcaption>112</figcaption></figure>
+          <figure class="icon-size"><div class="brand-icon-tile brand-on-ink" style="--size:48px"><!--brand:mark crucible--></div><figcaption>48</figcaption></figure>
+          <figure class="icon-size"><div class="brand-icon-tile brand-on-ink" style="--size:16px"><!--brand:mark crucible--></div><figcaption>16</figcaption></figure>
+        </div>
+      </div>
+      <div class="tile span-2 ink-tile brand-ink-black"><!--brand:mark codepawl--></div>
+      <div class="tile span-2 ink-tile brand-ink-white"><!--brand:mark codepawl--></div>
+      <div class="tile span-2 ink-tile brand-ink-soft"><!--brand:mark codepawl--></div>
+      <div class="tile span-2 ink-tile brand-ink-black"><!--brand:mark crucible--></div>
+      <div class="tile span-2 ink-tile brand-ink-white"><!--brand:mark crucible--></div>
+      <div class="tile span-2 ink-tile brand-ink-soft"><!--brand:mark crucible--></div>
+    </div>
+  </section>
+
+  <section id="mau">
+    <h2>Colors</h2>
+    <div class="share chrome" id="share" aria-label="Color distribution across a frame"></div>
+    <div class="swatches" id="swatches"></div>
+    <div class="pairs chrome" id="pairs"></div>
+    <div class="swatch-group-label">Status &amp; Linting</div>
+    <div class="swatches-compact" id="status-swatches"></div>
+    <div class="swatch-group-label">Code Syntax &amp; Crucible 3D Axes</div>
+    <div class="swatches-compact" id="syntax-swatches"></div>
+  </section>
+
+  <section id="chu">
+    <h2>Typography</h2>
+    <div class="type-grid">
+      <div class="tile type-tile">
+        <span class="brand-wordmark type-big">codepawl<br>crucible</span>
+        <span class="type-name">Plus Jakarta Sans Bold for logo wordmarks only</span>
+      </div>
+      <div class="tile type-tile">
+        <div class="ladder">
+          <div><span class="brand-display" style="font-size:44px">Build 3D worlds</span><span>44</span></div>
+          <div><span class="brand-display" style="font-size:28px">Films and arenas directed by AI</span><span>28</span></div>
+          <div><span class="brand-display" style="font-size:20px">Playable right in the browser</span><span>20</span></div>
+          <div><span style="font-size:16px">The agent carries the heavy steps while you keep creative control.</span><span>16</span></div>
+          <div><span class="brand-mono" style="font-size:13px">npm i @codepawlhq/crucible</span><span>13</span></div>
+        </div>
+        <span class="type-name">Inter (opsz 14..32, cv02/03/04/11) &amp; JetBrains Mono</span>
+      </div>
+    </div>
+    <div class="languages">
+      <div class="language" lang="en"><span class="brand-chip brand-mono">en</span><span class="brand-display">Build 3D worlds</span><span class="language-fonts">Inter</span></div>
+      <div class="language" lang="vi"><span class="brand-chip brand-mono">vi</span><span class="brand-display">Dựng thế giới 3D</span><span class="language-fonts">Inter</span></div>
+      <div class="language" lang="ja"><span class="brand-chip brand-mono">ja</span><span class="brand-display">3Dの世界をつくる</span><span class="language-fonts">Inter, Noto Sans JP</span></div>
+      <div class="language" lang="ko"><span class="brand-chip brand-mono">ko</span><span class="brand-display">3D 세계를 만들다</span><span class="language-fonts">Inter, Noto Sans KR</span></div>
+      <div class="language" lang="zh"><span class="brand-chip brand-mono">zh</span><span class="brand-display">构建三维世界</span><span class="language-fonts">Inter, Noto Sans SC</span></div>
+    </div>
+  </section>
+
+  <section id="giao-dien">
+    <h2>Interface</h2>
+    <div class="ui-grid">
+      <div class="ui-demo brand" data-theme="light"></div>
+      <div class="ui-demo brand" data-theme="dark"></div>
+    </div>
+    <template id="ui-demo">
+      <span class="brand-lockup"><svg class="brand-mark brand-mark-crucible" viewBox="0 0 64 64" role="img" aria-label="Crucible"><use href="#brand-mark-crucible"/></svg><span class="brand-wordmark">crucible</span></span>
+      <h3>Build a 3D scene from a prompt</h3>
+      <div class="ui-row"><span class="brand-chip">MCP</span><span class="brand-chip">WebGPU</span><span class="brand-chip brand-mono">0.20.0</span></div>
+      <div class="ui-metrics">
+        <div class="brand-metric"><strong>60 fps</strong><span>Real-time viewport</span></div>
+        <div class="brand-metric"><strong>MIT</strong><span>Core 3D engine</span></div>
+      </div>
+      <input class="brand-input brand-mono" value="npm i @codepawlhq/crucible" readonly aria-label="Install command">
+      <div class="ui-row"><button class="brand-button primary" type="button">Get started</button><button class="brand-button" type="button">Live demo</button><button class="brand-button quiet" type="button">Docs</button></div>
+      <div class="ui-row">
+        <span class="brand-status ok"><svg aria-hidden="true"><use href="#i-check"/></svg>Render ready</span>
+        <span class="brand-status info"><svg aria-hidden="true"><use href="#i-info"/></svg>Syncing scene</span>
+        <span class="brand-status warn"><svg aria-hidden="true"><use href="#i-warn"/></svg>Waiting for GPU</span>
+        <span class="brand-status bad"><svg aria-hidden="true"><use href="#i-cross"/></svg>Missing texture</span>
+      </div>
+    </template>
+    <div class="comp-grid">
+      <div class="comp-card">
+        <div class="comp-head"><b>Buttons</b><span>.brand-button</span></div>
+        <div class="comp-rows">
+          <div class="ui-row">
+            <button class="brand-button primary" type="button" data-toast="Primary action triggered">Primary</button>
+            <button class="brand-button secondary" type="button" data-toast="Secondary selected">Secondary</button>
+            <button class="brand-button" type="button" data-toast="Outline selected">Outline</button>
+            <button class="brand-button quiet" type="button" data-toast="Quiet action selected">Quiet</button>
+            <button class="brand-button danger" type="button" data-toast="Confirm scene removal">Danger</button>
+            <button class="brand-button luminous" type="button" data-glow data-toast="Luminous Liquid Glass pill"><span>Luminous</span></button>
+          </div>
+          <div class="ui-row">
+            <button class="brand-button primary sm" type="button">Small sm</button>
+            <button class="brand-button primary" type="button">Medium md</button>
+            <button class="brand-button primary lg" type="button">Large lg</button>
+            <button class="brand-button secondary" type="button" disabled>Disabled</button>
+            <div class="brand-dropdown" data-dropdown="menu">
+              <button class="brand-button secondary" type="button" aria-haspopup="menu" aria-expanded="false" data-dropdown-trigger>
+                <span>Export</span>
+                <svg class="brand-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </button>
+              <div class="brand-menu brand-glass" role="menu" data-open="false" inert>
+                <span class="brand-menu-label">Output formats</span>
+                <button class="brand-menu-item" type="button" role="menuitem" data-toast="Exporting 4K PNG still"><span>Still PNG</span><span class="brand-menu-meta">4K</span></button>
+                <button class="brand-menu-item" type="button" role="menuitem" data-toast="Exporting 60fps MP4 video"><span>Video MP4</span><span class="brand-menu-meta">60fps</span></button>
+                <button class="brand-menu-item" type="button" role="menuitem" data-toast="Packing binary GLB"><span>3D GLB Mesh</span><span class="brand-menu-meta">bin</span></button>
+                <span class="brand-menu-label">Maintenance</span>
+                <button class="brand-menu-item danger" type="button" role="menuitem" data-toast="Reset to scene defaults"><span>Reset defaults</span></button>
+              </div>
+            </div>
+            <button class="brand-button icon-only" type="button" aria-label="Play preview" data-tooltip="Play viewport preview" data-toast="Playing viewport preview"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+            <button class="brand-button secondary icon-only" type="button" aria-label="Copy preset" data-tooltip="Copy scene JSON" data-toast="Copied preset config"><svg aria-hidden="true"><use href="#i-copy"/></svg></button>
+            <button class="brand-button quiet icon-only sm" type="button" aria-label="Close" data-tooltip="Close panel"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="comp-card">
+        <div class="comp-head"><b>Inputs &amp; Dropdowns</b><span>.brand-input / .brand-dropdown</span></div>
+        <div class="comp-rows">
+          <div class="comp-controls">
+            <label class="brand-field">
+              <span class="brand-label">Scene name</span>
+              <input class="brand-input" id="focus-sample-input" type="text" value="orbit-camera-demo">
+            </label>
+            <div class="brand-field">
+              <span class="brand-label" id="ratio-label">Aspect ratio</span>
+              <div class="brand-dropdown full" data-dropdown="select">
+                <button class="brand-select-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="ratio-label" data-dropdown-trigger>
+                  <span data-dropdown-value>16:9 Widescreen</span>
+                  <svg class="brand-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+                </button>
+                <div class="brand-menu brand-glass align-right" role="listbox" data-open="false" inert>
+                  <button class="brand-menu-item" type="button" role="option" aria-selected="true" data-value="16:9 Widescreen"><span class="brand-menu-item-main">16:9 Widescreen</span><span class="brand-menu-meta">1280x720</span><svg class="brand-menu-check" aria-hidden="true"><use href="#i-tick"/></svg></button>
+                  <button class="brand-menu-item" type="button" role="option" aria-selected="false" data-value="21:9 Cinema"><span class="brand-menu-item-main">21:9 Cinema</span><span class="brand-menu-meta">1680x720</span><svg class="brand-menu-check" aria-hidden="true"><use href="#i-tick"/></svg></button>
+                  <button class="brand-menu-item" type="button" role="option" aria-selected="false" data-value="16:10 Studio"><span class="brand-menu-item-main">16:10 Studio</span><span class="brand-menu-meta">1440x900</span><svg class="brand-menu-check" aria-hidden="true"><use href="#i-tick"/></svg></button>
+                  <button class="brand-menu-item" type="button" role="option" aria-selected="false" data-value="4:5 Portrait"><span class="brand-menu-item-main">4:5 Portrait</span><span class="brand-menu-meta">800x1000</span><svg class="brand-menu-check" aria-hidden="true"><use href="#i-tick"/></svg></button>
+                  <button class="brand-menu-item" type="button" role="option" aria-selected="false" data-value="1:1 Post"><span class="brand-menu-item-main">1:1 Post</span><span class="brand-menu-meta">800x800</span><svg class="brand-menu-check" aria-hidden="true"><use href="#i-tick"/></svg></button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <label class="brand-field">
+            <span class="brand-label">Output directory</span>
+            <input class="brand-input is-invalid" type="text" value="" placeholder="Select export folder">
+            <span class="brand-hint bad">Choose an export directory before rendering</span>
+          </label>
+          <label class="brand-field">
+            <span class="brand-label">Lighting notes</span>
+            <textarea class="brand-textarea" rows="2">Soft studio fill, 35mm optical lens, preserve clean frosted rim highlights.</textarea>
+          </label>
+        </div>
+      </div>
+
+      <div class="comp-card">
+        <div class="comp-head"><b>Switches, Checks &amp; Sliders</b><span>.brand-switch / .brand-range</span></div>
+        <div class="comp-rows">
+          <div class="comp-controls">
+            <label class="brand-switch"><input type="checkbox" role="switch" checked><span>Soft glass specular</span></label>
+            <label class="brand-switch"><input type="checkbox" role="switch"><span>Reduce motion</span></label>
+            <label class="brand-check"><input type="checkbox" checked><span>Include GLB</span></label>
+            <label class="brand-check"><input type="checkbox"><span>Preserve alpha</span></label>
+          </div>
+          <div class="comp-range-row">
+            <div class="comp-range-head">
+              <label class="brand-label" for="glass-blur-range">Liquid Glass blur</label>
+              <span id="glass-blur-readout">14 px</span>
+            </div>
+            <input class="brand-range" id="glass-blur-range" type="range" min="0" max="18" step="0.5" value="14">
+          </div>
+        </div>
+      </div>
+
+      <div class="comp-card">
+        <div class="comp-head"><b>Tabs, Progress &amp; CLI</b><span>.brand-tabs / .brand-code</span></div>
+        <div class="comp-rows">
+          <div class="brand-tabs" role="tablist" aria-label="Scene settings" data-tab-panel="comp-tab-panel">
+            <button class="brand-tab" type="button" role="tab" aria-selected="true" data-tab-text="Frosted optical glass and pale alabaster solids floating in diffused pastel mist.">Materials</button>
+            <button class="brand-tab" type="button" role="tab" aria-selected="false" data-tab-text="Two soft area lights paired with subtle chromatic rim refraction.">Lighting</button>
+            <button class="brand-tab" type="button" role="tab" aria-selected="false" data-tab-text="35mm lens, slow 4s orbit sweep across the focal edge.">Camera</button>
+            <button class="brand-tab" type="button" role="tab" aria-selected="false" data-tab-text="Export 4K 60fps MP4 or lightweight GLB directly in the browser.">Export</button>
+            <span class="brand-tab-indicator" aria-hidden="true"></span>
+          </div>
+          <div class="comp-tab-panel" id="comp-tab-panel">Frosted optical glass and pale alabaster solids floating in diffused pastel mist.</div>
+          <div class="comp-range-row">
+            <div class="comp-range-head"><span>Frame build progress</span><span>68%</span></div>
+            <div class="brand-progress" aria-label="68 percent"><i style="--progress:0.68"></i></div>
+          </div>
+          <div class="brand-code">
+            <code><span class="syn-fn">npx</span> <span class="syn-prop">@codepawlhq/crucible</span> <span class="syn-keyword">render</span> scene.cru <span class="syn-punct">--ratio</span> <span class="syn-number">16:9</span></code>
+            <button class="brand-button quiet icon-only sm" type="button" aria-label="Copy command" data-copy-text="npx @codepawlhq/crucible render scene.cru --ratio 16:9"><svg aria-hidden="true"><use href="#i-copy"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="comp-card">
+        <div class="comp-head"><b>Dialogs, Dropzones &amp; Notices</b><span>.brand-dialog / .brand-empty</span></div>
+        <div class="comp-rows">
+          <div class="brand-dialog">
+            <div class="brand-dialog-head">
+              <strong>Export 16:9 video</strong>
+              <button class="brand-icon-close" type="button" aria-label="Close dialog" data-toast="Dialog closed"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+            </div>
+            <span class="brand-hint">H.264 60fps MP4 saved locally on disk.</span>
+            <div class="brand-dialog-foot">
+              <button class="brand-button secondary sm" type="button" data-modal-open="demo-modal">Open live modal</button>
+              <button class="brand-button primary sm" type="button" data-toast="Starting video export">Render now</button>
+            </div>
+          </div>
+          <div class="brand-empty">
+            <svg aria-hidden="true"><use href="#i-upload"/></svg>
+            <span>Drop .cru or .glb files here</span>
+            <button class="brand-button secondary sm" type="button">Browse files</button>
+          </div>
+          <div class="brand-banner">Floating chrome uses light 14px blur over 3D scenes and images, while reading surfaces stay solid.</div>
+        </div>
+      </div>
+
+      <div class="comp-card">
+        <div class="comp-head"><b>2px Icons &amp; Luminous Card</b><span>16px / 24px / .brand-glow-surface</span></div>
+        <div class="icon-showcase">
+          <div class="icon-strip s16">
+            <span>16px</span>
+            <svg aria-hidden="true"><use href="#i-cube"/></svg>
+            <svg aria-hidden="true"><use href="#i-camera"/></svg>
+            <svg aria-hidden="true"><use href="#i-sliders"/></svg>
+            <svg aria-hidden="true"><use href="#i-layers"/></svg>
+            <svg aria-hidden="true"><use href="#i-play"/></svg>
+            <svg aria-hidden="true"><use href="#i-upload"/></svg>
+            <svg aria-hidden="true"><use href="#i-info"/></svg>
+            <svg aria-hidden="true"><use href="#i-x"/></svg>
+          </div>
+          <div class="icon-strip s24">
+            <span>24px</span>
+            <svg aria-hidden="true"><use href="#i-cube"/></svg>
+            <svg aria-hidden="true"><use href="#i-camera"/></svg>
+            <svg aria-hidden="true"><use href="#i-sliders"/></svg>
+            <svg aria-hidden="true"><use href="#i-layers"/></svg>
+            <svg aria-hidden="true"><use href="#i-play"/></svg>
+            <svg aria-hidden="true"><use href="#i-upload"/></svg>
+            <svg aria-hidden="true"><use href="#i-info"/></svg>
+            <svg aria-hidden="true"><use href="#i-x"/></svg>
+          </div>
+          <div class="brand-card brand-card-interactive brand-glow-surface interactive-sample" data-glow>
+            <div>
+              <strong>Specular hover sheen, crisp edge</strong>
+              <span>Tracks cursor light with a calm 320ms unhover settle and no flat grey fill wash.</span>
+            </div>
+            <span class="brand-chip brand-mono">hover sheen</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="comp-card">
+        <div class="comp-head"><b>Disclosure &amp; Tooltips</b><span>.brand-accordion / [data-tooltip]</span></div>
+        <div class="comp-rows">
+          <div class="brand-accordion">
+            <div class="brand-accordion-item" data-open="true">
+              <button class="brand-accordion-trigger" type="button" aria-expanded="true" data-accordion-trigger>
+                <span>How does CodePawl share components?</span>
+                <svg class="brand-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </button>
+              <div class="brand-accordion-body">
+                <div class="brand-accordion-inner">Every web page imports <code>brand.css</code> and <code>brand.js</code> from <code>~/Documents/brand/theme</code> so tokens, dropdowns, modals, and motion stay synced across sites.</div>
+              </div>
+            </div>
+            <div class="brand-accordion-item" data-open="false">
+              <button class="brand-accordion-trigger" type="button" aria-expanded="false" data-accordion-trigger>
+                <span>When should Liquid Glass be applied?</span>
+                <svg class="brand-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </button>
+              <div class="brand-accordion-body">
+                <div class="brand-accordion-inner">Use <code>.brand-glass</code> on floating HUD bars, popovers, and menus over media while keeping reading canvases flat monochrome.</div>
+              </div>
+            </div>
+          </div>
+          <div class="ui-row">
+            <button class="brand-button secondary sm" type="button" data-tooltip="125ms initial tooltip, 0ms across neighbors">Hover tooltip A</button>
+            <button class="brand-button secondary sm" type="button" data-tooltip="Snaps instantly without re-waiting">Hover tooltip B</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="comp-card">
+        <div class="comp-head"><b>Avatars, Skeleton &amp; Prose</b><span>.brand-avatar / .brand-prose</span></div>
+        <div class="comp-rows">
+          <div class="ui-row" style="justify-content:space-between">
+            <div class="brand-avatar-group" data-avatar-group data-expanded="false" aria-label="Collaborators">
+              <span class="brand-avatar" data-tooltip="An (Founder)">AN</span>
+              <span class="brand-avatar" data-tooltip="CodePawl Core">CP</span>
+              <span class="brand-avatar" data-tooltip="Crucible Engine">CR</span>
+              <span class="brand-avatar brand-avatar-extra" aria-hidden="true" data-tooltip="Glaze Shader">GL</span>
+              <span class="brand-avatar brand-avatar-extra" aria-hidden="true" data-tooltip="Anvil Kernel">AV</span>
+              <span class="brand-avatar brand-avatar-extra" aria-hidden="true" data-tooltip="Foil UV">FL</span>
+              <span class="brand-avatar brand-avatar-extra" aria-hidden="true" data-tooltip="MCP Server">MC</span>
+              <button class="brand-avatar brand-avatar-more" type="button" data-avatar-toggle data-collapsed-label="+4" aria-expanded="false" aria-label="Expand or collapse collaborators" data-tooltip="Show 4 more editors">+4</button>
+            </div>
+            <span class="brand-chip brand-mono">7 active editors</span>
+          </div>
+          <div class="comp-rows" style="gap:6px" aria-label="Loading skeleton preview">
+            <div class="brand-skeleton" style="width:72%"></div>
+            <div class="brand-skeleton" style="width:48%"></div>
+          </div>
+          <p class="brand-prose">
+            Keep body copy calm, make <strong>strong terms bold</strong>, highlight API tokens like <code>initBrandUI()</code>, and style links via <a class="brand-link" href="#file">Download theme kit</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="empty-grid" aria-label="Empty state variants">
+      <div class="brand-empty">
+        <svg aria-hidden="true"><use href="#i-cube"/></svg>
+        <strong class="brand-empty-title">No scenes yet</strong>
+        <p class="brand-empty-desc">Start with a parametric primitive or import a GLB camera rig.</p>
+        <button class="brand-button primary sm" type="button" data-toast="Created new scene">Create shot</button>
+      </div>
+      <div class="brand-empty">
+        <svg aria-hidden="true"><use href="#i-search"/></svg>
+        <strong class="brand-empty-title">No matching nodes</strong>
+        <p class="brand-empty-desc">Clear filters or search across hidden scene layers.</p>
+        <button class="brand-button secondary sm" type="button" data-toast="Cleared search filter">Clear filter</button>
+      </div>
+      <div class="brand-empty is-error">
+        <span class="brand-status bad"><svg aria-hidden="true"><use href="#i-cross"/></svg>Render worker timed out</span>
+        <p class="brand-empty-desc">Frame 96 exceeded the 4s GPU budget on high bounces.</p>
+        <button class="brand-button secondary sm" type="button" data-toast="Retrying render pass">Retry pass</button>
+      </div>
+    </div>
+
+    <div class="glass-stage">
+      <div class="glass-scene brand" data-theme="light">
+        <img src="theme/img/pure-geo-liquid-lens.webp" alt="">
+        <div class="glass-hud brand-glass">
+          <span class="glass-hud-title">Light Liquid Glass</span>
+          <span class="glass-hud-meta">14px blur</span>
+        </div>
+        <div class="glass-hud-dock brand-glass">
+          <div class="brand-dropdown" data-dropdown="select">
+            <button class="brand-button glass sm" type="button" aria-haspopup="listbox" aria-expanded="false" data-dropdown-trigger>
+              <span data-dropdown-value>35mm Wide</span>
+              <svg class="brand-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+            </button>
+            <div class="brand-menu brand-glass open-up" role="listbox" data-open="false" inert>
+              <button class="brand-menu-item" type="button" role="option" aria-selected="true" data-value="35mm Wide"><span class="brand-menu-item-main">35mm Wide</span><svg class="brand-menu-check" aria-hidden="true"><use href="#i-tick"/></svg></button>
+              <button class="brand-menu-item" type="button" role="option" aria-selected="false" data-value="50mm Standard"><span class="brand-menu-item-main">50mm Standard</span><svg class="brand-menu-check" aria-hidden="true"><use href="#i-tick"/></svg></button>
+              <button class="brand-menu-item" type="button" role="option" aria-selected="false" data-value="85mm Portrait"><span class="brand-menu-item-main">85mm Portrait</span><svg class="brand-menu-check" aria-hidden="true"><use href="#i-tick"/></svg></button>
+            </div>
+          </div>
+          <button class="brand-button glass sm" type="button" data-toast="Frame grid toggled">16:9 Grid</button>
+          <button class="brand-button primary sm" type="button" data-toast="Rendering light scene">Export still</button>
+        </div>
+      </div>
+      <div class="glass-scene brand" data-theme="dark">
+        <img src="theme/img/crucible-launch-still.webp" alt="">
+        <div class="glass-hud brand-glass">
+          <span class="glass-hud-title">Dark Liquid Glass</span>
+          <span class="glass-hud-meta">66% smoke</span>
+        </div>
+        <div class="glass-hud-dock brand-glass">
+          <div class="brand-dropdown" data-dropdown="select">
+            <button class="brand-button glass sm" type="button" aria-haspopup="listbox" aria-expanded="false" data-dropdown-trigger>
+              <span data-dropdown-value>Night Key</span>
+              <svg class="brand-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+            </button>
+            <div class="brand-menu brand-glass open-up" role="listbox" data-open="false" inert>
+              <button class="brand-menu-item" type="button" role="option" aria-selected="true" data-value="Night Key"><span class="brand-menu-item-main">Night Key</span><svg class="brand-menu-check" aria-hidden="true"><use href="#i-tick"/></svg></button>
+              <button class="brand-menu-item" type="button" role="option" aria-selected="false" data-value="Soft Studio"><span class="brand-menu-item-main">Soft Studio</span><svg class="brand-menu-check" aria-hidden="true"><use href="#i-tick"/></svg></button>
+              <button class="brand-menu-item" type="button" role="option" aria-selected="false" data-value="Rim Contrast"><span class="brand-menu-item-main">Rim Contrast</span><svg class="brand-menu-check" aria-hidden="true"><use href="#i-tick"/></svg></button>
+            </div>
+          </div>
+          <button class="brand-button glass sm" type="button" data-toast="Viewport 60fps active">Viewport</button>
+          <button class="brand-button primary sm" type="button" data-toast="Rendering dark scene">Render</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="charcoal-strip brand-on-charcoal">
+      <div><strong>Dark Canvas</strong> <span class="brand-muted">Deep #111114 surface for spotlights, code panels, and dark mode.</span></div>
+      <button class="brand-button primary" type="button" data-theme="dark">Crucible</button>
+    </div>
+    <div class="kit-spec-grid">
+      <div class="kit-spec">
+        <b>Light Liquid Glass + Flat Canvas</b>
+        <p>Primary reading surfaces stay crisp and solid (<code>#ffffff</code> and <code>#111114</code>), reserving Light Liquid Glass (<code>.brand-glass</code>, <code>14px</code> frost and <code>1px</code> specular rim) strictly for floating HUDs, docks, and popovers.</p>
+      </div>
+      <div class="kit-spec">
+        <b>Diverse Geometry &amp; Multi-Ratio</b>
+        <p>Moves past repeating cubes and <code>1:1</code> square posts alone by mixing curving glass ribbons, refractive lenses, architectural reliefs, and real Crucible 3D renders across <code>21:9</code>, <code>16:9</code>, <code>16:10</code>, <code>4:5</code>, and <code>1:1</code>.</p>
+      </div>
+      <div class="kit-spec">
+        <b>Unified Component Primitives</b>
+        <p>Every button variant (including luminous pill), custom glass dropdown, unified input focus halo, toggle switch, underline tab, dialog, dashed empty slot, and developer block reads directly from <code>tokens.json</code>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="icons">
+    <h2>Icons</h2>
+    <div class="usage-head-bar">
+      <div class="brand-tabs" id="icon-tabs" role="tablist" aria-label="Filter icons">
+        <span class="brand-tab-indicator" aria-hidden="true"></span>
+        <button class="brand-tab" type="button" role="tab" aria-selected="true" data-icon-filter="all">All</button>
+        <button class="brand-tab" type="button" role="tab" aria-selected="false" data-icon-filter="ui">Core UI</button>
+        <button class="brand-tab" type="button" role="tab" aria-selected="false" data-icon-filter="3d">Crucible 3D</button>
+      </div>
+      <div class="ui-row">
+        <span class="brand-muted" style="font-size:13px">24x24 grid, 2px round stroke, click any icon to copy its &lt;use&gt; snippet</span>
+        <span class="brand-chip brand-mono" id="icon-count">32 icons</span>
+      </div>
+    </div>
+    <div class="brand-icon-grid" id="icon-grid"></div>
+  </section>
+
+  <section id="code-docs-3d">
+    <h2>Code, Docs &amp; Crucible 3D</h2>
+    <div class="dev-grid">
+      <div class="brand-editor">
+        <div class="brand-editor-head">
+          <span class="brand-editor-title" id="code-filename">foundry-scene.cru.js</span>
+          <div class="ui-row">
+            <button class="brand-button secondary sm" type="button" id="code-mode-toggle" aria-pressed="false">CLI View</button>
+            <button class="brand-button quiet icon-only sm" type="button" aria-label="Copy snippet" id="editor-copy-btn"><svg aria-hidden="true"><use href="#i-copy"/></svg></button>
+          </div>
+        </div>
+        <div class="brand-editor-body" id="code-snippet-api">
+          <div class="brand-code-line"><span class="brand-line-no">1</span><span><span class="syn-comment">// Crucible v2 scene setup with optical glass material</span></span></div>
+          <div class="brand-code-line"><span class="brand-line-no">2</span><span><span class="syn-keyword">import</span> { <span class="syn-fn">createScene</span>, <span class="syn-fn">glazeMesh</span> } <span class="syn-keyword">from</span> <span class="syn-string">"@codepawlhq/crucible"</span></span></div>
+          <div class="brand-code-line"><span class="brand-line-no">3</span><span></span></div>
+          <div class="brand-code-line is-active"><span class="brand-line-no">4</span><span><span class="syn-keyword">const</span> scene = <span class="syn-fn">createScene</span>({ <span class="syn-prop">ratio</span>: <span class="syn-string">"16:9"</span>, <span class="syn-prop">fps</span>: <span class="syn-number">60</span> })</span></div>
+          <div class="brand-code-line"><span class="brand-line-no">5</span><span><span class="syn-fn">glazeMesh</span>(scene, {</span></div>
+          <div class="brand-code-line"><span class="brand-line-no">6</span><span>  <span class="syn-prop">ior</span>: <span class="syn-number">1.48</span>,</span></div>
+          <div class="brand-code-line is-warn"><span class="brand-line-no">7</span><span>  <span class="syn-prop">glassBlur</span>: <span class="brand-lint-underline warn"><span class="syn-number">24</span></span>, <span class="syn-comment">// keep floating frost &lt;= 18px</span></span></div>
+          <div class="brand-code-line is-bad"><span class="brand-line-no">8</span><span>  <span class="syn-prop">roughness</span>: <span class="syn-lint-underline bad"><span class="syn-number">1.4</span></span>, <span class="syn-comment">// must stay inside [0.0, 1.0]</span></span></div>
+          <div class="brand-code-line"><span class="brand-line-no">9</span><span>})</span></div>
+        </div>
+        <div class="brand-editor-body" id="code-snippet-cli" hidden>
+          <div class="brand-code-line"><span class="brand-line-no">1</span><span><span class="syn-comment"># Validate schema and export 16:9 WebM + GLB</span></span></div>
+          <div class="brand-code-line is-active"><span class="brand-line-no">2</span><span><span class="syn-fn">npx</span> <span class="syn-prop">@codepawlhq/crucible</span> <span class="syn-keyword">check</span> foundry-scene.cru</span></div>
+          <div class="brand-code-line"><span class="brand-line-no">3</span><span><span class="syn-fn">npx</span> <span class="syn-prop">@codepawlhq/crucible</span> <span class="syn-keyword">render</span> foundry-scene.cru <span class="syn-punct">--ratio</span> <span class="syn-number">16:9</span></span></div>
+          <div class="brand-code-line"><span class="brand-line-no">4</span><span><span class="syn-fn">npx</span> <span class="syn-prop">@codepawlhq/crucible</span> <span class="syn-keyword">export</span> <span class="syn-punct">--format</span> <span class="syn-string">"glb"</span> <span class="syn-punct">--out</span> dist/orb.glb</span></div>
+        </div>
+        <div class="brand-lint-list">
+          <div class="brand-lint-item">
+            <span class="brand-lint-main"><span class="brand-status bad"><svg aria-hidden="true"><use href="#i-cross"/></svg></span><span><code>roughness</code> must stay in [0.0, 1.0]</span></span>
+            <span class="brand-lint-loc">8:14 crucible/roughness-range</span>
+          </div>
+          <div class="brand-lint-item">
+            <span class="brand-lint-main"><span class="brand-status warn"><svg aria-hidden="true"><use href="#i-warn"/></svg></span><span><code>glassBlur</code> above 18px muddies UI</span></span>
+            <span class="brand-lint-loc">7:14 tasteful/glass-blur</span>
+          </div>
+          <div class="brand-lint-item">
+            <span class="brand-lint-main"><span class="brand-status ok"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span>Deterministic seed and v2 schema valid</span></span>
+            <span class="brand-lint-loc">4:19 crucible/schema-v2</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="comp-card">
+        <div class="comp-head"><b>Documentation UI</b><span>.brand-crumb / .brand-callout / .brand-table</span></div>
+        <div class="comp-rows">
+          <div class="brand-crumb">
+            <span>Docs</span><span>/</span><span>Crucible</span><span>/</span><strong>Scene &amp; Glaze API</strong>
+            <span class="ui-row" style="margin-left:auto;gap:6px"><kbd class="brand-kbd">Ctrl</kbd><kbd class="brand-kbd">K</kbd><kbd class="brand-kbd">G</kbd><kbd class="brand-kbd">R</kbd></span>
+          </div>
+          <div class="brand-callout info">
+            <svg aria-hidden="true"><use href="#i-info"/></svg>
+            <div><strong>Active line stays bright.</strong> Highlight the target line with <code>--code-active-line</code> instead of dimming surrounding lines.</div>
+          </div>
+          <div class="brand-callout warn">
+            <svg aria-hidden="true"><use href="#i-warn"/></svg>
+            <div><strong>Bounded runtime checks.</strong> Always validate roughness, IOR, and mesh counts at the public API boundary.</div>
+          </div>
+          <div class="brand-table-wrap">
+            <table class="brand-table">
+              <thead>
+                <tr><th>Option</th><th>Type</th><th>Default</th><th>Note</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>roughness</td><td>number</td><td>0.18</td><td>0.0 mirror to 1.0 matte</td></tr>
+                <tr><td>ior</td><td>number</td><td>1.48</td><td>Optical glass refraction index</td></tr>
+                <tr><td>glassBlur</td><td>px</td><td>14px</td><td>Floating Liquid Glass cap 18px</td></tr>
+                <tr><td>ratio</td><td>string</td><td>16:9</td><td>21:9, 16:9, 16:10, 4:5, 1:1</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="studio-demo">
+      <div class="viewport-box brand" data-theme="dark">
+        <img src="theme/img/crucible-launch-still.webp" alt="">
+        <div class="viewport-top">
+          <div class="glass-hud brand-glass">
+            <span class="glass-hud-title">foundry-orb.cru</span>
+            <span class="glass-hud-meta">Glaze 60 fps</span>
+          </div>
+          <div class="axis-gizmo brand-glass" aria-label="3D orientation axes">
+            <svg viewBox="0 0 44 44" aria-hidden="true">
+              <line x1="22" y1="22" x2="36" y2="27" stroke="var(--axis-x)" stroke-width="2" stroke-linecap="round"/>
+              <line x1="22" y1="22" x2="22" y2="7" stroke="var(--axis-y)" stroke-width="2" stroke-linecap="round"/>
+              <line x1="22" y1="22" x2="10" y2="29" stroke="var(--axis-z)" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="36" cy="27" r="3" fill="var(--axis-x)"/>
+              <circle cx="22" cy="7" r="3" fill="var(--axis-y)"/>
+              <circle cx="10" cy="29" r="3" fill="var(--axis-z)"/>
+              <circle cx="22" cy="22" r="2.2" fill="var(--fg)"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="inspector-box" id="scene-inspector">
+        <div class="comp-head">
+          <b>LiquidRibbon_01</b>
+          <span class="brand-chip brand-mono">Mesh</span>
+        </div>
+        <div class="comp-range-row">
+          <div class="comp-range-head"><label class="brand-label" for="pbr-roughness">Roughness</label><span id="pbr-roughness-val">0.18</span></div>
+          <input class="brand-range" id="pbr-roughness" type="range" min="0" max="1" step="0.01" value="0.18">
+        </div>
+        <div class="comp-range-row">
+          <div class="comp-range-head"><label class="brand-label" for="pbr-transmission">Transmission</label><span id="pbr-transmission-val">0.84</span></div>
+          <input class="brand-range" id="pbr-transmission" type="range" min="0" max="1" step="0.01" value="0.84">
+        </div>
+        <div class="comp-range-row">
+          <div class="comp-range-head"><span class="brand-label">Keyframe timeline</span><span id="timeline-frame-val">frame 96 / 240</span></div>
+          <div class="timeline-bar">
+            <div class="timeline-keys">
+              <span class="timeline-key" style="left:8%"></span>
+              <span class="timeline-key" style="left:40%"></span>
+              <span class="timeline-key" style="left:75%"></span>
+              <span class="timeline-head" id="timeline-playhead" style="left:40%"></span>
+            </div>
+          </div>
+          <input class="brand-range" id="timeline-scrub" type="range" min="0" max="240" value="96" aria-label="Scrub timeline frame">
+        </div>
+      </div>
+    </div>
+
+    <div class="agent-grid">
+      <div class="comp-card">
+        <div class="comp-head">
+          <b>Agent &amp; Director UI</b>
+          <button class="brand-button secondary sm" type="button" id="agent-replay">Replay run</button>
+        </div>
+        <div class="brand-agent-card">
+          <div class="brand-thinking" id="agent-thinking" data-state="working">
+            <span class="brand-spinner" aria-hidden="true"></span>
+            <span class="brand-status ok brand-thinking-done"><svg aria-hidden="true"><use href="#i-check"/></svg></span>
+            <span class="brand-shimmer-text" id="agent-thinking-label">Planning camera arc</span>
+          </div>
+
+          <div class="brand-tool-call" data-tool-call data-open="true">
+            <button class="brand-tool-call-head" type="button" aria-expanded="true">
+              <span class="brand-tool-call-main">
+                <span class="brand-status ok"><svg aria-hidden="true"><use href="#i-check"/></svg></span>
+                <span class="brand-tool-call-name">scene_apply</span>
+              </span>
+              <span class="brand-tool-call-meta">
+                <span class="brand-tool-call-time">142ms</span>
+                <svg class="brand-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </span>
+            </button>
+            <div class="brand-tool-call-body">
+              <div class="brand-tool-call-inner">
+                <div class="brand-tool-call-payload"><span class="syn-prop">"node"</span>: <span class="syn-string">"LiquidRibbon_01"</span>, <span class="syn-prop">"ior"</span>: <span class="syn-number">1.48</span>, <span class="syn-prop">"ratio"</span>: <span class="syn-string">"16:9"</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="brand-tool-call" data-tool-call data-open="false">
+            <button class="brand-tool-call-head" type="button" aria-expanded="false">
+              <span class="brand-tool-call-main">
+                <span class="brand-status info"><svg aria-hidden="true"><use href="#i-info"/></svg></span>
+                <span class="brand-tool-call-name">render_preview_frame</span>
+              </span>
+              <span class="brand-tool-call-meta">
+                <span class="brand-tool-call-time">38ms</span>
+                <svg class="brand-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </span>
+            </button>
+            <div class="brand-tool-call-body">
+              <div class="brand-tool-call-inner">
+                <div class="brand-tool-call-payload"><span class="syn-prop">"frame"</span>: <span class="syn-number">96</span>, <span class="syn-prop">"samples"</span>: <span class="syn-number">32</span>, <span class="syn-prop">"output"</span>: <span class="syn-string">"preview.webp"</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="brand-approval-slot" id="agent-approval-slot" data-visible="true">
+            <div class="brand-approval-slot-inner">
+              <div class="brand-approval" id="agent-approval-bar" data-approval data-decision="pending">
+                <div class="brand-approval-copy">
+                  <strong>Export 16:9 hero render</strong>
+                  <span>foundry-orb.cru across 240 Glaze frames</span>
+                </div>
+                <div class="brand-approval-actions">
+                  <button class="brand-button quiet sm" type="button" data-approval-action="reject" data-label="Declined">Decline</button>
+                  <button class="brand-button primary sm" type="button" data-approval-action="approve" data-label="Approved">Approve</button>
+                </div>
+                <div class="brand-approval-done">
+                  <span class="brand-status ok brand-approval-badge-ok"><svg aria-hidden="true"><use href="#i-check"/></svg>Approved</span>
+                  <span class="brand-status bad brand-approval-badge-bad"><svg aria-hidden="true"><use href="#i-cross"/></svg>Declined</span>
+                  <button class="brand-button quiet sm" type="button" data-approval-action="reset">Reset</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ui-row" style="justify-content:space-between">
+            <span class="brand-muted" style="font-size:12.5px">Container-queried agent controls</span>
+            <div class="brand-msg-actions">
+              <button class="brand-button quiet icon-only sm" type="button" aria-label="Copy response" data-tooltip="Copy summary" data-copy-text="foundry-orb.cru ready at 60fps"><svg aria-hidden="true"><use href="#i-copy"/></svg></button>
+              <button class="brand-button quiet icon-only sm" type="button" aria-label="Regenerate shot" data-tooltip="Retry shot" data-toast="Re-queuing director pass"><svg aria-hidden="true"><use href="#i-retry"/></svg></button>
+              <button class="brand-button quiet icon-only sm" type="button" aria-label="Approve look" data-tooltip="Good lighting pass" data-toast="Saved shot feedback"><svg aria-hidden="true"><use href="#i-thumb-up"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="comp-card">
+        <div class="comp-head"><b>Context Menu &amp; Scroll</b><span>[data-context-target] / .brand-scroll</span></div>
+        <div class="comp-rows">
+          <div class="brand-context-zone" id="ctx-demo-zone" data-context-target="scene-ctx-menu">
+            <div>
+              <strong style="display:block;font:600 14px/1.3 var(--font-display)">Right-click this canvas</strong>
+              <span class="brand-muted" style="font-size:12.5px">Opens a Liquid Glass menu clamped to viewport bounds</span>
+            </div>
+            <button class="brand-button secondary sm" type="button" data-context-open="scene-ctx-menu">Open menu</button>
+          </div>
+          <div class="brand-menu brand-glass" id="scene-ctx-menu" data-context-menu role="menu" data-open="false" inert>
+            <span class="brand-menu-label">Scene actions</span>
+            <button class="brand-menu-item" type="button" role="menuitem" data-toast="Duplicated LiquidRibbon_01"><span>Duplicate node</span><span class="brand-menu-meta">Shift+D</span></button>
+            <button class="brand-menu-item" type="button" role="menuitem" data-toast="Camera focused on selection"><span>Focus camera</span><span class="brand-menu-meta">F</span></button>
+            <button class="brand-menu-item" type="button" role="menuitem" data-toast="Copied transform matrix"><span>Copy transform</span><span class="brand-menu-meta">Ctrl+C</span></button>
+            <button class="brand-menu-item danger" type="button" role="menuitem" data-toast="Removed node from scene"><span>Delete node</span><span class="brand-menu-meta">Del</span></button>
+          </div>
+          <div class="scroll-log brand-scroll" tabindex="0" aria-label="Scrollable director output log">
+            <div><span class="syn-comment">[00:00.14]</span> <span class="syn-fn">crucible.scene</span> loaded schema v2</div>
+            <div><span class="syn-comment">[00:00.28]</span> <span class="syn-prop">LiquidRibbon_01</span> bound to GLSL glass shader</div>
+            <div><span class="syn-comment">[00:00.41]</span> <span class="syn-number">14px</span> Liquid Glass HUD mounted on layer 2</div>
+            <div><span class="syn-comment">[00:00.59]</span> <span class="syn-string">@container</span> width 340px triggers compact stack</div>
+            <div><span class="syn-comment">[00:00.72]</span> Deterministic geometry hash verified</div>
+            <div><span class="syn-comment">[00:00.88]</span> Frame buffer warm at 60 fps</div>
+          </div>
+          <p class="brand-prose">All primitives share <code>brand.css</code> + <code>brand.js</code> and register inside <code>components.md</code> so Studio sidebars and landing pages never drift.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="director-grid">
+      <div class="comp-card">
+        <div class="comp-head"><b>Toast Stack &amp; Overlays</b><span>.brand-toast-stack / .brand-cmdk</span></div>
+        <div class="composer-stage">
+          <div class="ui-row" style="gap:8px">
+            <button class="brand-button secondary sm" type="button" id="undo-toast-demo">Test Undo toast</button>
+            <button class="brand-button quiet sm" type="button" data-cmdk-open="brand-cmdk">Command Palette</button>
+            <button class="brand-button quiet sm" type="button" data-shortcuts-open="brand-shortcuts">Shortcuts ?</button>
+          </div>
+          <p class="brand-prose">Toasts stack up to <code>3</code> items, pause auto-dismiss on hover, and support <code>Undo</code> buttons without blocking viewport controls.</p>
+        </div>
+      </div>
+
+      <div class="comp-card">
+        <div class="comp-head"><b>Look Picker (1 / 2 / 3)</b><span>[data-look-picker]</span></div>
+        <div class="brand-look-picker" data-look-picker role="radiogroup" aria-label="Choose lighting look">
+          <div class="brand-look-grid">
+            <button class="brand-look-option" type="button" role="radio" aria-checked="true">
+              <span class="brand-look-media">
+                <img src="theme/img/crucible-launch-still.webp" alt="">
+                <span class="brand-look-key">1</span>
+                <span class="brand-look-check" aria-hidden="true"><svg><use href="#i-tick"/></svg></span>
+              </span>
+              <span class="brand-look-meta"><strong>Night Key</strong><span>Deep contrast</span></span>
+            </button>
+            <button class="brand-look-option" type="button" role="radio" aria-checked="false">
+              <span class="brand-look-media">
+                <img src="theme/img/pure-geo-liquid-lens.webp" alt="">
+                <span class="brand-look-key">2</span>
+                <span class="brand-look-check" aria-hidden="true"><svg><use href="#i-tick"/></svg></span>
+              </span>
+              <span class="brand-look-meta"><strong>Optical Mist</strong><span>Soft light field</span></span>
+            </button>
+            <button class="brand-look-option" type="button" role="radio" aria-checked="false">
+              <span class="brand-look-media">
+                <img src="theme/img/changi-airport-still.webp" alt="">
+                <span class="brand-look-key">3</span>
+                <span class="brand-look-check" aria-hidden="true"><svg><use href="#i-tick"/></svg></span>
+              </span>
+              <span class="brand-look-meta"><strong>Arch Rim</strong><span>Wide architectural</span></span>
+            </button>
+          </div>
+          <p class="brand-prose">Crucible offers 2 to 3 visual options on taste calls so the user picks by clicking or pressing <code>1</code>, <code>2</code>, or <code>3</code>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="chu-de">
+    <h2>One theme, many subjects &amp; ratios</h2>
+    <div class="topics-stack chrome">
+      <div class="topic brand-on-charcoal">
+        <div class="topic-media">
+          <span class="topic-badge brand-glass">21:9 Banner &amp; Header</span>
+          <span class="brand-frame frame-21x9"><img src="theme/img/changi-airport-still.webp" alt=""></span>
+        </div>
+        <span class="topic-title">Wide architectural spaces for headers, slide decks &amp; YouTube banners</span>
+        <span class="topic-foot"><!--brand:mark crucible--><span class="brand-wordmark">crucible</span></span>
+      </div>
+      <div class="topics-wide">
+        <div class="topic brand-on-paper">
+          <div class="topic-media">
+            <span class="topic-badge brand-glass">16:9 Hero, Slide &amp; Video</span>
+            <span class="brand-frame frame-16x9"><img src="theme/img/pure-geo-liquid-lens.webp" alt=""></span>
+          </div>
+          <span class="topic-title">Liquid-glass ribbon &amp; optical lens for heroes, slides, and video</span>
+          <span class="topic-foot"><!--brand:mark codepawl--><span class="brand-wordmark">codepawl</span></span>
+        </div>
+        <div class="topic brand-on-paper">
+          <div class="topic-media">
+            <span class="topic-badge brand-glass">1:1 Post &amp; Avatar</span>
+            <span class="brand-frame frame-1x1"><img src="theme/img/pure-geo-studio.webp" alt=""></span>
+          </div>
+          <span class="topic-title">Frosted polyhedra for posts and news grids</span>
+          <span class="topic-foot"><!--brand:mark codepawl--><span class="brand-wordmark">codepawl</span></span>
+        </div>
+      </div>
+      <div class="topics-flip">
+        <div class="topic brand-on-paper">
+          <div class="topic-media">
+            <span class="topic-badge brand-glass">4:5 Editorial &amp; Card</span>
+            <span class="brand-frame frame-4x5"><img src="theme/img/pure-geo-foil.webp" alt=""></span>
+          </div>
+          <span class="topic-title">Vertical cards for research notes &amp; social</span>
+          <span class="topic-foot"><!--brand:mark codepawl--><span class="brand-wordmark">codepawl</span></span>
+        </div>
+        <div class="topic brand-on-charcoal">
+          <div class="topic-media">
+            <span class="topic-badge brand-glass">16:10 Studio &amp; Demo</span>
+            <span class="brand-frame frame-16x10"><img src="theme/img/crucible-launch-still.webp" alt=""></span>
+          </div>
+          <span class="topic-title">Real Crucible 3D renders for product interfaces &amp; demos</span>
+          <span class="topic-foot"><!--brand:mark crucible--><span class="brand-wordmark">crucible</span></span>
+        </div>
+      </div>
+      <div class="topics-wide">
+        <div class="topic brand-on-charcoal">
+          <div class="topic-media">
+            <span class="brand-cover-hud">16:9 Light-field Cover</span>
+            <span class="brand-cover brand-grain frame-16x9"><img src="theme/img/cover-horizon-molten.webp" alt="Molten horizon long-exposure glass cover"></span>
+          </div>
+          <span class="topic-title">Molten horizon light-field &amp; 35mm optical grain for hero covers</span>
+          <span class="topic-foot"><!--brand:mark codepawl--><span class="brand-wordmark">codepawl</span></span>
+        </div>
+        <div class="topic brand-on-paper">
+          <div class="topic-media">
+            <span class="brand-cover-hud">1:1 Field Note</span>
+            <span class="brand-cover brand-grain frame-1x1"><img src="theme/img/cover-emerald-field.webp" alt="Emerald field frosted glass optical light study"></span>
+          </div>
+          <span class="topic-title">Emerald field optical refraction for research releases</span>
+          <span class="topic-foot"><!--brand:mark crucible--><span class="brand-wordmark">crucible</span></span>
+        </div>
+      </div>
+      <div class="topics-pairs">
+        <div class="topic brand-on-charcoal">
+          <div class="topic-media">
+            <span class="brand-cover-hud">1:1 Release Cover</span>
+            <span class="brand-cover brand-grain frame-1x1"><img src="theme/img/cover-cobalt-dawn.webp" alt="Cobalt dawn glass horizon cover"></span>
+          </div>
+          <span class="topic-title">Cobalt dawn glass dispersion for developer &amp; CLI releases</span>
+          <span class="topic-foot"><!--brand:mark codepawl--><span class="brand-wordmark">codepawl</span></span>
+        </div>
+        <div class="topic brand-on-paper">
+          <div class="topic-media">
+            <span class="brand-cover-hud">1:1 Editorial Plate</span>
+            <span class="brand-cover brand-grain frame-1x1"><img src="theme/img/cover-pastel-veil.webp" alt="Pastel veil frosted daylight architectural prism cover"></span>
+          </div>
+          <span class="topic-title">Pastel veil daylight mist for identity, accounts, and studio notes</span>
+          <span class="topic-foot"><!--brand:mark codepawl--><span class="brand-wordmark">codepawl</span></span>
+        </div>
+      </div>
+    </div>
+    <div class="layer-legend chrome">
+      <div class="legend">
+        <b><svg aria-hidden="true"><use href="#i-lock"/></svg>Fixed layer</b>
+        <span class="brand-chip"><span class="dots"><i style="background:#ffffff"></i><i style="background:#181818"></i><i style="background:#111114"></i><i style="background:#0d0d0d"></i></span>Monochrome chrome</span>
+        <span class="brand-chip"><span class="brand-display">Aa</span>Inter neo-grotesque</span>
+        <span class="brand-chip">Brand marks</span>
+        <span class="brand-chip">2px rounded icons</span>
+        <span class="brand-chip">14px Light Liquid Glass (floating)</span>
+        <span class="brand-chip">6px media corners</span>
+      </div>
+      <div class="legend">
+        <b><svg aria-hidden="true"><use href="#i-spark"/></svg>Free per subject</b>
+        <span class="brand-chip">Varied geometry (ribbon, lens, arch, 3D)</span>
+        <span class="brand-chip">Multi-ratio (21:9, 16:9, 16:10, 4:5, 1:1)</span>
+        <span class="brand-chip">Pastel mist palette inside art</span>
+        <span class="brand-chip">Light #ffffff or dark #111114 canvas</span>
+        <span class="brand-chip">Grid layout</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="chuyen-dong">
+    <h2>Motion &amp; Interaction</h2>
+    <div class="motion-stage">
+      <div class="motion-plate">
+        <div class="comp-head">
+          <b>Curves &amp; timings</b>
+          <div class="ui-row">
+            <button class="brand-button secondary sm curve-toggle" type="button" id="motion-slow" aria-pressed="false">Slow 0.25x</button>
+            <button class="brand-button primary sm" type="button" id="motion-replay">Replay</button>
+          </div>
+        </div>
+        <div class="curve-list" id="curve-list">
+          <button class="curve-row" type="button" data-duration="120" data-easing="var(--ease-out)">
+            <span class="curve-meta">
+              <span class="curve-left">
+                <svg class="curve-svg" viewBox="0 0 28 18" aria-hidden="true"><path d="M2 15C7 15 9 3 26 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <strong>fast 120ms</strong>
+                <span class="brand-muted">Press &amp; focus halo</span>
+              </span>
+              <span class="curve-token">--ease-out</span>
+            </span>
+            <span class="curve-track"><span class="curve-puck"></span></span>
+          </button>
+          <button class="curve-row" type="button" data-duration="180" data-easing="var(--ease)">
+            <span class="curve-meta">
+              <span class="curve-left">
+                <svg class="curve-svg" viewBox="0 0 28 18" aria-hidden="true"><path d="M2 15C6 15 8 3 26 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <strong>base 180ms</strong>
+                <span class="brand-muted">Dropdown &amp; popover</span>
+              </span>
+              <span class="curve-token">--ease</span>
+            </span>
+            <span class="curve-track"><span class="curve-puck"></span></span>
+          </button>
+          <button class="curve-row" type="button" data-duration="220" data-easing="var(--ease-spring)">
+            <span class="curve-meta">
+              <span class="curve-left">
+                <svg class="curve-svg" viewBox="0 0 28 18" aria-hidden="true"><path d="M2 15C7 15 11 1 17 2.5C21 3.5 23 3 26 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <strong>spring 220ms</strong>
+                <span class="brand-muted">Switches &amp; checkmarks</span>
+              </span>
+              <span class="curve-token">--ease-spring</span>
+            </span>
+            <span class="curve-track"><span class="curve-puck"></span></span>
+          </button>
+          <button class="curve-row" type="button" data-duration="320" data-easing="var(--ease-in-out)">
+            <span class="curve-meta">
+              <span class="curve-left">
+                <svg class="curve-svg" viewBox="0 0 28 18" aria-hidden="true"><path d="M2 15C13 15 15 3 26 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <strong>slow 320ms</strong>
+                <span class="brand-muted">Tabs &amp; unhover settle</span>
+              </span>
+              <span class="curve-token">--ease-in-out</span>
+            </span>
+            <span class="curve-track"><span class="curve-puck"></span></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="motion-plate">
+        <div class="comp-head"><b>Live Interactions</b><span>Hover, unhover &amp; specular glow</span></div>
+        <div class="sheen-pad brand-glass brand-glow-surface" id="sheen-pad" data-glow role="button" tabindex="0" aria-label="Test hover, unhover, and press liquid sheen">
+          <div class="sheen-pad-copy">
+            <strong>Pointer-tracked Liquid Sheen</strong>
+            <span>Brisk 180ms glow on hover, soft 320ms settle when pointer leaves</span>
+          </div>
+          <span class="brand-chip brand-mono" id="sheen-state">Idle</span>
+        </div>
+        <div class="ui-row">
+          <div class="brand-dropdown" data-dropdown="menu">
+            <button class="brand-button" type="button" aria-haspopup="menu" aria-expanded="false" data-dropdown-trigger>
+              <span>Open popover</span>
+              <svg class="brand-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+            </button>
+            <div class="brand-menu brand-glass" role="menu" data-open="false" inert>
+              <span class="brand-menu-label">Origin-anchored scale</span>
+              <button class="brand-menu-item" type="button" role="menuitem" data-toast="Scales 0.96 to 1.0"><span>Subtle scale</span><span class="brand-menu-meta">0.96</span></button>
+              <button class="brand-menu-item" type="button" role="menuitem" data-toast="Settles in 180ms"><span>GPU opacity</span><span class="brand-menu-meta">180ms</span></button>
+              <button class="brand-menu-item" type="button" role="menuitem" data-toast="Full arrow-key navigation"><span>Arrow navigation</span><span class="brand-menu-meta">a11y</span></button>
+            </div>
+          </div>
+          <button class="brand-button luminous" type="button" data-glow data-toast="Luminous pill hover and unhover"><span>Luminous pill</span></button>
+          <button class="brand-button secondary" type="button" id="stagger-replay">Run stagger</button>
+          <button class="brand-button quiet" type="button" data-toast="Floating toast via transform and opacity">Test toast</button>
+        </div>
+        <div class="stagger-list" id="stagger-list">
+          <div class="stagger-item"><span>01 16:9 Viewport</span><span class="brand-chip brand-mono">0ms</span></div>
+          <div class="stagger-item"><span>02 14px Liquid Glass</span><span class="brand-chip brand-mono">45ms</span></div>
+          <div class="stagger-item"><span>03 Export GLB</span><span class="brand-chip brand-mono">90ms</span></div>
+        </div>
+        <div class="motion-marks-bar brand-on-ink">
+          <div class="motion-marks-pair">
+            <!--brand:mark codepawl inline brand-animate-->
+            <!--brand:mark crucible inline brand-animate-->
+          </div>
+          <div class="ui-row"><span class="brand-chip">hover 1.04</span><span class="brand-chip">reduced-motion</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="optical-grid">
+      <div class="motion-plate">
+        <div class="comp-head">
+          <b>Fluted Liquid Glass &amp; Text Reveal</b>
+          <button class="brand-button secondary sm" type="button" id="reveal-replay">Replay reveal</button>
+        </div>
+        <div class="fluted-stage brand" id="fluted-stage" data-theme="dark">
+          <img src="theme/img/crucible-launch-still.webp" alt="">
+          <div class="brand-fluted-glass" id="fluted-layer" aria-hidden="true"></div>
+          <div class="brand-fluted-handle" id="fluted-handle" aria-hidden="true"></div>
+          <div class="fluted-top-tags">
+            <span class="fluted-tag brand-glass">Sharp 3D</span>
+            <span class="fluted-tag brand-glass">Fluted Glass</span>
+          </div>
+          <div class="fluted-stage-copy">
+            <h3><span class="brand-text-reveal" id="optical-headline" data-text-reveal data-revealed="true">Liquid Optical Precision</span></h3>
+            <span>Move pointer or drag across the frame to compare sharp 3D vs fluted refraction</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="motion-plate">
+        <div class="comp-head">
+          <b>Rolling Number Tickers</b>
+          <button class="brand-button secondary sm" type="button" id="ticker-replay">Replay numbers</button>
+        </div>
+        <div class="ticker-grid">
+          <div class="brand-metric">
+            <strong class="brand-ticker" data-ticker="60" data-suffix=" fps">60 fps</strong>
+            <span>Live Glaze viewport</span>
+          </div>
+          <div class="brand-metric">
+            <strong class="brand-ticker" data-ticker="14" data-suffix=" px">14 px</strong>
+            <span>Liquid Glass frost</span>
+          </div>
+          <div class="brand-metric">
+            <strong class="brand-ticker" data-ticker="180" data-suffix=" ms">180 ms</strong>
+            <span>Hover settle curve</span>
+          </div>
+        </div>
+        <p class="brand-prose">Tabular numeric roll powered by <code>animateBrandTicker()</code> respects <code>prefers-reduced-motion</code> and cancels cleanly when tabs switch to background.</p>
+      </div>
+    </div>
+
+    <div class="micro-grid">
+      <div class="motion-plate">
+        <div class="comp-head"><b>State Morph, Magnetic &amp; Progress Ring</b><span>.brand-state-btn / .brand-magnetic / .brand-ring</span></div>
+        <div class="micro-row">
+          <button class="brand-button primary brand-state-btn" type="button" data-state-button data-state="idle" data-state-toast="Exported foundry-orb.glb">
+            <span class="brand-state-layer" data-layer="idle">Export GLB</span>
+            <span class="brand-state-layer" data-layer="loading"><span class="brand-spinner" aria-hidden="true"></span><span>Packing</span></span>
+            <span class="brand-state-layer" data-layer="success"><svg aria-hidden="true"><use href="#i-tick"/></svg><span>Exported</span></span>
+          </button>
+          <button class="brand-button luminous brand-magnetic" type="button" data-glow data-magnetic data-toast="Magnetic pill pull clamped to 5px"><span>Magnetic CTA</span></button>
+          <button class="brand-button secondary icon-only brand-magnetic" type="button" data-magnetic aria-label="Play magnetic button" data-tooltip="5px spring follow" data-toast="Magnetic spring check"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+        </div>
+        <div class="ring-stage">
+          <div class="ring-meta">
+            <div class="brand-ring" id="demo-ring" data-ring-value="78" aria-label="Render completion">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <circle class="brand-ring-track" cx="24" cy="24" r="20"/>
+                <circle class="brand-ring-fill" cx="24" cy="24" r="20"/>
+              </svg>
+              <span class="brand-ring-value">78%</span>
+            </div>
+            <div class="ring-copy">
+              <strong>Glaze pass progress</strong>
+              <span>SVG stroke-dashoffset interpolated over 620ms</span>
+            </div>
+          </div>
+          <button class="brand-button secondary sm" type="button" id="ring-sweep-btn">Simulate 100%</button>
+        </div>
+      </div>
+
+      <div class="motion-plate">
+        <div class="comp-head">
+          <b>Optical Blur-In &amp; Slide-Over Drawer</b>
+          <button class="brand-button secondary sm" type="button" id="blur-replay-btn">Replay blur-in</button>
+        </div>
+        <div class="blur-sample" id="blur-demo-group" data-blur-group>
+          <h4 class="brand-blur-in" data-blur-in data-entered="true">Focused optical entrance</h4>
+          <p class="brand-blur-in" data-blur-in data-entered="true">Headlines clear 6px optical blur and glide 10px upward on a 70ms stagger across sections.</p>
+          <span class="brand-chip brand-mono brand-blur-in" data-blur-in data-entered="true" style="justify-self:start">triggerBrandBlurIn()</span>
+        </div>
+        <div class="ui-row" style="justify-content:space-between">
+          <span class="brand-muted" style="font-size:13px">Right-edge floating Liquid Glass inspector sheet</span>
+          <button class="brand-button" type="button" data-drawer-open="demo-drawer">Open inspector sheet</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="kit-spec-grid">
+      <div class="kit-spec">
+        <b>GPU-only transform &amp; opacity</b>
+        <p>Every dropdown, popover, tab glide, switch, and radial sheen runs strictly on composited <code>transform</code> and <code>opacity</code> props without <code>transition: all</code>.</p>
+      </div>
+      <div class="kit-spec">
+        <b>Snappy enter, calm 320ms unhover</b>
+        <p>Interactive chrome reacts in <code>120 to 180ms</code> on hover and relaxes cleanly over <code>320ms</code> on unhover, interrupting mid-flight cleanly at any moment.</p>
+      </div>
+      <div class="kit-spec">
+        <b>Trigger origin &amp; reduced motion</b>
+        <p>Menus unfold from their exact trigger edge (<code>transform-origin</code>), gate hover glows behind <code>pointer: fine</code>, and drop movement under <code>prefers-reduced-motion</code>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="cach-dung">
+    <h2>Usage &amp; Agent Guardrails</h2>
+    <div class="rules chrome">
+      <div class="rule"><div class="rule-stage"><!--brand:mark codepawl--></div><span class="brand-status ok"><svg aria-hidden="true"><use href="#i-check"/></svg>On light canvas</span><span class="rule-id">mark/light-surface</span></div>
+      <div class="rule"><div class="rule-stage on-ink"><!--brand:mark crucible--></div><span class="brand-status ok"><svg aria-hidden="true"><use href="#i-check"/></svg>On dark canvas</span><span class="rule-id">mark/dark-surface</span></div>
+      <div class="rule"><div class="rule-stage stretched"><!--brand:mark codepawl--></div><span class="brand-status bad"><svg aria-hidden="true"><use href="#i-cross"/></svg>Never stretch</span><span class="rule-id">mark/no-stretch</span></div>
+      <div class="rule"><div class="rule-stage on-ink keyline"><!--brand:mark codepawl--></div><span class="brand-status bad"><svg aria-hidden="true"><use href="#i-cross"/></svg>No outline stroke</span><span class="rule-id">mark/no-outline</span></div>
+      <div class="rule"><div class="rule-stage on-molten"><!--brand:mark crucible--></div><span class="brand-status bad"><svg aria-hidden="true"><use href="#i-cross"/></svg>No loud solid fills</span><span class="rule-id">mark/no-solid-fill</span></div>
+      <div class="rule"><div class="rule-stage"><svg class="paw" viewBox="0 0 100 100" aria-label="Animal paw icon"><ellipse cx="50" cy="66" rx="24" ry="19"/><ellipse cx="20" cy="42" rx="9" ry="12"/><ellipse cx="39" cy="26" rx="9" ry="12"/><ellipse cx="61" cy="26" rx="9" ry="12"/><ellipse cx="80" cy="42" rx="9" ry="12"/></svg></div><span class="brand-status bad"><svg aria-hidden="true"><use href="#i-cross"/></svg>No animal paws</span><span class="rule-id">mark/no-paw</span></div>
+    </div>
+
+    <div class="usage-head-bar">
+      <div class="brand-tabs" id="usage-tabs" role="tablist" aria-label="Filter design guardrails by domain">
+        <button class="brand-tab" type="button" role="tab" aria-selected="true" data-usage-filter="all">All rules</button>
+        <button class="brand-tab" type="button" role="tab" aria-selected="false" data-usage-filter="surface">Surface &amp; Glass</button>
+        <button class="brand-tab" type="button" role="tab" aria-selected="false" data-usage-filter="components">Components</button>
+        <button class="brand-tab" type="button" role="tab" aria-selected="false" data-usage-filter="motion">Motion</button>
+        <button class="brand-tab" type="button" role="tab" aria-selected="false" data-usage-filter="code">Code &amp; 3D</button>
+        <span class="brand-tab-indicator" aria-hidden="true"></span>
+      </div>
+      <span class="brand-chip brand-mono" id="usage-count">14 rules</span>
+    </div>
+
+    <div class="usage-matrix" id="usage-matrix">
+      <div class="usage-rule" data-domain="surface">
+        <div class="usage-rule-head">
+          <span class="usage-rule-id">glass/floating-cap</span>
+          <span class="brand-chip brand-mono">blur &lt;= 18px</span>
+        </div>
+        <div class="usage-lines">
+          <div class="usage-line is-do"><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Do:</strong> Reserve <code>.brand-glass</code> (<code>14px</code> frost) strictly for floating HUDs, docks, menus, and drawers over media.</span></div>
+          <div class="usage-line is-dont"><svg aria-hidden="true"><use href="#i-cross"/></svg><span><strong>Don't:</strong> Blur whole reading pages or exceed <code>18px</code> blur.</span></div>
+        </div>
+      </div>
+
+      <div class="usage-rule" data-domain="surface">
+        <div class="usage-rule-head">
+          <span class="usage-rule-id">surface/no-dividers</span>
+          <span class="brand-chip brand-mono">0 border-y</span>
+        </div>
+        <div class="usage-lines">
+          <div class="usage-line is-do"><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Do:</strong> Separate rows using gaps, <code>--surface-2</code> pills, or inset <code>1px</code> card rings.</span></div>
+          <div class="usage-line is-dont"><svg aria-hidden="true"><use href="#i-cross"/></svg><span><strong>Don't:</strong> Stack <code>&lt;hr&gt;</code>, <code>border-top</code>, or <code>border-bottom</code> hairline dividers.</span></div>
+        </div>
+      </div>
+
+      <div class="usage-rule" data-domain="surface">
+        <div class="usage-rule-head">
+          <span class="usage-rule-id">media/multi-ratio-6px</span>
+          <span class="brand-chip brand-mono">6px corners</span>
+        </div>
+        <div class="usage-lines">
+          <div class="usage-line is-do"><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Do:</strong> Ship <code>21:9</code>, <code>16:9</code>, <code>16:10</code>, <code>4:5</code>, and <code>1:1</code> covers with pure geometry or real Crucible renders.</span></div>
+          <div class="usage-line is-dont"><svg aria-hidden="true"><use href="#i-cross"/></svg><span><strong>Don't:</strong> Put plants, tables, windows, or baked HUD text inside cover images.</span></div>
+        </div>
+      </div>
+
+      <div class="usage-rule" data-domain="surface">
+        <div class="usage-rule-head">
+          <span class="usage-rule-id">glass/no-glass-on-glass</span>
+          <span class="brand-chip brand-mono">1 layer + fallback</span>
+        </div>
+        <div class="usage-lines">
+          <div class="usage-line is-do"><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Do:</strong> Keep floating glass single-layer and fall back cleanly under <code>prefers-reduced-transparency</code>.</span></div>
+          <div class="usage-line is-dont"><svg aria-hidden="true"><use href="#i-cross"/></svg><span><strong>Don't:</strong> Stack nested <code>backdrop-filter</code> panels or forget high-contrast outlines.</span></div>
+        </div>
+      </div>
+
+      <div class="usage-rule" data-domain="components">
+        <div class="usage-rule-head">
+          <span class="usage-rule-id">chrome/monochrome-cta</span>
+          <span class="brand-chip brand-mono">0 raw #hex</span>
+        </div>
+        <div class="usage-lines">
+          <div class="usage-line is-do"><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Do:</strong> Use monochrome <code>999px</code> pills (<code>--action</code>) and read all colors from <code>tokens.json</code>.</span></div>
+          <div class="usage-line is-dont"><svg aria-hidden="true"><use href="#i-cross"/></svg><span><strong>Don't:</strong> Put molten orange, icons inside topbar CTA buttons, or literal hex values in CSS.</span></div>
+        </div>
+      </div>
+
+      <div class="usage-rule" data-domain="components">
+        <div class="usage-rule-head">
+          <span class="usage-rule-id">layout/container-query</span>
+          <span class="brand-chip brand-mono">&lt;= 380px stack</span>
+        </div>
+        <div class="usage-lines">
+          <div class="usage-line is-do"><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Do:</strong> Use <code>@container (max-width: 380px)</code> on cards/bars so narrow drawers adapt cleanly.</span></div>
+          <div class="usage-line is-dont"><svg aria-hidden="true"><use href="#i-cross"/></svg><span><strong>Don't:</strong> Rely solely on window breakpoints or let mono lines clip horizontally.</span></div>
+        </div>
+      </div>
+
+      <div class="usage-rule" data-domain="components">
+        <div class="usage-rule-head">
+          <span class="usage-rule-id">icons/two-tier-mono</span>
+          <span class="brand-chip brand-mono">16 / 24px</span>
+        </div>
+        <div class="usage-lines">
+          <div class="usage-line is-do"><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Do:</strong> Pair bare <code>16-20px</code> indicators and <code>24-28px</code> <code>2px</code> icons with icon-free topbar CTA buttons.</span></div>
+          <div class="usage-line is-dont"><svg aria-hidden="true"><use href="#i-cross"/></svg><span><strong>Don't:</strong> Wrap icons inside grey square tiles or stack pill badge clouds.</span></div>
+        </div>
+      </div>
+
+      <div class="usage-rule" data-domain="components">
+        <div class="usage-rule-head">
+          <span class="usage-rule-id">a11y/focus-trap</span>
+          <span class="brand-chip brand-mono">Tab loop</span>
+        </div>
+        <div class="usage-lines">
+          <div class="usage-line is-do"><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Do:</strong> Trap Tab focus in modals, drawers, and command palettes and restore focus on Escape.</span></div>
+          <div class="usage-line is-dont"><svg aria-hidden="true"><use href="#i-cross"/></svg><span><strong>Don't:</strong> Let keyboard focus leak behind overlays.</span></div>
+        </div>
+      </div>
+
+      <div class="usage-rule" data-domain="motion">
+        <div class="usage-rule-head">
+          <span class="usage-rule-id">motion/asymmetric-gpu</span>
+          <span class="brand-chip brand-mono">180 / 320ms</span>
+        </div>
+        <div class="usage-lines">
+          <div class="usage-line is-do"><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Do:</strong> Animate <code>transform</code> and <code>opacity</code> only, pausing rAF loops when <code>document.hidden</code>.</span></div>
+          <div class="usage-line is-dont"><svg aria-hidden="true"><use href="#i-cross"/></svg><span><strong>Don't:</strong> Use <code>transition: all</code>, unpaused loops, or skip <code>prefers-reduced-motion</code>.</span></div>
+        </div>
+      </div>
+
+      <div class="usage-rule" data-domain="motion">
+        <div class="usage-rule-head">
+          <span class="usage-rule-id">agent/approval-gate</span>
+          <span class="brand-chip brand-mono">280ms slot</span>
+        </div>
+        <div class="usage-lines">
+          <div class="usage-line is-do"><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Do:</strong> Reveal <code>.brand-approval-slot</code> cleanly when agent runs finish and confirm decision state.</span></div>
+          <div class="usage-line is-dont"><svg aria-hidden="true"><use href="#i-cross"/></svg><span><strong>Don't:</strong> Pop unstyled boxes mid-flight or auto-execute destructive mutations silently.</span></div>
+        </div>
+      </div>
+
+      <div class="usage-rule" data-domain="motion">
+        <div class="usage-rule-head">
+          <span class="usage-rule-id">overlay/portal-clamped</span>
+          <span class="brand-chip brand-mono">12px edge pad</span>
+        </div>
+        <div class="usage-lines">
+          <div class="usage-line is-do"><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Do:</strong> Portal open menus to <code>body</code>, anchor to trigger edge, and clamp to <code>clientWidth</code>.</span></div>
+          <div class="usage-line is-dont"><svg aria-hidden="true"><use href="#i-cross"/></svg><span><strong>Don't:</strong> Trap fixed popovers inside blur ancestors or measure closed scaled rects.</span></div>
+        </div>
+      </div>
+
+      <div class="usage-rule" data-domain="code">
+        <div class="usage-rule-head">
+          <span class="usage-rule-id">code/active-line-tint</span>
+          <span class="brand-chip brand-mono">&gt;= 4.5:1 AA</span>
+        </div>
+        <div class="usage-lines">
+          <div class="usage-line is-do"><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Do:</strong> Highlight focused lines with <code>--code-active-line</code> while keeping neighbor lines readable.</span></div>
+          <div class="usage-line is-dont"><svg aria-hidden="true"><use href="#i-cross"/></svg><span><strong>Don't:</strong> Dim context code below AA contrast or render fake tool-output placeholders.</span></div>
+        </div>
+      </div>
+
+      <div class="usage-rule" data-domain="code">
+        <div class="usage-rule-head">
+          <span class="usage-rule-id">copy/no-slop-punctuation</span>
+          <span class="brand-chip brand-mono">100% clean prose</span>
+        </div>
+        <div class="usage-lines">
+          <div class="usage-line is-do"><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Do:</strong> Write direct English/Vietnamese prose paired with crisp status icons and real specs.</span></div>
+          <div class="usage-line is-dont"><svg aria-hidden="true"><use href="#i-cross"/></svg><span><strong>Don't:</strong> Emit em/en dashes, middle dots, semicolons, or generic hype adjectives.</span></div>
+        </div>
+      </div>
+      <div class="usage-rule" data-domain="code">
+        <div class="usage-rule-head">
+          <span class="usage-rule-id">studio/axis-and-select</span>
+          <span class="brand-chip brand-mono">X/Y/Z + orange</span>
+        </div>
+        <div class="usage-lines">
+          <div class="usage-line is-do"><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Do:</strong> Reserve <code>--axis-x/y/z</code> for transforms and molten highlight strictly for 3D selection.</span></div>
+          <div class="usage-line is-dont"><svg aria-hidden="true"><use href="#i-cross"/></svg><span><strong>Don't:</strong> Bleed molten orange into web CTAs or form focus rings.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-head"><b>Agent Decision Contract &amp; Verification Gate</b><span>components.md</span></div>
+      <div class="brand-table-wrap">
+        <table class="brand-table">
+          <thead>
+            <tr><th>UI need</th><th>Shared primitive</th><th>JS / attribute hook</th><th>Hard bound</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>floating-hud</td><td>.brand-glass</td><td>Overlay over 6px media</td><td>blur &lt;= 18px</td></tr>
+            <tr><td>select-popover</td><td>.brand-dropdown + .brand-menu</td><td>[data-dropdown="select"|"menu"]</td><td>Portaled to body, edge pad 12px</td></tr>
+            <tr><td>context-menu</td><td>[data-context-target]</td><td>[data-context-menu]</td><td>Clamped inside clientWidth/Height</td></tr>
+            <tr><td>ai-progress</td><td>.brand-thinking + .brand-shimmer-text</td><td>data-state="working"|"done"</td><td>Stops spinner on done/reduced-motion</td></tr>
+            <tr><td>ai-approval</td><td>.brand-approval-slot + .brand-approval</td><td>showBrandApproval(slot, bool)</td><td>280ms grid glide + ok/bad confirm</td></tr>
+            <tr><td>side-inspector</td><td>.brand-drawer-backdrop + .brand-drawer</td><td>[data-drawer-open] / openBrandDrawer()</td><td>380px sheet, container-queried</td></tr>
+            <tr><td>numeric-stat</td><td>.brand-ticker</td><td>[data-ticker] / animateBrandTicker()</td><td>Tabular nums, cancels on document.hidden</td></tr>
+            <tr><td>action-feedback</td><td>.brand-state-btn + .brand-ring</td><td>[data-state-button] / setBrandRingProgress()</td><td>Locked width across idle/loading/ok</td></tr>
+            <tr><td>command-palette</td><td>.brand-cmdk-backdrop + .brand-cmdk</td><td>[data-cmdk] / Ctrl+K or Cmd+K</td><td>Focus-trapped, fuzzy filter, empty state</td></tr>
+            <tr><td>toast-stack</td><td>.brand-toast-stack + .brand-toast-item</td><td>showBrandToast(msg, { actionLabel, onAction })</td><td>Max 3 stacked, pauses on hover</td></tr>
+            <tr><td>look-picker</td><td>[data-look-picker]</td><td>Radio 1, 2, 3 keys</td><td>2 to 3 taste options</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="usage-pipeline">
+        <div class="brand-code"><code>node theme/build.mjs &amp;&amp; node theme/check-brand.mjs brandkit.html theme/brand.js CodePawl Crucible &amp;&amp; node ~/.agents/skills/tasteful/scripts/check-tasteful.mjs theme --skip-brand &amp;&amp; node ~/.agents/tools/house-lint/house-lint.mjs theme</code><button class="brand-button secondary icon-only sm" type="button" aria-label="Copy verification command" data-copy-text="node theme/build.mjs &amp;&amp; node theme/check-brand.mjs brandkit.html theme/brand.js CodePawl Crucible &amp;&amp; node ~/.agents/skills/tasteful/scripts/check-tasteful.mjs theme --skip-brand &amp;&amp; node ~/.agents/tools/house-lint/house-lint.mjs theme"><svg aria-hidden="true"><use href="#i-copy"/></svg></button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="file">
+    <h2>Files</h2>
+    <div class="files">
+      <div class="file-group">
+        <span class="brand-lockup"><!--brand:mark codepawl--><span class="brand-wordmark">codepawl</span></span>
+        <div class="file-list" data-folder="CodePawl" data-files="codepawl-mark.svg codepawl-mark-mono.svg codepawl-logo.png codepawl-logo-dark.png codepawl-lockup.png codepawl-lockup-dark.png codepawl-avatar.png codepawl-favicon.svg codepawl-favicon.ico codepawl-apple-touch-icon.png youtube/codepawl-youtube-avatar.png youtube/codepawl-youtube-banner.png"></div>
+      </div>
+      <div class="file-group">
+        <span class="brand-lockup"><!--brand:mark crucible--><span class="brand-wordmark">crucible</span></span>
+        <div class="file-list" data-folder="Crucible" data-files="crucible-mark.svg crucible-mark-mono.svg crucible-logo.png crucible-logo-dark.png crucible-lockup.png crucible-lockup-dark.png crucible-avatar.png crucible-favicon.svg crucible-favicon.ico crucible-apple-touch-icon.png crucible-youtube-avatar.png"></div>
+      </div>
+      <div class="file-group">
+        <span class="brand-display" style="font-size:20px;line-height:34px">Theme</span>
+        <div class="file-list" data-folder="theme" data-files="package.json tokens.json tokens.dtcg.json brand.css brand.js icons.svg components.md build.mjs check-brand.mjs check-fonts.mjs"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="brand-modal-backdrop" id="demo-modal" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title" data-open="false" inert>
+  <div class="brand-dialog brand-modal">
+    <div class="brand-dialog-head">
+      <strong id="demo-modal-title">Export scene package</strong>
+      <button class="brand-icon-close" type="button" aria-label="Close modal" data-modal-close><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <p class="brand-prose">Packages <code>foundry-orb.cru</code> with textures into a deterministic GLB and 60fps MP4 bundle.</p>
+    <div class="brand-dialog-foot">
+      <button class="brand-button secondary sm" type="button" data-modal-close>Cancel</button>
+      <button class="brand-button primary sm" type="button" data-modal-close data-toast="Package export queued">Export bundle</button>
+    </div>
+  </div>
+</div>
+<div class="brand-drawer-backdrop" id="demo-drawer" role="dialog" aria-modal="true" aria-labelledby="demo-drawer-title" data-open="false" inert>
+  <aside class="brand-drawer brand-glass brand-scroll">
+    <div class="brand-dialog-head">
+      <strong id="demo-drawer-title">Scene Inspector Sheet</strong>
+      <button class="brand-icon-close" type="button" aria-label="Close inspector" data-drawer-close><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="comp-rows" style="align-content:start">
+      <div class="brand-approval" data-approval data-decision="pending">
+        <div class="brand-approval-copy">
+          <strong>LiquidLens_Rig_02</strong>
+          <span>Narrow 380px container stacks actions automatically</span>
+        </div>
+        <div class="brand-approval-actions">
+          <button class="brand-button quiet sm" type="button" data-approval-action="reject" data-label="Declined">Skip</button>
+          <button class="brand-button primary sm" type="button" data-approval-action="approve" data-label="Locked">Lock</button>
+        </div>
+        <div class="brand-approval-done">
+          <span class="brand-status ok brand-approval-badge-ok"><svg aria-hidden="true"><use href="#i-check"/></svg>Locked</span>
+          <span class="brand-status bad brand-approval-badge-bad"><svg aria-hidden="true"><use href="#i-cross"/></svg>Skipped</span>
+          <button class="brand-button quiet sm" type="button" data-approval-action="reset">Reset</button>
+        </div>
+      </div>
+      <p class="brand-prose">Slide-over drawers glide <code>280ms</code> along X without triggering horizontal overflow, keeping floating Liquid Glass focused over the viewport.</p>
+    </div>
+    <div class="brand-dialog-foot">
+      <button class="brand-button secondary sm" type="button" data-drawer-close>Close</button>
+      <button class="brand-button primary sm" type="button" data-drawer-close data-toast="Applied scene sheet changes">Apply</button>
+    </div>
+  </aside>
+</div>
+<div class="brand-cmdk-backdrop" id="brand-cmdk" data-cmdk role="dialog" aria-modal="true" aria-label="Command palette" data-open="false" inert>
+  <div class="brand-cmdk brand-glass">
+    <div class="brand-cmdk-head">
+      <svg aria-hidden="true"><use href="#i-search"/></svg>
+      <input class="brand-cmdk-input" type="text" placeholder="Jump to section or run brand action..." aria-label="Search commands">
+      <button class="brand-button quiet sm" type="button" data-cmdk-close style="min-height:24px;padding:0 4px" aria-label="Close command palette"><kbd class="brand-kbd">Esc</kbd></button>
+    </div>
+    <div class="brand-cmdk-list brand-scroll" role="listbox" aria-label="Available commands">
+      <div class="brand-cmdk-group">Jump to section</div>
+      <button class="brand-cmdk-item" type="button" role="option" aria-selected="true" data-cmdk-scroll="#icons" data-keywords="icons svg sprite symbols 3d gizmo"><span>Icons (32 SVG Symbols)</span><span class="brand-cmdk-meta">#icons</span></button>
+      <button class="brand-cmdk-item" type="button" role="option" aria-selected="false" data-cmdk-scroll="#code-docs-3d" data-keywords="code docs 3d studio agent director"><span>Code, Docs &amp; Crucible 3D</span><span class="brand-cmdk-meta">#code-docs-3d</span></button>
+      <button class="brand-cmdk-item" type="button" role="option" aria-selected="false" data-cmdk-scroll="#chuyen-dong" data-keywords="motion fluted glass ticker blur ring"><span>Motion &amp; Interaction</span><span class="brand-cmdk-meta">#chuyen-dong</span></button>
+      <button class="brand-cmdk-item" type="button" role="option" aria-selected="false" data-cmdk-scroll="#cach-dung" data-keywords="usage rules guardrails agent contract"><span>Usage &amp; Agent Guardrails</span><span class="brand-cmdk-meta">#cach-dung</span></button>
+      <button class="brand-cmdk-item" type="button" role="option" aria-selected="false" data-cmdk-scroll="#chu" data-keywords="typography inter neo-grotesque fonts"><span>Typography (Inter Neo-Grotesque)</span><span class="brand-cmdk-meta">#chu</span></button>
+      <div class="brand-cmdk-group">Actions</div>
+      <button class="brand-cmdk-item" type="button" role="option" aria-selected="false" data-cmdk-click="#theme-toggle" data-toast="Toggled color theme" data-keywords="dark light theme appearance"><span>Toggle Light / Dark theme</span><span class="brand-cmdk-meta">Theme</span></button>
+      <button class="brand-cmdk-item" type="button" role="option" aria-selected="false" data-cmdk-click="[data-drawer-open='demo-drawer']" data-keywords="drawer sheet inspector"><span>Open Scene Inspector Sheet</span><span class="brand-cmdk-meta">Drawer</span></button>
+      <button class="brand-cmdk-item" type="button" role="option" aria-selected="false" data-cmdk-click="#undo-toast-demo" data-keywords="toast notification undo stack"><span>Trigger Actionable Undo Toast</span><span class="brand-cmdk-meta">Toast</span></button>
+      <button class="brand-cmdk-item" type="button" role="option" aria-selected="false" data-cmdk-click="#agent-replay" data-cmdk-scroll="#code-docs-3d" data-keywords="replay thinking approve"><span>Replay Agent Thinking &amp; Approval</span><span class="brand-cmdk-meta">Agent</span></button>
+      <button class="brand-cmdk-item" type="button" role="option" aria-selected="false" data-cmdk-click="[data-shortcuts-open='brand-shortcuts']" data-keywords="keyboard shortcuts keys help"><span>Show Keyboard Shortcuts</span><span class="brand-cmdk-meta">?</span></button>
+      <div class="brand-cmdk-empty" hidden>
+        <span>No matching commands found.</span>
+        <button class="brand-button secondary sm" type="button" data-cmdk-clear>Clear filter</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="brand-shortcuts-backdrop" id="brand-shortcuts" data-shortcuts role="dialog" aria-modal="true" aria-labelledby="brand-shortcuts-title" data-open="false" inert>
+  <div class="brand-shortcuts brand-glass brand-scroll">
+    <div class="brand-dialog-head">
+      <strong id="brand-shortcuts-title">Keyboard Shortcuts</strong>
+      <button class="brand-icon-close" type="button" aria-label="Close keyboard shortcuts" data-shortcuts-close><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="brand-shortcuts-grid">
+      <div class="brand-shortcuts-group">
+        <span class="brand-shortcuts-title">Global</span>
+        <div class="brand-shortcut-row"><span>Command Palette</span><span class="brand-shortcut-keys"><kbd class="brand-kbd" data-mod-key>Ctrl</kbd><kbd class="brand-kbd">K</kbd></span></div>
+        <div class="brand-shortcut-row"><span>Keyboard Shortcuts</span><span class="brand-shortcut-keys"><kbd class="brand-kbd">?</kbd></span></div>
+        <div class="brand-shortcut-row"><span>Dismiss overlay</span><span class="brand-shortcut-keys"><kbd class="brand-kbd">Esc</kbd></span></div>
+      </div>
+      <div class="brand-shortcuts-group">
+        <span class="brand-shortcuts-title">3D Viewport</span>
+        <div class="brand-shortcut-row"><span>Move / Rotate / Scale</span><span class="brand-shortcut-keys"><kbd class="brand-kbd">G</kbd><kbd class="brand-kbd">R</kbd><kbd class="brand-kbd">S</kbd></span></div>
+        <div class="brand-shortcut-row"><span>Fine scrub X/Y/Z axis</span><span class="brand-shortcut-keys"><kbd class="brand-kbd">Shift</kbd><kbd class="brand-kbd">Drag</kbd></span></div>
+        <div class="brand-shortcut-row"><span>Reset axis default</span><span class="brand-shortcut-keys"><kbd class="brand-kbd">2x Click</kbd></span></div>
+      </div>
+      <div class="brand-shortcuts-group">
+        <span class="brand-shortcuts-title">AI Director</span>
+        <div class="brand-shortcut-row"><span>Send prompt pass</span><span class="brand-shortcut-keys"><kbd class="brand-kbd">Enter</kbd></span></div>
+        <div class="brand-shortcut-row"><span>Pick look option</span><span class="brand-shortcut-keys"><kbd class="brand-kbd">1</kbd><kbd class="brand-kbd">2</kbd><kbd class="brand-kbd">3</kbd></span></div>
+      </div>
+      <div class="brand-shortcuts-group">
+        <span class="brand-shortcuts-title">Panels &amp; Menus</span>
+        <div class="brand-shortcut-row"><span>Navigate items</span><span class="brand-shortcut-keys"><kbd class="brand-kbd">Up</kbd><kbd class="brand-kbd">Down</kbd></span></div>
+        <div class="brand-shortcut-row"><span>Loop dialog focus</span><span class="brand-shortcut-keys"><kbd class="brand-kbd">Tab</kbd></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<!--brand:js-->
+<script>
+const PALETTE = [
+  { name: "White Canvas", hex: "#ffffff", share: 48 },
+  { name: "Ink", hex: "#0d0d0d", share: 18 },
+  { name: "Dark Canvas", hex: "#111114", share: 16 },
+  { name: "Action", hex: "#181818", share: 10 },
+  { name: "Dark Surface", hex: "#222226", share: 5 },
+  { name: "Neutral Shade", hex: "#d4d4d8", share: 2 },
+  { name: "Molten (3D only)", hex: "#fc9132", share: 1 },
+];
+const PAIRS = [
+  { text: "#0d0d0d", background: "#ffffff" },
+  { text: "#ffffff", background: "#111114" },
+  { text: "#ffffff", background: "#181818" },
+  { text: "#ffffff", background: "#222226" },
+];
+
+const showToast = (message) => window.CodePawlBrand.showBrandToast(message);
+const copyHex = (hex) => window.CodePawlBrand.copyBrandText(hex);
+
+const STATUS_SWATCH_TOKENS = [
+  { name: "OK / Pass", cssVar: "--ok" },
+  { name: "Info / Doc", cssVar: "--info" },
+  { name: "Warning", cssVar: "--warn" },
+  { name: "Error / Lint", cssVar: "--bad" },
+];
+const SYNTAX_SWATCH_TOKENS = [
+  { name: "Code Surface", cssVar: "--code-bg" },
+  { name: "Keyword", cssVar: "--syn-keyword" },
+  { name: "String", cssVar: "--syn-string" },
+  { name: "Function", cssVar: "--syn-fn" },
+  { name: "Number", cssVar: "--syn-number" },
+  { name: "Property", cssVar: "--syn-prop" },
+  { name: "3D Axis X", cssVar: "--axis-x" },
+  { name: "3D Axis Y", cssVar: "--axis-y" },
+  { name: "3D Axis Z", cssVar: "--axis-z" },
+  { name: "3D Active", cssVar: "--viewport-select" },
+];
+function renderDynamicSwatches(containerId, list) {
+  const host = document.getElementById(containerId);
+  if (!host) return;
+  host.innerHTML = "";
+  const styles = getComputedStyle(document.documentElement);
+  for (const item of list) {
+    const val = styles.getPropertyValue(item.cssVar).trim();
+    const swatch = document.createElement("button");
+    swatch.type = "button";
+    swatch.className = "swatch";
+    swatch.setAttribute("aria-label", "Copy " + item.name + " " + val);
+    swatch.innerHTML = '<span class="swatch-dot"></span><span class="swatch-name"></span><span class="swatch-hex"></span>';
+    swatch.querySelector(".swatch-dot").style.background = "var(" + item.cssVar + ")";
+    swatch.querySelector(".swatch-name").textContent = item.name;
+    swatch.querySelector(".swatch-hex").textContent = val;
+    swatch.addEventListener("click", () => copyHex(val));
+    host.append(swatch);
+  }
+}
+function refreshTokenSwatches() {
+  renderDynamicSwatches("status-swatches", STATUS_SWATCH_TOKENS);
+  renderDynamicSwatches("syntax-swatches", SYNTAX_SWATCH_TOKENS);
+}
+
+function luminance(hex) {
+  const channels = [1, 3, 5].map((start) => parseInt(hex.slice(start, start + 2), 16) / 255);
+  const linear = channels.map((value) => (value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
+}
+function contrast(first, second) {
+  const lighter = Math.max(luminance(first), luminance(second));
+  const darker = Math.min(luminance(first), luminance(second));
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
+const share = document.getElementById("share");
+const swatches = document.getElementById("swatches");
+for (const colour of PALETTE) {
+  const segment = document.createElement("button");
+  segment.type = "button";
+  segment.style.setProperty("--share", colour.share);
+  segment.style.background = colour.hex;
+  segment.title = colour.name + " " + colour.hex;
+  segment.setAttribute("aria-label", "Copy " + colour.name + " " + colour.hex);
+  segment.addEventListener("click", () => copyHex(colour.hex));
+  share.append(segment);
+
+  const swatch = document.createElement("button");
+  swatch.type = "button";
+  swatch.className = "swatch";
+  swatch.setAttribute("aria-label", "Copy " + colour.name + " " + colour.hex);
+  swatch.innerHTML = '<span class="swatch-dot"></span><span class="swatch-name"></span><span class="swatch-hex"></span>';
+  swatch.querySelector(".swatch-dot").style.background = colour.hex;
+  swatch.querySelector(".swatch-name").textContent = colour.name;
+  swatch.querySelector(".swatch-hex").textContent = colour.hex;
+  swatch.addEventListener("click", () => copyHex(colour.hex));
+  swatches.append(swatch);
+}
+
+const pairs = document.getElementById("pairs");
+for (const pair of PAIRS) {
+  const ratio = contrast(pair.text, pair.background);
+  const passes = ratio >= 4.5;
+  const card = document.createElement("div");
+  card.className = "pair";
+  card.style.background = pair.background;
+  card.style.color = pair.text;
+  card.innerHTML =
+    '<span class="pair-sample">Aa</span><span class="pair-ratio"><svg aria-hidden="true" style="color:' +
+    (passes ? "#2e7d4f" : "#c0392b") + '"><use href="#' + (passes ? "i-check" : "i-cross") + '"/></svg>' +
+    ratio.toFixed(1) + ":1</span>";
+  pairs.append(card);
+}
+
+const demo = document.getElementById("ui-demo");
+document.querySelectorAll(".ui-demo").forEach((container) => container.append(demo.content.cloneNode(true)));
+
+document.querySelectorAll(".file-list").forEach((list) => {
+  for (const file of list.dataset.files.split(" ")) {
+    const link = document.createElement("a");
+    link.className = "brand-chip brand-mono";
+    link.href = list.dataset.folder + "/" + file;
+    link.download = "";
+    link.innerHTML = '<svg aria-hidden="true"><use href="#i-down"/></svg>';
+    link.append(file.replace(/^youtube\//, ""));
+    list.append(link);
+  }
+});
+
+const root = document.documentElement;
+function storedTheme() {
+  try { return localStorage.getItem("brandkit-theme"); } catch (error) { return null; }
+}
+const initialTheme = storedTheme() || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+root.dataset.theme = initialTheme;
+refreshTokenSwatches();
+document.getElementById("theme-toggle").addEventListener("click", () => {
+  const next = root.dataset.theme === "dark" ? "light" : "dark";
+  root.dataset.theme = next;
+  try { localStorage.setItem("brandkit-theme", next); } catch (error) { /* private window: the choice lasts for this visit */ }
+  requestAnimationFrame(refreshTokenSwatches);
+});
+
+const blurRange = document.getElementById("glass-blur-range");
+const blurReadout = document.getElementById("glass-blur-readout");
+if (blurRange && blurReadout) {
+  blurRange.addEventListener("input", () => {
+    const px = blurRange.value + "px";
+    blurReadout.textContent = blurRange.value + " px";
+    document.querySelectorAll(".glass-scene, .brand-menu, .brand-tooltip").forEach((node) => node.style.setProperty("--glass-blur", px));
+  });
+}
+
+let motionSlowScale = 1;
+const slowButton = document.getElementById("motion-slow");
+function playCurveRow(row) {
+  const track = row.querySelector(".curve-track");
+  const puck = row.querySelector(".curve-puck");
+  if (!track || !puck) return;
+  const dist = Math.max(0, track.clientWidth - puck.offsetWidth);
+  const ms = Number(row.dataset.duration || 180) * motionSlowScale;
+  const ease = row.dataset.easing || "var(--ease-out)";
+  puck.style.transition = "none";
+  puck.style.transform = "translateX(0)";
+  puck.getBoundingClientRect();
+  requestAnimationFrame(() => {
+    puck.style.transition = "transform " + ms + "ms " + ease;
+    puck.style.transform = "translateX(" + dist + "px)";
+  });
+}
+function replayAllCurves() {
+  if (document.hidden) return;
+  document.querySelectorAll(".curve-row").forEach((row) => playCurveRow(row));
+}
+document.querySelectorAll(".curve-row").forEach((row) => {
+  row.addEventListener("click", () => playCurveRow(row));
+});
+const replayButton = document.getElementById("motion-replay");
+if (replayButton) replayButton.addEventListener("click", replayAllCurves);
+if (slowButton) {
+  slowButton.addEventListener("click", () => {
+    const active = slowButton.getAttribute("aria-pressed") === "true";
+    slowButton.setAttribute("aria-pressed", String(!active));
+    motionSlowScale = active ? 1 : 4;
+    replayAllCurves();
+  });
+}
+
+const staggerButton = document.getElementById("stagger-replay");
+const staggerItems = Array.from(document.querySelectorAll("#stagger-list .stagger-item"));
+function replayStagger() {
+  if (document.hidden) return;
+  staggerItems.forEach((item) => {
+    item.style.transitionDelay = "0ms";
+    item.classList.add("is-reset");
+  });
+  if (staggerItems[0]) staggerItems[0].getBoundingClientRect();
+  requestAnimationFrame(() => {
+    staggerItems.forEach((item, idx) => {
+      item.style.transitionDelay = idx * 45 * motionSlowScale + "ms";
+      item.classList.remove("is-reset");
+    });
+  });
+}
+if (staggerButton) staggerButton.addEventListener("click", replayStagger);
+
+const motionSection = document.getElementById("chuyen-dong");
+if (motionSection && "IntersectionObserver" in window) {
+  const motionObserver = new IntersectionObserver((entries) => {
+    if (entries.some((entry) => entry.isIntersecting)) {
+      replayAllCurves();
+      motionObserver.disconnect();
+    }
+  }, { threshold: 0.25 });
+  motionObserver.observe(motionSection);
+} else {
+  replayAllCurves();
+}
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && motionSection) replayAllCurves();
+});
+
+const sheenPad = document.getElementById("sheen-pad");
+const sheenState = document.getElementById("sheen-state");
+if (sheenPad && sheenState) {
+  let settleTimer;
+  sheenPad.addEventListener("pointerenter", () => {
+    clearTimeout(settleTimer);
+    sheenState.textContent = "Hover 180ms";
+  });
+  sheenPad.addEventListener("pointerleave", () => {
+    sheenState.textContent = "Unhover 320ms";
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(() => { sheenState.textContent = "Idle"; }, 320);
+  });
+  sheenPad.addEventListener("pointerdown", () => {
+    clearTimeout(settleTimer);
+    sheenState.textContent = "Pressed 0.99";
+  });
+  sheenPad.addEventListener("pointerup", () => {
+    sheenState.textContent = "Hover 180ms";
+  });
+  sheenPad.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      sheenState.textContent = "Activated";
+      showToast("Sheen pad toggled");
+    }
+  });
+}
+
+const codeModeBtn = document.getElementById("code-mode-toggle");
+const codeApi = document.getElementById("code-snippet-api");
+const codeCli = document.getElementById("code-snippet-cli");
+const codeFilename = document.getElementById("code-filename");
+const editorCopyBtn = document.getElementById("editor-copy-btn");
+if (codeModeBtn && codeApi && codeCli && codeFilename) {
+  codeModeBtn.addEventListener("click", () => {
+    const showingCli = codeModeBtn.getAttribute("aria-pressed") === "true";
+    codeModeBtn.setAttribute("aria-pressed", String(!showingCli));
+    codeModeBtn.textContent = showingCli ? "CLI View" : "JS API";
+    codeApi.hidden = !showingCli;
+    codeCli.hidden = showingCli;
+    codeFilename.textContent = showingCli ? "foundry-scene.cru.js" : "terminal.sh";
+  });
+}
+if (editorCopyBtn) {
+  editorCopyBtn.addEventListener("click", () => {
+    const src = codeCli && !codeCli.hidden ? codeCli.textContent : (codeApi ? codeApi.textContent : "");
+    copyHex(src.trim().slice(0, 64) + "...");
+  });
+}
+
+function bindSliderValue(rangeId, valueId) {
+  const input = document.getElementById(rangeId);
+  const output = document.getElementById(valueId);
+  if (!input || !output) return;
+  input.addEventListener("input", () => { output.textContent = Number(input.value).toFixed(2); });
+}
+bindSliderValue("pbr-roughness", "pbr-roughness-val");
+bindSliderValue("pbr-transmission", "pbr-transmission-val");
+
+const timelineScrub = document.getElementById("timeline-scrub");
+const timelineHead = document.getElementById("timeline-playhead");
+const timelineFrameVal = document.getElementById("timeline-frame-val");
+if (timelineScrub && timelineHead && timelineFrameVal) {
+  timelineScrub.addEventListener("input", () => {
+    const frame = Number(timelineScrub.value);
+    timelineHead.style.left = Math.round((frame / 240) * 100) + "%";
+    timelineFrameVal.textContent = "frame " + frame + " / 240";
+  });
+}
+
+const thinkingBox = document.getElementById("agent-thinking");
+const thinkingLabel = document.getElementById("agent-thinking-label");
+const agentReplayButton = document.getElementById("agent-replay");
+const approvalSlot = document.getElementById("agent-approval-slot");
+let thinkingTimerIds = [];
+function replayThinkingRun() {
+  thinkingTimerIds.forEach((timerId) => clearTimeout(timerId));
+  thinkingTimerIds = [];
+  if (!thinkingBox || !thinkingLabel) return;
+  const phases = ["Planning camera arc", "Building ribbon geometry", "Glazing refractive pass", "Shot ready for review"];
+  if (approvalSlot && window.CodePawlBrand) window.CodePawlBrand.showBrandApproval(approvalSlot, false);
+  thinkingBox.dataset.state = "working";
+  thinkingLabel.textContent = phases[0];
+  if (document.hidden) {
+    thinkingBox.dataset.state = "done";
+    thinkingLabel.textContent = phases[phases.length - 1];
+    if (approvalSlot && window.CodePawlBrand) window.CodePawlBrand.showBrandApproval(approvalSlot, true);
+    return;
+  }
+  thinkingTimerIds.push(setTimeout(() => { thinkingLabel.textContent = phases[1]; }, 700));
+  thinkingTimerIds.push(setTimeout(() => { thinkingLabel.textContent = phases[2]; }, 1400));
+  thinkingTimerIds.push(setTimeout(() => {
+    thinkingBox.dataset.state = "done";
+    thinkingLabel.textContent = phases[3];
+    if (approvalSlot && window.CodePawlBrand) window.CodePawlBrand.showBrandApproval(approvalSlot, true);
+  }, 2100));
+}
+if (agentReplayButton) agentReplayButton.addEventListener("click", replayThinkingRun);
+
+const ringSweepButton = document.getElementById("ring-sweep-btn");
+const demoRing = document.getElementById("demo-ring");
+let ringTimerIds = [];
+if (ringSweepButton && demoRing) {
+  ringSweepButton.addEventListener("click", () => {
+    ringTimerIds.forEach((timerId) => clearTimeout(timerId));
+    ringTimerIds = [];
+    if (!window.CodePawlBrand) return;
+    window.CodePawlBrand.setBrandRingProgress(demoRing, 18);
+    if (document.hidden) {
+      window.CodePawlBrand.setBrandRingProgress(demoRing, 100);
+      return;
+    }
+    ringTimerIds.push(setTimeout(() => window.CodePawlBrand.setBrandRingProgress(demoRing, 64), 220));
+    ringTimerIds.push(setTimeout(() => {
+      window.CodePawlBrand.setBrandRingProgress(demoRing, 100);
+      window.CodePawlBrand.showBrandToast("Render pass complete");
+    }, 520));
+  });
+}
+
+const blurReplayButton = document.getElementById("blur-replay-btn");
+const blurDemoGroup = document.getElementById("blur-demo-group");
+if (blurReplayButton && blurDemoGroup) {
+  blurReplayButton.addEventListener("click", () => {
+    if (window.CodePawlBrand) window.CodePawlBrand.triggerBrandBlurIn(blurDemoGroup);
+  });
+}
+
+const usageTabs = document.getElementById("usage-tabs");
+const usageRules = Array.from(document.querySelectorAll("#usage-matrix .usage-rule"));
+const usageCountChip = document.getElementById("usage-count");
+if (usageTabs) {
+  usageTabs.querySelectorAll("[data-usage-filter]").forEach((usageTab) => {
+    usageTab.addEventListener("click", () => {
+      const selectedFilter = usageTab.dataset.usageFilter || "all";
+      let visibleCount = 0;
+      usageRules.forEach((ruleCard) => {
+        const shouldHide = selectedFilter !== "all" && ruleCard.dataset.domain !== selectedFilter;
+        ruleCard.hidden = shouldHide;
+        if (!shouldHide) visibleCount += 1;
+      });
+      if (usageCountChip) {
+        usageCountChip.textContent = visibleCount + (visibleCount === 1 ? " rule" : " rules");
+      }
+    });
+  });
+}
+
+const flutedStage = document.getElementById("fluted-stage");
+const flutedLayer = document.getElementById("fluted-layer");
+const flutedHandle = document.getElementById("fluted-handle");
+const revealReplayButton = document.getElementById("reveal-replay");
+const opticalHeadline = document.getElementById("optical-headline");
+function setFlutedSplit(percentValue, dragging) {
+  if (!flutedStage) return;
+  const clampedPercent = Math.max(12, Math.min(88, percentValue));
+  if (flutedLayer) flutedLayer.dataset.dragging = dragging ? "true" : "false";
+  if (flutedHandle) flutedHandle.dataset.dragging = dragging ? "true" : "false";
+  flutedStage.style.setProperty("--split", clampedPercent.toFixed(1) + "%");
+}
+if (flutedStage) {
+  const handleStagePointer = (event, dragging) => {
+    const stageRect = flutedStage.getBoundingClientRect();
+    if (!stageRect.width) return;
+    const ratio = (event.clientX - stageRect.left) / stageRect.width;
+    setFlutedSplit(ratio * 100, dragging);
+  };
+  flutedStage.addEventListener("pointermove", (event) => handleStagePointer(event, true));
+  flutedStage.addEventListener("pointerdown", (event) => handleStagePointer(event, true));
+  flutedStage.addEventListener("pointerleave", () => setFlutedSplit(52, false));
+}
+if (revealReplayButton && opticalHeadline) {
+  revealReplayButton.addEventListener("click", () => {
+    if (window.CodePawlBrand) window.CodePawlBrand.triggerBrandReveal(opticalHeadline);
+    if (flutedStage) {
+      setFlutedSplit(92, true);
+      flutedStage.getBoundingClientRect();
+      requestAnimationFrame(() => setFlutedSplit(52, false));
+    }
+  });
+}
+
+const tickerReplayButton = document.getElementById("ticker-replay");
+if (tickerReplayButton) {
+  tickerReplayButton.addEventListener("click", () => {
+    document.querySelectorAll("[data-ticker]").forEach((tickerNode) => {
+      if (window.CodePawlBrand) window.CodePawlBrand.animateBrandTicker(tickerNode);
+    });
+  });
+}
+
+const undoToastDemoButton = document.getElementById("undo-toast-demo");
+if (undoToastDemoButton) {
+  let demoUndoCounter = 1;
+  undoToastDemoButton.addEventListener("click", () => {
+    if (!window.CodePawlBrand) return;
+    const nodeName = "LiquidRibbon_0" + demoUndoCounter;
+    demoUndoCounter += 1;
+    window.CodePawlBrand.showBrandToast("Removed " + nodeName, {
+      actionLabel: "Undo",
+      onAction: () => window.CodePawlBrand.showBrandToast("Restored " + nodeName),
+    });
+  });
+}
+
+const BRAND_ICONS = [
+  { id: "i-check", label: "check", group: "ui" },
+  { id: "i-cross", label: "cross", group: "ui" },
+  { id: "i-warn", label: "warn", group: "ui" },
+  { id: "i-info", label: "info", group: "ui" },
+  { id: "i-search", label: "search", group: "ui" },
+  { id: "i-x", label: "x", group: "ui" },
+  { id: "i-tick", label: "tick", group: "ui" },
+  { id: "i-chevron", label: "chevron", group: "ui" },
+  { id: "i-arrow-up", label: "arrow-up", group: "ui" },
+  { id: "i-copy", label: "copy", group: "ui" },
+  { id: "i-down", label: "down", group: "ui" },
+  { id: "i-upload", label: "upload", group: "ui" },
+  { id: "i-retry", label: "retry", group: "ui" },
+  { id: "i-play", label: "play", group: "ui" },
+  { id: "i-stop", label: "stop", group: "ui" },
+  { id: "i-sliders", label: "sliders", group: "ui" },
+  { id: "i-layers", label: "layers", group: "ui" },
+  { id: "i-lock", label: "lock", group: "ui" },
+  { id: "i-thumb-up", label: "thumb-up", group: "ui" },
+  { id: "i-eye", label: "eye", group: "ui" },
+  { id: "i-trash", label: "trash", group: "ui" },
+  { id: "i-plus", label: "plus", group: "ui" },
+  { id: "i-spark", label: "spark", group: "3d" },
+  { id: "i-cube", label: "cube", group: "3d" },
+  { id: "i-camera", label: "camera", group: "3d" },
+  { id: "i-gizmo", label: "gizmo", group: "3d" },
+  { id: "i-wireframe", label: "wireframe", group: "3d" },
+  { id: "i-glaze", label: "glaze", group: "3d" },
+  { id: "i-keyframe", label: "keyframe", group: "3d" },
+  { id: "i-sun-light", label: "sun-light", group: "3d" },
+  { id: "i-viewport", label: "viewport", group: "3d" },
+  { id: "i-code", label: "code", group: "3d" },
+];
+
+const iconGridHost = document.getElementById("icon-grid");
+const iconTabs = document.getElementById("icon-tabs");
+const iconCountChip = document.getElementById("icon-count");
+if (iconGridHost) {
+  const iconCards = BRAND_ICONS.map((iconItem) => {
+    const iconCard = document.createElement("button");
+    iconCard.type = "button";
+    iconCard.className = "brand-icon-card";
+    iconCard.dataset.group = iconItem.group;
+    iconCard.setAttribute("aria-label", "Copy <svg><use href=\"#" + iconItem.id + "\"/></svg>");
+    iconCard.innerHTML = '<svg aria-hidden="true"><use href="#' + iconItem.id + '"/></svg><span class="brand-icon-name">' + iconItem.label + "</span>";
+    iconCard.addEventListener("click", () => {
+      copyHex('<svg aria-hidden="true"><use href="#' + iconItem.id + '"/></svg>');
+    });
+    iconGridHost.append(iconCard);
+    return iconCard;
+  });
+
+  if (iconTabs) {
+    iconTabs.querySelectorAll("[data-icon-filter]").forEach((filterTab) => {
+      filterTab.addEventListener("click", () => {
+        const filterKey = filterTab.dataset.iconFilter || "all";
+        let visibleIconCount = 0;
+        iconCards.forEach((iconCard) => {
+          const shouldHide = filterKey !== "all" && iconCard.dataset.group !== filterKey;
+          iconCard.hidden = shouldHide;
+          if (!shouldHide) visibleIconCount += 1;
+        });
+        if (iconCountChip) {
+          iconCountChip.textContent = visibleIconCount + (visibleIconCount === 1 ? " icon" : " icons");
+        }
+      });
+    });
+  }
+}
+</script>
+</body>
+</html>

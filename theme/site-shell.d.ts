@@ -1,0 +1,1 @@
+export function initSiteShell(): () => void;
