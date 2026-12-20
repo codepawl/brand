@@ -799,12 +799,13 @@ function bindDropdown(drop) {
       const vh = document.documentElement.clientHeight;
       const isFull = drop.classList.contains('full');
       const alignRight = menu.classList.contains('align-right');
-      const maxW = Math.max(204, vw - 24);
+      const maxW = Math.max(0, vw - 24);
       menu.style.position = 'fixed';
       menu.style.maxWidth = maxW + 'px';
       if (isFull) {
-        menu.style.minWidth = '0px';
-        menu.style.width = Math.min(Math.round(rect.width), maxW) + 'px';
+        // Include the checkmark and menu padding even when the trigger is narrower.
+        menu.style.minWidth = Math.min(Math.ceil(rect.width), maxW) + 'px';
+        menu.style.width = 'max-content';
       } else {
         menu.style.width = '';
         menu.style.minWidth = Math.min(Math.max(204, Math.round(rect.width)), maxW) + 'px';
@@ -815,7 +816,7 @@ function bindDropdown(drop) {
       menu.style.left = '0px';
       menu.style.right = 'auto';
       const menuH = Math.max(menu.offsetHeight || 180, 120);
-      const menuW = Math.max(menu.offsetWidth || 204, isFull ? Math.round(rect.width) : 204);
+      const menuW = menu.offsetWidth;
       const spaceAbove = rect.top - 12;
       const spaceBelow = vh - rect.bottom - 12;
       const openUp = wantUp ? spaceAbove >= menuH || spaceAbove > spaceBelow : spaceBelow < menuH && spaceAbove > spaceBelow;
