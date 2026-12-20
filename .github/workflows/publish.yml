@@ -28,6 +28,7 @@ jobs:
       - name: Publish @codepawlhq/theme
         working-directory: theme
         run: |
+          npm --version
           tgz=$(pnpm pack | tail -n 1)
           npm publish "$tgz" --access public --provenance
       - name: Publish @codepawlhq/ui
