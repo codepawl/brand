@@ -59,7 +59,7 @@
   pointer-events: none;
   opacity: 0;
   background: linear-gradient(to bottom, color-mix(in srgb, var(--cp-shell-bg) 78%, transparent) 0%, transparent 100%);
-  transition: opacity 240ms var(--ease-out, var(--site-ease-out, cubic-bezier(0.22, 1, 0.36, 1)));
+  transition: opacity 220ms var(--ease-out, var(--site-ease-out, cubic-bezier(0.22, 1, 0.36, 1)));
 }
 
 .cp-header-scrim[data-scrolled="true"] {
@@ -69,40 +69,45 @@
 [data-site-header],
 .themed:not(.viewer) .nav {
   position: sticky;
-  inset-block-start: 0;
   z-index: 30;
   inline-size: 100%;
-  max-inline-size: 100%;
   min-inline-size: 0;
-  min-block-size: var(--nav-height, 64px);
   margin-inline: auto;
-  border-radius: 999px;
-  background: transparent;
-  box-shadow: none;
-  transition:
-    inset-block-start 280ms var(--ease-out, var(--site-ease-out, cubic-bezier(0.22, 1, 0.36, 1))),
-    max-inline-size 320ms var(--ease-out, var(--site-ease-out, cubic-bezier(0.22, 1, 0.36, 1))),
-    padding-inline 320ms var(--ease-out, var(--site-ease-out, cubic-bezier(0.22, 1, 0.36, 1))),
-    background-color 260ms var(--ease-out, var(--site-ease-out, cubic-bezier(0.22, 1, 0.36, 1))),
-    box-shadow 260ms var(--ease-out, var(--site-ease-out, cubic-bezier(0.22, 1, 0.36, 1)));
 }
 
 @media (min-width: 961px) {
+  [data-site-header],
+  .themed:not(.viewer) .nav,
   [data-site-header][data-scrolled="true"],
   .themed:not(.viewer) .nav[data-scrolled="true"] {
     inset-block-start: 10px;
     max-inline-size: min(1248px, calc(100% - 24px));
-    min-block-size: 54px;
+    min-block-size: 56px;
     block-size: auto;
-    padding-inline: 28px 14px;
+    padding-block: 0;
+    padding-inline: 24px 14px;
     border-radius: 999px;
-    background: linear-gradient(
-      180deg,
-      var(--cp-shell-glass-top),
-      var(--cp-shell-glass-bottom)
-    );
-    -webkit-backdrop-filter: blur(20px) saturate(1.8);
-    backdrop-filter: blur(20px) saturate(1.8);
+    background-color: transparent;
+    background-image: none;
+    box-shadow:
+      inset 0 1px 0 transparent,
+      inset 0 0 0 1px transparent,
+      0 10px 28px transparent;
+    -webkit-backdrop-filter: blur(0px) saturate(1);
+    backdrop-filter: blur(0px) saturate(1);
+    transition:
+      background-color 220ms var(--ease-out, var(--site-ease-out, cubic-bezier(0.22, 1, 0.36, 1))),
+      box-shadow 220ms var(--ease-out, var(--site-ease-out, cubic-bezier(0.22, 1, 0.36, 1))),
+      -webkit-backdrop-filter 220ms var(--ease-out, var(--site-ease-out, cubic-bezier(0.22, 1, 0.36, 1))),
+      backdrop-filter 220ms var(--ease-out, var(--site-ease-out, cubic-bezier(0.22, 1, 0.36, 1)));
+  }
+
+  [data-site-header][data-scrolled="true"],
+  .themed:not(.viewer) .nav[data-scrolled="true"] {
+    background-color: color-mix(in srgb, var(--cp-shell-surface) 84%, transparent);
+    background-image: none;
+    -webkit-backdrop-filter: blur(22px) saturate(1.8);
+    backdrop-filter: blur(22px) saturate(1.8);
     box-shadow:
       inset 0 1px 0 var(--cp-shell-glass-highlight),
       inset 0 0 0 1px var(--cp-shell-glass-ring),
@@ -115,20 +120,41 @@
     display: none;
   }
 
+  [data-site-header],
+  .themed:not(.viewer) .nav,
   [data-site-header][data-scrolled="true"],
   .themed:not(.viewer) .nav[data-scrolled="true"] {
+    inset-block-start: 0;
+    max-inline-size: 100%;
+    min-block-size: 56px;
     border-radius: 0;
-    background: color-mix(in srgb, var(--cp-shell-bg) 72%, transparent);
-    -webkit-backdrop-filter: blur(18px) saturate(1.6);
-    backdrop-filter: blur(18px) saturate(1.6);
+    background-color: transparent;
+    background-image: none;
+    box-shadow: inset 0 -1px 0 transparent;
+    -webkit-backdrop-filter: blur(0px) saturate(1);
+    backdrop-filter: blur(0px) saturate(1);
+    transition:
+      background-color 200ms var(--ease-out, var(--site-ease-out, cubic-bezier(0.22, 1, 0.36, 1))),
+      box-shadow 200ms var(--ease-out, var(--site-ease-out, cubic-bezier(0.22, 1, 0.36, 1))),
+      -webkit-backdrop-filter 200ms var(--ease-out, var(--site-ease-out, cubic-bezier(0.22, 1, 0.36, 1))),
+      backdrop-filter 200ms var(--ease-out, var(--site-ease-out, cubic-bezier(0.22, 1, 0.36, 1)));
+  }
+
+  [data-site-header][data-scrolled="true"],
+  .themed:not(.viewer) .nav[data-scrolled="true"] {
+    background-color: color-mix(in srgb, var(--cp-shell-bg) 86%, transparent);
+    -webkit-backdrop-filter: blur(20px) saturate(1.6);
+    backdrop-filter: blur(20px) saturate(1.6);
     box-shadow: inset 0 -1px 0 var(--cp-shell-border);
   }
 }
 
 /* Static non-hydrated HTML pages (privacy, terms, security, 404) carry frosted glass by default */
 body:not(:has(#root)):not(.themed) [data-site-header] {
+  inset-block-start: 0;
+  max-inline-size: 100%;
   border-radius: 0;
-  background: color-mix(in srgb, var(--cp-shell-bg) 88%, transparent);
+  background-color: color-mix(in srgb, var(--cp-shell-bg) 90%, transparent);
   -webkit-backdrop-filter: blur(18px) saturate(1.5);
   backdrop-filter: blur(18px) saturate(1.5);
   box-shadow: inset 0 -1px 0 var(--cp-shell-border);
@@ -227,7 +253,7 @@ body:not(:has(#root)):not(.themed) [data-site-header] {
   [data-site-header][data-scrolled="true"],
   .themed:not(.viewer) .nav[data-scrolled="true"],
   body:not(:has(#root)):not(.themed) [data-site-header] {
-    background: var(--cp-shell-surface);
+    background-color: var(--cp-shell-surface);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
