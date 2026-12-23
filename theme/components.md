@@ -161,6 +161,4 @@ For bundled apps, import `@codepawlhq/theme/brand.css` (or `@codepawlhq/theme/to
 ```sh
 node theme/build.mjs
 node theme/check-brand.mjs brandkit.html theme/brand.js CodePawl Crucible
-node ~/.agents/skills/tasteful/scripts/check-tasteful.mjs theme --skip-brand
-node ~/.agents/tools/house-lint/house-lint.mjs theme
 ```

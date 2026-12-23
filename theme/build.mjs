@@ -428,8 +428,6 @@ function writeDesignMd() {
     '```sh',
     'node theme/build.mjs',
     'node theme/check-brand.mjs brandkit.html theme/brand.js theme/icons.svg CodePawl Crucible',
-    'node ~/.agents/skills/tasteful/scripts/check-tasteful.mjs theme --skip-brand',
-    'node ~/.agents/tools/house-lint/house-lint.mjs theme',
     '```',
     '',
   ];
