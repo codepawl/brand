@@ -20,6 +20,7 @@ const SURFACES = [
   { host: 'codepawl.com', brand: 'CodePawl' },
   { host: 'an.codepawl.com', brand: 'CodePawl' },
   { host: 'crucible.codepawl.com', brand: 'Crucible' },
+  { host: 'pho.codepawl.com', brand: 'CodePawl' },
 ];
 
 function kitFile(brand, suffix) {

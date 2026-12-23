@@ -109,8 +109,8 @@ Applies to `codepawl.com`, `an.codepawl.com`, and `crucible.codepawl.com`.
 - **Subtitles**: Never place role subtitles (such as Studio or Engine 3D) under or beside logos.
 - **Media corner radius**: `6px`
 - **Product showcases**: Real Crucible 3D renders across multi-ratio surfaces (21:9 banners, 16:9 heroes and video cards, 16:10 viewports, and 1:1 galleries, zero baked HUD overlays).
-- **Editorial covers & banners**: Diverse pure optical and mathematical geometry across seamless dreamy pastel light-field sweeps (16:9 heroes/slides/video, 21:9 headers, 4:5 portrait cards, and 1:1 posts, always 6px corners). Mix translucent liquid-glass curving ribbons, optical refractive lenses, Mobius minimal loops, stepped architectural reliefs, and nested polyhedra floating off-center in 65-70% endless pastel atmospheric mist with soft-focus optical halation, gentle caustics, and subtle film grain. Strict bans: zero nature, plants, grass, trees, flowers, water, windows, table ledges, dark blacks, sharp CGI gloss, sci-fi neon, or text overlays. Rotate 5 pastel sweeps across a series: blush-peach, ice-periwinkle, celadon-mint, wisteria-lilac, warm champagne.
-- **Post grid layout**: OpenAI News 3-column square-cover grid (repeat(3, minmax(0, 1fr)) desktop, 2 tablet, 1 mobile) for post feeds, complemented by 21:9 banners, 16:9 heroes/video/slides, 16:10 viewport frames, and 4:5 editorial cards, each with 6px corners, left-aligned Inter 500 title, and quiet Category + Date line.
+- **Editorial covers & banners**: Unified 1970s ink-and-watercolor editorial illustrations on warm cream paper for all new products, portfolio case studies, and blog/update covers. Aim for a softly faded, aged vintage print feel with muted contrast, sparse minimal linework, and a high-signal visual metaphor that clearly communicates what the product or post actually does. Generate with gemini-nano-banana-3 (3:2 at 2K, center-cropped to 1280x800 WebP q=90 method=6) using theme/img/editorial-1970s-ref.jpg as multimodal input. Shape-only prompts describing one centered iconic object on a plain surface with generous quiet margins for both 16:10 and 1:1 crops (no extra props/domes, no painting-style adjectives, full bleed, strictly no text, mastheads, borders, or white sidebars). Deduplicate covers per topic, render crisp static img elements (no live shader overlays or style switchers), and use gentle 650ms cubic-bezier(0.22, 1, 0.36, 1) hover motion.
+- **Post grid layout**: OpenAI News 3-column square-cover grid (repeat(3, minmax(0, 1fr)) desktop, 2 tablet, 1 mobile) for post feeds, complemented by 16:10 portfolio/featured cards and 1:1 square crops, left-aligned Inter 500 title, and quiet Category + Date line.
 
 | Mark | Source File | ViewBox |
 | --- | --- | --- |
@@ -140,6 +140,4 @@ Applies to `codepawl.com`, `an.codepawl.com`, and `crucible.codepawl.com`.
 ```sh
 node theme/build.mjs
 node theme/check-brand.mjs brandkit.html theme/brand.js theme/icons.svg CodePawl Crucible
-node ~/.agents/skills/tasteful/scripts/check-tasteful.mjs theme --skip-brand
-node ~/.agents/tools/house-lint/house-lint.mjs theme
 ```

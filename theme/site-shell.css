@@ -164,9 +164,8 @@ body:not(:has(#root)):not(.themed) [data-site-header] {
 .cp-hero-backdrop {
   position: absolute;
   inset-block-start: 0;
-  inset-inline-start: 50%;
-  transform: translateX(-50%);
-  inline-size: min(1680px, 100vw);
+  inset-inline: 0;
+  inline-size: 100%;
   block-size: 760px;
   pointer-events: none;
   z-index: 0;
@@ -174,20 +173,6 @@ body:not(:has(#root)):not(.themed) [data-site-header] {
   -webkit-mask-image: linear-gradient(to bottom, currentColor 0%, currentColor 68%, transparent 100%);
   mask-image: linear-gradient(to bottom, currentColor 0%, currentColor 68%, transparent 100%);
   color: var(--bg, var(--site-bg));
-}
-
-/* Past 1680px the capped backdrop no longer covers the viewport, so fade its sides into the ambient field instead of ending on a hard edge. */
-@media (min-width: 1681px) {
-  .cp-hero-backdrop {
-    -webkit-mask-image:
-      linear-gradient(to bottom, currentColor 0%, currentColor 68%, transparent 100%),
-      linear-gradient(to right, transparent 0%, currentColor 8%, currentColor 92%, transparent 100%);
-    -webkit-mask-composite: source-in;
-    mask-image:
-      linear-gradient(to bottom, currentColor 0%, currentColor 68%, transparent 100%),
-      linear-gradient(to right, transparent 0%, currentColor 8%, currentColor 92%, transparent 100%);
-    mask-composite: intersect;
-  }
 }
 
 .cp-hero-backdrop picture,

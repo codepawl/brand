@@ -307,14 +307,25 @@ export function closeBrandShortcuts(shortcutsBackdrop) {
 function trapOverlayFocus(container, event) {
   const focusables = Array.from(
     container.querySelectorAll('a[href], button:not(:disabled), input:not(:disabled), textarea:not(:disabled), select:not(:disabled), [tabindex]:not([tabindex="-1"])'),
-  ).filter((candidate) => !candidate.hidden && getComputedStyle(candidate).display !== 'none' && getComputedStyle(candidate).visibility !== 'hidden');
+  ).filter((candidate) => {
+    if (candidate.hidden || candidate.closest('[hidden], [inert], [aria-hidden="true"]')) return false;
+    const style = getComputedStyle(candidate);
+    if (style.display === 'none' || style.visibility === 'hidden') return false;
+    return candidate.getClientRects().length > 0;
+  });
   if (focusables.length === 0) return;
   const firstFocusable = focusables[0];
   const lastFocusable = focusables[focusables.length - 1];
-  if (event.shiftKey && document.activeElement === firstFocusable) {
+  const activeElement = document.activeElement;
+  if (!container.contains(activeElement)) {
+    event.preventDefault();
+    (event.shiftKey ? lastFocusable : firstFocusable).focus();
+    return;
+  }
+  if (event.shiftKey && activeElement === firstFocusable) {
     event.preventDefault();
     lastFocusable.focus();
-  } else if (!event.shiftKey && document.activeElement === lastFocusable) {
+  } else if (!event.shiftKey && activeElement === lastFocusable) {
     event.preventDefault();
     firstFocusable.focus();
   }
