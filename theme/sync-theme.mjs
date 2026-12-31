@@ -2,7 +2,7 @@
 // Syncs exported brand assets and @codepawlhq/theme files into any consumer repository.
 // Usage:
 //   codepawl-theme [sync] [--check] [--dir <path>] [--manifest <file>]
-//   codepawl-theme [--check] --target codepawl-web|crucible --dir <worktree-path>
+//   codepawl-theme [--check] --target codepawl-web --dir <worktree-path>
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, extname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -24,8 +24,6 @@ const TARGET_MAPS = {
     ['CodePawl/codepawl-lockup.png', 'public/assets/brand/codepawl-lockup.png'],
     ['CodePawl/codepawl-lockup-dark.png', 'public/assets/brand/codepawl-lockup-dark.png'],
     ['CodePawl/codepawl-avatar.png', 'public/assets/brand/codepawl-avatar.png'],
-    ['Crucible/crucible-logo.png', 'public/assets/brand/crucible-logo.png'],
-    ['Crucible/crucible-logo-dark.png', 'public/assets/brand/crucible-logo-dark.png'],
     ['theme/img/cover-horizon-molten.webp', 'public/assets/covers/cover-horizon-molten.webp'],
     ['theme/img/cover-emerald-field.webp', 'public/assets/covers/cover-emerald-field.webp'],
     ['theme/img/cover-cobalt-dawn.webp', 'public/assets/covers/cover-cobalt-dawn.webp'],
@@ -43,32 +41,6 @@ const TARGET_MAPS = {
     ['theme/brand.js', 'src/theme/brand.js'],
     ['theme/site-shell.css', 'src/theme/site-shell.css'],
     ['theme/site-shell.js', 'src/theme/site-shell.js'],
-  ],
-  crucible: [
-    ['Crucible/crucible-favicon.svg', 'public/favicon.svg'],
-    ['Crucible/crucible-favicon.ico', 'public/favicon.ico'],
-    ['Crucible/crucible-apple-touch-icon.png', 'public/apple-touch-icon.png'],
-    ['Crucible/crucible-mark.svg', 'public/logo.svg'],
-    ['Crucible/crucible-mark.svg', 'public/brand/crucible-mark.svg'],
-    ['Crucible/crucible-mark-mono.svg', 'public/brand/crucible-mark-mono.svg'],
-    ['Crucible/crucible-logo.png', 'public/brand/crucible-logo.png'],
-    ['Crucible/crucible-logo-dark.png', 'public/brand/crucible-logo-dark.png'],
-    ['Crucible/crucible-lockup.png', 'public/brand/crucible-lockup.png'],
-    ['Crucible/crucible-lockup-dark.png', 'public/brand/crucible-lockup-dark.png'],
-    ['CodePawl/codepawl-mark.svg', 'public/brand/codepawl-mark.svg'],
-    ['CodePawl/codepawl-mark-mono.svg', 'public/brand/codepawl-mark-mono.svg'],
-    ['CodePawl/codepawl-lockup.png', 'public/brand/codepawl-lockup.png'],
-    ['CodePawl/codepawl-lockup-dark.png', 'public/brand/codepawl-lockup-dark.png'],
-    ['theme/site-shell.css', 'src/site-shell.css'],
-    ['theme/site-shell.js', 'src/site-shell.js'],
-    ['theme/img/hero-wave-stipple-dark.webp', 'public/media/hero-wave-stipple-dark.webp'],
-    ['theme/img/hero-wave-stipple-light.webp', 'public/media/hero-wave-stipple-light.webp'],
-    ['theme/img/cover-horizon-molten.webp', 'public/media/cover-horizon-molten.webp'],
-    ['theme/img/cover-lab-monolith.webp', 'public/media/cover-lab-monolith.webp'],
-    ['theme/img/cover-lookdev-amber.webp', 'public/media/cover-lookdev-amber.webp'],
-    ['theme/img/cover-cobalt-dawn.webp', 'public/media/cover-cobalt-dawn.webp'],
-    ['theme/img/cover-emerald-field.webp', 'public/media/cover-emerald-field.webp'],
-    ['theme/img/cover-pastel-veil.webp', 'public/media/cover-pastel-veil.webp'],
   ],
 };
 
@@ -100,18 +72,15 @@ function loadSyncPlan(commandArguments) {
 
   if (targetName) {
     if (!TARGET_MAPS[targetName]) {
-      console.error('Unknown --target. Expected: codepawl-web or crucible');
+      console.error('Unknown --target. Expected: codepawl-web');
       process.exit(2);
     }
-    const darkMarks = targetName === 'crucible'
-      ? [['Crucible/crucible-mark.svg', 'public/brand/crucible-mark-dark.svg']]
-      : [];
     return {
       checkOnly,
       resolvedDestination,
       label: targetName,
       filePairs: TARGET_MAPS[targetName],
-      darkMarks,
+      darkMarks: [],
     };
   }
 

@@ -142,8 +142,8 @@ function markInner(name) {
   return { inner, viewBox: mark.viewBox };
 }
 
-function label(name) {
-  return name === 'codepawl' ? 'CodePawl' : 'Crucible';
+function label(_name) {
+  return 'CodePawl';
 }
 
 function sprite() {
@@ -337,10 +337,10 @@ function writeDesignMd() {
     .join('\n');
 
   const lines = [
-    '# CodePawl & Crucible Design System (DESIGN.md)',
+    '# CodePawl Design System (DESIGN.md)',
     '',
     'Generated from `theme/tokens.json` via `node theme/build.mjs`. Edit `tokens.json`, never this file.',
-    'Applies to `codepawl.com`, `an.codepawl.com`, and `crucible.codepawl.com`.',
+    'Applies to `codepawl.com` and `an.codepawl.com`.',
     '',
     '## Visual Identity',
     '',
@@ -423,11 +423,10 @@ function writeDesignMd() {
     '- No `backdrop-filter: blur(>18px)` full-page glass cards or glass-on-glass stacking.',
     '- No orange web CTAs or focus rings (molten orange is reserved strictly for 3D scene highlights and viewport selection).',
     '- No em dashes, en dashes, middle dots, or semicolons in UI and editorial prose.',
-    '- No foreign 3D viewers (such as raw Three.js templates or React Bits `ModelViewer`): use Crucible for realtime 3D.',
     '',
     '```sh',
     'node theme/build.mjs',
-    'node theme/check-brand.mjs brandkit.html theme/brand.js theme/icons.svg CodePawl Crucible',
+    'node theme/check-brand.mjs brandkit.html theme/brand.js theme/icons.svg CodePawl',
     '```',
     '',
   ];
@@ -435,7 +434,7 @@ function writeDesignMd() {
 }
 
 function writeTokensCss() {
-  const header = '/* CodePawl & Crucible design tokens generated from tokens.json. Do not edit directly. */\n';
+  const header = '/* CodePawl design tokens generated from tokens.json. Do not edit directly. */\n';
   writeFileSync(resolve(themeFolder, 'tokens.css'), header + tokenBlock() + '\n');
 }
 
@@ -445,7 +444,7 @@ function syncPackageAssets() {
   const skippedSegments = new Set(['x', 'linkedin', 'youtube']);
   rmSync(targetAssetsRoot, { recursive: true, force: true });
   mkdirSync(targetAssetsRoot, { recursive: true });
-  for (const brandDir of ['CodePawl', 'Crucible']) {
+  for (const brandDir of ['CodePawl']) {
     const sourceDir = resolve(brandFolder, brandDir);
     if (existsSync(sourceDir)) {
       cpSync(sourceDir, resolve(targetAssetsRoot, brandDir), {

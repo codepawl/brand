@@ -1,6 +1,6 @@
 # codepawl/brand
 
-Shared design system and reusable UI packages for CodePawl and Crucible web apps, documentation sites, and tools.
+Shared design system and reusable UI packages for CodePawl web apps, documentation sites, and tools.
 
 ## Packages
 
@@ -52,4 +52,4 @@ pnpm test
 
 ## License
 
-MIT for code, CSS, JS, tokens, and tooling. CodePawl and Crucible marks remain reserved under [TRADEMARKS.md](TRADEMARKS.md).
+MIT for code, CSS, JS, tokens, and tooling. CodePawl marks remain reserved under [TRADEMARKS.md](TRADEMARKS.md).

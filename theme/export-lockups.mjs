@@ -13,11 +13,9 @@ const tokens = JSON.parse(readFileSync(resolve(themeFolder, 'tokens.json'), 'utf
 function loadPlaywright() {
   const home = os.homedir();
   const candidates = [
-    resolve(brandFolder, '..', 'crucible'),
+    resolve(brandFolder, '..', 'projects', 'codepawl', 'codepawl-web'),
     resolve(brandFolder, '..', 'codepawl', 'codepawl-web'),
-    resolve(brandFolder, '..', 'codepawl', 'accounts'),
-    resolve(brandFolder, '..', 'codepawl', 'crucible-studio'),
-    join(home, 'Documents', 'crucible'),
+    join(home, 'Documents', 'projects', 'codepawl', 'codepawl-web'),
     join(home, 'Documents', 'codepawl', 'codepawl-web'),
   ];
   for (const root of candidates) {
@@ -38,14 +36,11 @@ function loadPlaywright() {
 }
 
 function readMonoSvg(name) {
-  const folder = name === 'codepawl' ? 'CodePawl' : 'Crucible';
-  return readFileSync(resolve(brandFolder, folder, `${name}-mark-mono.svg`), 'utf8');
+  return readFileSync(resolve(brandFolder, 'CodePawl', `${name}-mark-mono.svg`), 'utf8');
 }
 
 const { chromium } = loadPlaywright();
 const codepawlSvg = readMonoSvg('codepawl');
-const crucibleSvg = readMonoSvg('crucible');
-const crucibleAppSvg = readFileSync(resolve(brandFolder, 'Crucible', 'crucible-app-icon.svg'), 'utf8');
 const dreamyBannerPath = resolve(themeFolder, 'img', 'pure-geo-liquid-lens.webp');
 const dreamyBannerData = existsSync(dreamyBannerPath)
   ? `data:image/webp;base64,${readFileSync(dreamyBannerPath).toString('base64')}`
@@ -138,33 +133,17 @@ try {
   // Transparent 512px logos
   await renderMarkup({ width: 512, height: 512, html: markDoc(codepawlSvg, lightInk, 'transparent', 6), outputPath: resolve(brandFolder, 'CodePawl/codepawl-logo.png'), omitBackground: true });
   await renderMarkup({ width: 512, height: 512, html: markDoc(codepawlSvg, darkInk, 'transparent', 6), outputPath: resolve(brandFolder, 'CodePawl/codepawl-logo-dark.png'), omitBackground: true });
-  await renderMarkup({ width: 512, height: 512, html: markDoc(crucibleSvg, lightInk, 'transparent', 6), outputPath: resolve(brandFolder, 'Crucible/crucible-logo.png'), omitBackground: true });
-  await renderMarkup({ width: 512, height: 512, html: markDoc(crucibleSvg, darkInk, 'transparent', 6), outputPath: resolve(brandFolder, 'Crucible/crucible-logo-dark.png'), omitBackground: true });
 
   // Transparent 1800x600 lockups
   await renderMarkup({ width: 1800, height: 600, html: lockupDoc(codepawlSvg, 'codepawl', lightInk, 1800, 600, 196), outputPath: resolve(brandFolder, 'CodePawl/codepawl-lockup.png'), omitBackground: true });
   await renderMarkup({ width: 1800, height: 600, html: lockupDoc(codepawlSvg, 'codepawl', darkInk, 1800, 600, 196), outputPath: resolve(brandFolder, 'CodePawl/codepawl-lockup-dark.png'), omitBackground: true });
-  await renderMarkup({ width: 1800, height: 600, html: lockupDoc(crucibleSvg, 'crucible', lightInk, 1800, 600, 196), outputPath: resolve(brandFolder, 'Crucible/crucible-lockup.png'), omitBackground: true });
-  await renderMarkup({ width: 1800, height: 600, html: lockupDoc(crucibleSvg, 'crucible', darkInk, 1800, 600, 196), outputPath: resolve(brandFolder, 'Crucible/crucible-lockup-dark.png'), omitBackground: true });
 
-  // Avatars, touch icons & desktop app icon
+  // Avatars & touch icons
   await renderMarkup({ width: 1024, height: 1024, html: markDoc(codepawlSvg, lightInk, lightCanvas, 20), outputPath: resolve(brandFolder, 'CodePawl/codepawl-avatar.png') });
   await renderMarkup({ width: 1024, height: 1024, html: markDoc(codepawlSvg, lightInk, lightCanvas, 20), outputPath: resolve(brandFolder, 'CodePawl/x/codepawl-x-avatar.png') });
   await renderMarkup({ width: 1024, height: 1024, html: markDoc(codepawlSvg, lightInk, lightCanvas, 20), outputPath: resolve(brandFolder, 'CodePawl/youtube/codepawl-youtube-avatar.png') });
   await renderMarkup({ width: 180, height: 180, html: markDoc(codepawlSvg, lightInk, lightCanvas, 18), outputPath: resolve(brandFolder, 'CodePawl/codepawl-apple-touch-icon.png') });
   await renderMarkup({ width: 48, height: 48, html: markDoc(codepawlSvg, lightInk, lightCanvas, 14), outputPath: resolve(brandFolder, 'CodePawl/codepawl-favicon.png') });
-
-  await renderMarkup({ width: 1024, height: 1024, html: markDoc(crucibleSvg, darkInk, darkCanvas, 20), outputPath: resolve(brandFolder, 'Crucible/crucible-avatar.png') });
-  await renderMarkup({ width: 1024, height: 1024, html: markDoc(crucibleSvg, darkInk, darkCanvas, 20), outputPath: resolve(brandFolder, 'Crucible/crucible-youtube-avatar.png') });
-  await renderMarkup({ width: 180, height: 180, html: markDoc(crucibleSvg, darkInk, darkCanvas, 18), outputPath: resolve(brandFolder, 'Crucible/crucible-apple-touch-icon.png') });
-  await renderMarkup({ width: 48, height: 48, html: markDoc(crucibleSvg, darkInk, darkCanvas, 14), outputPath: resolve(brandFolder, 'Crucible/crucible-favicon.png') });
-  await renderMarkup({
-    width: 1024,
-    height: 1024,
-    html: `<!doctype html><html><body style="margin:0;width:1024px;height:1024px;background:transparent;">${crucibleAppSvg.replace('<svg ', '<svg style="width:1024px;height:1024px;display:block" ')}</body></html>`,
-    outputPath: resolve(brandFolder, 'Crucible/crucible-app-icon.png'),
-    omitBackground: true,
-  });
 
   // Social banners (X 1500x500 light Dreamy Core + dark minimal, LinkedIn 1128x191 Dreamy Core, YouTube 2560x1440)
   await renderMarkup({ width: 1500, height: 500, html: dreamyBannerDoc(codepawlSvg, 'codepawl', 1500, 500, 88), outputPath: resolve(brandFolder, 'CodePawl/x/x-header-paper.png') });
@@ -174,7 +153,7 @@ try {
   await renderMarkup({ width: 1584, height: 396, html: dreamyBannerDoc(codepawlSvg, 'codepawl', 1584, 396, 72, -6), outputPath: resolve(brandFolder, 'CodePawl/linkedin/an-linkedin-profile-banner.png') });
   await renderMarkup({ width: 2560, height: 1440, html: dreamyBannerDoc(codepawlSvg, 'codepawl', 2560, 1440, 124, -10), outputPath: resolve(brandFolder, 'CodePawl/youtube/codepawl-youtube-banner.png') });
 
-  console.log('Exported all CodePawl & Crucible logos, lockups, avatars, and social banners from tokens.json.');
+  console.log('Exported all CodePawl logos, lockups, avatars, and social banners from tokens.json.');
 } finally {
   await browser.close();
 }

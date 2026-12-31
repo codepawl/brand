@@ -4,7 +4,7 @@
   "private": false,
   "license": "MIT",
   "type": "module",
-  "description": "Shared CodePawl and Crucible design tokens, CSS primitives, vanilla runtime, icon sprite, DESIGN.md, and manifest sync CLI.",
+  "description": "Shared CodePawl design tokens, CSS primitives, vanilla runtime, icon sprite, DESIGN.md, and manifest sync CLI.",
   "publishConfig": {
     "access": "public"
   },
@@ -58,7 +58,7 @@
   "scripts": {
     "build": "node build.mjs",
     "prepack": "node build.mjs",
-    "check": "node check-brand.mjs ../brandkit.html brand.js icons.svg ../CodePawl ../Crucible",
+    "check": "node check-brand.mjs ../brandkit.html brand.js icons.svg ../CodePawl",
     "check:fonts": "node check-fonts.mjs ../brandkit.html",
     "export:lockups": "node export-lockups.mjs"
   }

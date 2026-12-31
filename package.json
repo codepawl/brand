@@ -7,6 +7,6 @@
     "build": "node theme/build.mjs && pnpm --filter @codepawlhq/ui build",
     "test": "pnpm --filter @codepawlhq/ui test",
     "typecheck": "pnpm --filter @codepawlhq/ui typecheck",
-    "check": "node theme/check-brand.mjs brandkit.html theme/brand.js theme/icons.svg CodePawl Crucible && pnpm typecheck"
+    "check": "node theme/check-brand.mjs brandkit.html theme/brand.js theme/icons.svg CodePawl && pnpm typecheck"
   }
 }

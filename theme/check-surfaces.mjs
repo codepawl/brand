@@ -1,4 +1,4 @@
-// Checks that every live CodePawl and Crucible site serves the brand kit's icon set: the SVG favicon, favicon.ico and
+// Checks that every live CodePawl site serves the brand kit's icon set: the SVG favicon, favicon.ico and
 // the Apple touch icon, each byte-identical to the kit file (an SVG may differ by trailing whitespace only), and that
 // the page links the SVG and the touch icon. A restyle that forgets the icons fails here.
 //   node check-surfaces.mjs [host ...]     last line: `clean` or `<n> problems`
@@ -19,7 +19,6 @@ const BRAND_ROOT = new URL('../', import.meta.url);
 const SURFACES = [
   { host: 'codepawl.com', brand: 'CodePawl' },
   { host: 'an.codepawl.com', brand: 'CodePawl' },
-  { host: 'crucible.codepawl.com', brand: 'Crucible' },
   { host: 'pho.codepawl.com', brand: 'CodePawl' },
 ];
 
