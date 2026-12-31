@@ -3363,6 +3363,8 @@ h2 { font-size: 22px; }
 .ui-demo .brand-lockup { font-size: 20px; }
 .ui-demo h3 { font-size: 32px; }
 .ui-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.ui-row.tight { gap: 6px; }
+.ui-row.tight .brand-button { padding-inline: 12px; }
 .ui-card { display: grid; gap: 12px; }
 .ui-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .kit-spec-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
@@ -3474,7 +3476,19 @@ h2 { font-size: 22px; }
 .ticker-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; min-width: 0; }
 .scroll-log { max-height: 118px; overflow-y: auto; border-radius: var(--radius-control); background: var(--code-bg); box-shadow: inset 0 0 0 1px var(--line); padding: 10px 12px; display: grid; gap: 6px; font: 400 12px/1.45 var(--font-mono); color: var(--muted); }
 .micro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; min-width: 0; }
-.micro-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.micro-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.micro-row .brand-button:not(.icon-only) { padding-inline: 12px; }
+.brand-editor .brand-code-line { padding-inline: 14px; }
+.brand-table-wrap { max-width: 100%; overflow-x: auto; }
+#cach-dung .comp-card { overflow: hidden; }
+@media (max-width: 640px) {
+  .brand-editor .brand-code-line { white-space: pre-wrap; overflow-wrap: anywhere; grid-template-columns: 24px minmax(0, 1fr); gap: 8px; padding-inline: 12px; }
+  .brand-editor .brand-editor-body { padding: 12px 8px; }
+  #cach-dung .brand-table thead { display: none; }
+  #cach-dung .brand-table, #cach-dung .brand-table tbody { display: grid; gap: 8px; }
+  #cach-dung .brand-table tr { display: grid; gap: 2px; background: var(--surface-2); border-radius: var(--radius-control); padding: 10px 12px; }
+  #cach-dung .brand-table td { background: transparent; padding: 0; border-radius: 0; overflow-wrap: anywhere; }
+}
 .ring-stage { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: var(--radius-control); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); justify-content: space-between; flex-wrap: wrap; }
 .ring-meta { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .ring-copy { display: grid; gap: 2px; }
@@ -3753,7 +3767,7 @@ h2 { font-size: 22px; }
       <div class="comp-card">
         <div class="comp-head"><b>Buttons</b><span>.brand-button</span></div>
         <div class="comp-rows">
-          <div class="ui-row">
+          <div class="ui-row tight">
             <button class="brand-button primary" type="button" data-toast="Primary action triggered">Primary</button>
             <button class="brand-button secondary" type="button" data-toast="Secondary selected">Secondary</button>
             <button class="brand-button" type="button" data-toast="Outline selected">Outline</button>
@@ -3782,7 +3796,7 @@ h2 { font-size: 22px; }
             </div>
             <button class="brand-button icon-only" type="button" aria-label="Play preview" data-tooltip="Play viewport preview" data-toast="Playing viewport preview"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
             <button class="brand-button secondary icon-only" type="button" aria-label="Copy preset" data-tooltip="Copy scene JSON" data-toast="Copied preset config"><svg aria-hidden="true"><use href="#i-copy"/></svg></button>
-            <button class="brand-button quiet icon-only sm" type="button" aria-label="Close" data-tooltip="Close panel"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+            <button class="brand-button quiet icon-only" type="button" aria-label="Close" data-tooltip="Close panel"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
           </div>
         </div>
       </div>
@@ -4324,10 +4338,10 @@ h2 { font-size: 22px; }
       <div class="comp-card">
         <div class="comp-head"><b>Toast Stack &amp; Overlays</b><span>.brand-toast-stack / .brand-cmdk</span></div>
         <div class="composer-stage">
-          <div class="ui-row" style="gap:8px">
-            <button class="brand-button secondary sm" type="button" id="undo-toast-demo">Test Undo toast</button>
-            <button class="brand-button quiet sm" type="button" data-cmdk-open="brand-cmdk">Command Palette</button>
-            <button class="brand-button quiet sm" type="button" data-shortcuts-open="brand-shortcuts">Shortcuts ?</button>
+          <div class="ui-row" style="gap:6px">
+            <button class="brand-button secondary sm" type="button" id="undo-toast-demo">Undo toast</button>
+            <button class="brand-button quiet sm" type="button" data-cmdk-open="brand-cmdk">Commands</button>
+            <button class="brand-button quiet sm" type="button" data-shortcuts-open="brand-shortcuts">Shortcuts</button>
           </div>
           <p class="brand-prose">Toasts stack up to <code>3</code> items, pause auto-dismiss on hover, and support <code>Undo</code> buttons without blocking viewport controls.</p>
         </div>
@@ -4965,7 +4979,7 @@ h2 { font-size: 22px; }
     <div class="brand-cmdk-list brand-scroll" role="listbox" aria-label="Available commands">
       <div class="brand-cmdk-group">Jump to section</div>
       <button class="brand-cmdk-item" type="button" role="option" aria-selected="true" data-cmdk-scroll="#icons" data-keywords="icons svg sprite symbols 3d gizmo"><span>Icons (32 SVG Symbols)</span><span class="brand-cmdk-meta">#icons</span></button>
-      <button class="brand-cmdk-item" type="button" role="option" aria-selected="false" data-cmdk-scroll="#code-docs-3d" data-keywords="code docs 3d studio agent director"><span>Code, Docs &amp; Code &amp; Lab</span><span class="brand-cmdk-meta">#code-docs-3d</span></button>
+      <button class="brand-cmdk-item" type="button" role="option" aria-selected="false" data-cmdk-scroll="#code-docs-3d" data-keywords="code docs studio agent"><span>Code &amp; Docs</span><span class="brand-cmdk-meta">#code-docs-3d</span></button>
       <button class="brand-cmdk-item" type="button" role="option" aria-selected="false" data-cmdk-scroll="#chuyen-dong" data-keywords="motion fluted glass ticker blur ring"><span>Motion &amp; Interaction</span><span class="brand-cmdk-meta">#chuyen-dong</span></button>
       <button class="brand-cmdk-item" type="button" role="option" aria-selected="false" data-cmdk-scroll="#cach-dung" data-keywords="usage rules guardrails agent contract"><span>Usage &amp; Agent Guardrails</span><span class="brand-cmdk-meta">#cach-dung</span></button>
       <button class="brand-cmdk-item" type="button" role="option" aria-selected="false" data-cmdk-scroll="#chu" data-keywords="typography inter neo-grotesque fonts"><span>Typography (Inter Neo-Grotesque)</span><span class="brand-cmdk-meta">#chu</span></button>
