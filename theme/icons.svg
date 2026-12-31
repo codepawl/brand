@@ -28,7 +28,7 @@
   <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 4.5h5M7.5 7l.8 11.5A2 2 0 0010.3 20h3.4a2 2 0 002-1.5L16.5 7M10.5 11v5M13.5 11v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 
-  <!-- Crucible 3D, Studio & AI (10 symbols: monochrome geometric 2px stroke + focal fills) -->
+  <!-- Media, Canvas & AI (10 symbols: monochrome geometric 2px stroke + focal fills) -->
   <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5l2.4 7.1 7.1 2.4-7.1 2.4L12 21.5l-2.4-7.1-7.1-2.4 7.1-2.4z" fill="currentColor"/></symbol>
   <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3.5l8 4.5v8l-8 4.5-8-4.5V8l8-4.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 12l8-4M12 12v8.5M12 12L4 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-camera" viewBox="0 0 24 24"><rect x="3.5" y="7" width="13" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16.5 10.5l4-2.3v7.6l-4-2.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>

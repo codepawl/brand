@@ -1,4 +1,4 @@
-// Reusable UI runtime for CodePawl & Crucible sites. Import directly or inline via `<!--brand:js-->` in build.mjs.
+// Reusable UI runtime for CodePawl sites. Import directly or inline via `<!--brand:js-->` in build.mjs.
 
 let toastStackElement;
 let toastPaused = false;

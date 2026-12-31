@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;display=swap">
 <style>
-/* CodePawl and Crucible brand theme. Tokens come from tokens.json: edit there, then run `node theme/build.mjs`.
+/* CodePawl brand theme. Tokens come from tokens.json: edit there, then run `node theme/build.mjs`.
    Everything below the token block is written by hand and only uses the tokens. */
 
 /* tokens:start */
@@ -886,7 +886,7 @@ footer .brand,
 .brand-menu-label {
   padding: 6px 10px 4px;
   font: 500 11.5px/1.2 var(--font-text);
-  color: var(--subtle);
+  color: var(--muted);
 }
 .brand-menu-label:not(:first-child) {
   margin-top: 4px;
@@ -1174,9 +1174,15 @@ footer .brand,
 }
 .brand-tab {
   all: unset;
+  box-sizing: border-box;
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  min-height: 28px;
   cursor: pointer;
-  padding: 8px 2px 10px;
+  padding: 8px 4px 10px;
   font: 500 14px/1.2 var(--font-text);
   color: var(--muted);
   transition: color var(--duration-fast) var(--ease-out);
@@ -1492,7 +1498,7 @@ footer .brand,
   color: var(--bad);
 }
 
-/* Code syntax, linting diagnostics, docs UI & Crucible 3D primitives */
+/* Code syntax, linting diagnostics & docs UI primitives */
 .syn-comment { color: var(--syn-comment); }
 .syn-keyword { color: var(--syn-keyword); }
 .syn-string { color: var(--syn-string); }
@@ -2035,22 +2041,25 @@ footer .brand,
   outline-offset: 2px;
 }
 .brand-avatar-group[data-expanded="true"] .brand-avatar + .brand-avatar {
-  margin-left: 4px;
+  margin-left: 8px;
 }
 .brand-avatar-group[data-expanded="true"] .brand-avatar-extra {
   width: 32px;
-  margin-left: 4px !important;
+  margin-left: 8px !important;
   opacity: 1;
   transform: scale(1);
   box-shadow: inset 0 0 0 1px var(--line-accent), 0 0 0 2px var(--surface);
   pointer-events: auto;
 }
+.brand-avatar-group[data-expanded="true"] .brand-avatar-more {
+  margin-left: 8px;
+}
 @media (hover: hover) and (pointer: fine) {
   .brand-avatar-group:hover .brand-avatar + .brand-avatar:not(.brand-avatar-extra) {
-    margin-left: 4px;
+    margin-left: 6px;
   }
-  .brand-avatar:hover,
-  .brand-avatar-more:hover {
+  .brand-avatar-group:not([data-expanded="true"]) .brand-avatar:hover,
+  .brand-avatar-group:not([data-expanded="true"]) .brand-avatar-more:hover {
     transform: translateY(-3px) scale(1.08);
     z-index: 4;
     box-shadow: inset 0 0 0 1px var(--glow-edge), 0 0 0 2px var(--surface), var(--glass-shadow);
@@ -2279,9 +2288,8 @@ footer .brand,
   padding: 0 10px 10px;
 }
 .brand-tool-call-payload {
-  border-radius: var(--radius-control);
+  border-radius: 0;
   background: var(--code-bg);
-  box-shadow: inset 0 0 0 1px var(--line);
   padding: 9px 11px;
   font: 400 12px/1.55 var(--font-mono);
   color: var(--muted);
@@ -2476,6 +2484,15 @@ footer .brand,
   place-items: center;
   overflow: hidden;
   min-width: 132px;
+  min-height: 36px;
+  padding-block: 6px;
+}
+@media (max-width: 640px) {
+  .brand-input,
+  .brand-textarea,
+  .brand-select {
+    font-size: 16px;
+  }
 }
 .brand-state-layer {
   grid-area: slot;
@@ -2484,15 +2501,18 @@ footer .brand,
   justify-content: center;
   gap: 8px;
   opacity: 0;
-  transform: translateY(8px);
+  visibility: hidden;
+  transform: translateY(4px);
   pointer-events: none;
-  transition: opacity var(--duration-base) var(--ease-out), transform var(--duration-overlay) var(--ease-spring);
+  transition: opacity var(--duration-base) var(--ease-out), transform var(--duration-overlay) var(--ease-spring), visibility 0s linear var(--duration-base);
 }
 .brand-state-btn[data-state="idle"] [data-layer="idle"],
 .brand-state-btn[data-state="loading"] [data-layer="loading"],
 .brand-state-btn[data-state="success"] [data-layer="success"] {
   opacity: 1;
+  visibility: visible;
   transform: translateY(0);
+  transition-delay: 0s;
 }
 .brand-state-btn[data-state="loading"] .brand-spinner {
   width: 14px;
@@ -3323,8 +3343,8 @@ h2 { font-size: 22px; }
 .ink-tile.brand-ink-white { background: var(--ink-dark); box-shadow: inset 0 0 0 1px var(--line); }
 .ink-tile.brand-ink-soft { background: var(--surface-2); --mark-body: var(--fg); }
 
-.share { display: flex; height: 96px; border-radius: var(--radius-plate); overflow: hidden; box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--fg) 14%, transparent); }
-.share button { all: unset; cursor: pointer; flex: var(--share) 1 0; min-width: 10px; position: relative; }
+.share { display: flex; gap: 3px; height: 96px; border-radius: var(--radius-plate); overflow: hidden; box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--fg) 14%, transparent); }
+.share button { all: unset; cursor: pointer; flex: var(--share) 1 0; min-width: 28px; position: relative; }
 .share button:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
 .swatches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .swatches-compact { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
@@ -3484,6 +3504,8 @@ h2 { font-size: 22px; }
 @media (max-width: 640px) {
   .brand-editor .brand-code-line { white-space: pre-wrap; overflow-wrap: anywhere; grid-template-columns: 24px minmax(0, 1fr); gap: 8px; padding-inline: 12px; }
   .brand-editor .brand-editor-body { padding: 12px 8px; }
+  .brand-code code { white-space: normal; overflow-wrap: anywhere; }
+  .brand-tabs { gap: 14px; }
   #cach-dung .brand-table thead { display: none; }
   #cach-dung .brand-table, #cach-dung .brand-table tbody { display: grid; gap: 8px; }
   #cach-dung .brand-table tr { display: grid; gap: 2px; background: var(--surface-2); border-radius: var(--radius-control); padding: 10px 12px; }
@@ -3539,7 +3561,8 @@ h2 { font-size: 22px; }
 .files { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
 .file-group { border-radius: var(--radius-plate); background: var(--surface); padding: 22px; display: grid; gap: 14px; align-content: start; }
 .file-group .brand-lockup { font-size: 20px; }
-.file-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.file-list { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: 8px; justify-content: start; }
+@media (max-width: 640px) { .file-list { grid-template-columns: 1fr; } }
 .file-list a { text-decoration: none; }
 .file-list a:hover { background: color-mix(in srgb, var(--fg) 14%, var(--surface-2)); }
 .file-list svg { width: 14px; height: 14px; opacity: 0.6; }
@@ -3606,7 +3629,7 @@ h2 { font-size: 22px; }
   <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 4.5h5M7.5 7l.8 11.5A2 2 0 0010.3 20h3.4a2 2 0 002-1.5L16.5 7M10.5 11v5M13.5 11v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 
-  <!-- Crucible 3D, Studio & AI (10 symbols: monochrome geometric 2px stroke + focal fills) -->
+  <!-- Media, Canvas & AI (10 symbols: monochrome geometric 2px stroke + focal fills) -->
   <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5l2.4 7.1 7.1 2.4-7.1 2.4L12 21.5l-2.4-7.1-7.1-2.4 7.1-2.4z" fill="currentColor"/></symbol>
   <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3.5l8 4.5v8l-8 4.5-8-4.5V8l8-4.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 12l8-4M12 12v8.5M12 12L4 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-camera" viewBox="0 0 24 24"><rect x="3.5" y="7" width="13" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16.5 10.5l4-2.3v7.6l-4-2.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -3624,7 +3647,7 @@ h2 { font-size: 22px; }
     <div class="top-left"><span class="brand-lockup"><svg class="brand-mark brand-mark-codepawl" viewBox="0 0 64 64" role="img" aria-label="CodePawl"><use href="#brand-mark-codepawl"/></svg><span class="brand-wordmark">codepawl</span></span><span class="top-kit">Brand Kit</span></div>
     <div class="top-right">
       <nav class="top-nav" aria-label="Sections">
-        <a href="#logo">Logo</a><a href="#mau">Colors</a><a href="#chu">Type</a><a href="#giao-dien">Interface</a><a href="#code-docs-3d">Code &amp; 3D</a><a href="#chu-de">Themes</a><a href="#chuyen-dong">Motion</a><a href="#cach-dung">Usage</a><a href="#file">Files</a>
+        <a href="#logo">Logo</a><a href="#mau">Colors</a><a href="#chu">Type</a><a href="#giao-dien">Interface</a><a href="#code-docs-3d">Code &amp; Agent</a><a href="#chu-de">Themes</a><a href="#chuyen-dong">Motion</a><a href="#cach-dung">Usage</a><a href="#file">Files</a>
       </nav>
       <div class="top-actions">
         <button class="brand-button secondary sm cmdk-trigger" type="button" data-cmdk-open="brand-cmdk" aria-label="Open command palette">
@@ -3722,20 +3745,20 @@ h2 { font-size: 22px; }
       </div>
       <div class="tile type-tile">
         <div class="ladder">
-          <div><span class="brand-display" style="font-size:44px">Build 3D worlds</span><span>44</span></div>
+          <div><span class="brand-display" style="font-size:44px">Build AI systems</span><span>44</span></div>
           <div><span class="brand-display" style="font-size:28px">Films and arenas directed by AI</span><span>28</span></div>
           <div><span class="brand-display" style="font-size:20px">Playable right in the browser</span><span>20</span></div>
           <div><span style="font-size:16px">The agent carries the heavy steps while you keep creative control.</span><span>16</span></div>
-          <div><span class="brand-mono" style="font-size:13px">npm i @codepawlhq/crucible</span><span>13</span></div>
+          <div><span class="brand-mono" style="font-size:13px">npm i -D @codepawlhq/loupe</span><span>13</span></div>
         </div>
         <span class="type-name">Inter (opsz 14..32, cv02/03/04/11) &amp; JetBrains Mono</span>
       </div>
     </div>
     <div class="languages">
-      <div class="language" lang="en"><span class="brand-chip brand-mono">en</span><span class="brand-display">Build 3D worlds</span><span class="language-fonts">Inter</span></div>
-      <div class="language" lang="vi"><span class="brand-chip brand-mono">vi</span><span class="brand-display">Dựng thế giới 3D</span><span class="language-fonts">Inter</span></div>
-      <div class="language" lang="ja"><span class="brand-chip brand-mono">ja</span><span class="brand-display">3Dの世界をつくる</span><span class="language-fonts">Inter, Noto Sans JP</span></div>
-      <div class="language" lang="ko"><span class="brand-chip brand-mono">ko</span><span class="brand-display">3D 세계를 만들다</span><span class="language-fonts">Inter, Noto Sans KR</span></div>
+      <div class="language" lang="en"><span class="brand-chip brand-mono">en</span><span class="brand-display">Build AI systems</span><span class="language-fonts">Inter</span></div>
+      <div class="language" lang="vi"><span class="brand-chip brand-mono">vi</span><span class="brand-display">Xây hệ thống AI</span><span class="language-fonts">Inter</span></div>
+      <div class="language" lang="ja"><span class="brand-chip brand-mono">ja</span><span class="brand-display">AIシステムをつくる</span><span class="language-fonts">Inter, Noto Sans JP</span></div>
+      <div class="language" lang="ko"><span class="brand-chip brand-mono">ko</span><span class="brand-display">AI 시스템을 만들다</span><span class="language-fonts">Inter, Noto Sans KR</span></div>
       <div class="language" lang="zh"><span class="brand-chip brand-mono">zh</span><span class="brand-display">构建三维世界</span><span class="language-fonts">Inter, Noto Sans SC</span></div>
     </div>
   </section>
@@ -3748,13 +3771,13 @@ h2 { font-size: 22px; }
     </div>
     <template id="ui-demo">
       <span class="brand-lockup"><svg class="brand-mark brand-mark-codepawl" viewBox="0 0 64 64" role="img" aria-label="CodePawl"><use href="#brand-mark-codepawl"/></svg><span class="brand-wordmark">codepawl</span></span>
-      <h3>Build a 3D scene from a prompt</h3>
+      <h3>Audit rendered UI with an agent</h3>
       <div class="ui-row"><span class="brand-chip">MCP</span><span class="brand-chip">WebGPU</span><span class="brand-chip brand-mono">0.20.0</span></div>
       <div class="ui-metrics">
         <div class="brand-metric"><strong>60 fps</strong><span>Real-time viewport</span></div>
-        <div class="brand-metric"><strong>MIT</strong><span>Core 3D engine</span></div>
+        <div class="brand-metric"><strong>MIT</strong><span>Open tools</span></div>
       </div>
-      <input class="brand-input brand-mono" value="npm i @codepawlhq/crucible" readonly aria-label="Install command">
+      <input class="brand-input brand-mono" value="npm i -D @codepawlhq/loupe" readonly aria-label="Install command">
       <div class="ui-row"><button class="brand-button primary" type="button">Get started</button><button class="brand-button" type="button">Live demo</button><button class="brand-button quiet" type="button">Docs</button></div>
       <div class="ui-row">
         <span class="brand-status ok"><svg aria-hidden="true"><use href="#i-check"/></svg>Render ready</span>
@@ -3775,10 +3798,12 @@ h2 { font-size: 22px; }
             <button class="brand-button danger" type="button" data-toast="Confirm scene removal">Danger</button>
             <button class="brand-button luminous" type="button" data-glow data-toast="Luminous Liquid Glass pill"><span>Luminous</span></button>
           </div>
+          <div class="ui-row" data-loupe-ignore="sibling-size-mismatch action-overload">
+            <button class="brand-button primary sm" type="button">Small</button>
+            <button class="brand-button primary" type="button">Medium</button>
+            <button class="brand-button primary lg" type="button">Large</button>
+          </div>
           <div class="ui-row">
-            <button class="brand-button primary sm" type="button">Small sm</button>
-            <button class="brand-button primary" type="button">Medium md</button>
-            <button class="brand-button primary lg" type="button">Large lg</button>
             <button class="brand-button secondary" type="button" disabled>Disabled</button>
             <div class="brand-dropdown" data-dropdown="menu">
               <button class="brand-button secondary" type="button" aria-haspopup="menu" aria-expanded="false" data-dropdown-trigger>
@@ -3789,7 +3814,7 @@ h2 { font-size: 22px; }
                 <span class="brand-menu-label">Output formats</span>
                 <button class="brand-menu-item" type="button" role="menuitem" data-toast="Exporting 4K PNG still"><span>Still PNG</span><span class="brand-menu-meta">4K</span></button>
                 <button class="brand-menu-item" type="button" role="menuitem" data-toast="Exporting 60fps MP4 video"><span>Video MP4</span><span class="brand-menu-meta">60fps</span></button>
-                <button class="brand-menu-item" type="button" role="menuitem" data-toast="Packing binary GLB"><span>3D GLB Mesh</span><span class="brand-menu-meta">bin</span></button>
+                <button class="brand-menu-item" type="button" role="menuitem" data-toast="Writing SARIF report"><span>SARIF Report</span><span class="brand-menu-meta">bin</span></button>
                 <span class="brand-menu-label">Maintenance</span>
                 <button class="brand-menu-item danger" type="button" role="menuitem" data-toast="Reset to scene defaults"><span>Reset defaults</span></button>
               </div>
@@ -3833,7 +3858,7 @@ h2 { font-size: 22px; }
           </label>
           <label class="brand-field">
             <span class="brand-label">Lighting notes</span>
-            <textarea class="brand-textarea" rows="2">Soft studio fill, 35mm optical lens, preserve clean frosted rim highlights.</textarea>
+            <textarea class="brand-textarea" rows="2">Calm monochrome layout, sharp contrastserve clean frosted rim highlights.</textarea>
           </label>
         </div>
       </div>
@@ -3873,8 +3898,8 @@ h2 { font-size: 22px; }
             <div class="brand-progress" aria-label="68 percent"><i style="--progress:0.68"></i></div>
           </div>
           <div class="brand-code">
-            <code><span class="syn-fn">npx</span> <span class="syn-prop">@codepawlhq/crucible</span> <span class="syn-keyword">render</span> scene.cru <span class="syn-punct">--ratio</span> <span class="syn-number">16:9</span></code>
-            <button class="brand-button quiet icon-only sm" type="button" aria-label="Copy command" data-copy-text="npx @codepawlhq/crucible render scene.cru --ratio 16:9"><svg aria-hidden="true"><use href="#i-copy"/></svg></button>
+            <code><span class="syn-fn">npx</span> <span class="syn-prop">@codepawlhq/loupe</span> <span class="syn-string">http://127.0.0.1:5173</span></code>
+            <button class="brand-button quiet icon-only sm" type="button" aria-label="Copy command" data-copy-text="npx @codepawlhq/loupe http://127.0.0.1:5173"><svg aria-hidden="true"><use href="#i-copy"/></svg></button>
           </div>
         </div>
       </div>
@@ -3895,7 +3920,7 @@ h2 { font-size: 22px; }
           </div>
           <div class="brand-empty">
             <svg aria-hidden="true"><use href="#i-upload"/></svg>
-            <span>Drop .cru or .glb files here</span>
+            <span>Drop JSON or PNG files here</span>
             <button class="brand-button secondary sm" type="button">Browse files</button>
           </div>
           <div class="brand-banner">Floating chrome uses light 14px blur over 3D scenes and images, while reading surfaces stay solid.</div>
@@ -3973,15 +3998,12 @@ h2 { font-size: 22px; }
           <div class="ui-row" style="justify-content:space-between">
             <div class="brand-avatar-group" data-avatar-group data-expanded="false" aria-label="Collaborators">
               <span class="brand-avatar" data-tooltip="An (Founder)">AN</span>
-              <span class="brand-avatar" data-tooltip="CodePawl Core">CP</span>
-              <span class="brand-avatar" data-tooltip="Crucible Engine">CR</span>
-              <span class="brand-avatar brand-avatar-extra" aria-hidden="true" data-tooltip="Glaze Shader">GL</span>
-              <span class="brand-avatar brand-avatar-extra" aria-hidden="true" data-tooltip="Anvil Kernel">AV</span>
-              <span class="brand-avatar brand-avatar-extra" aria-hidden="true" data-tooltip="Foil UV">FL</span>
-              <span class="brand-avatar brand-avatar-extra" aria-hidden="true" data-tooltip="MCP Server">MC</span>
-              <button class="brand-avatar brand-avatar-more" type="button" data-avatar-toggle data-collapsed-label="+4" aria-expanded="false" aria-label="Expand or collapse collaborators" data-tooltip="Show 4 more editors">+4</button>
+              <span class="brand-avatar" data-tooltip="batten Harness">BT</span>
+              <span class="brand-avatar brand-avatar-extra" aria-hidden="true" data-tooltip="marrow Framework">MR</span>
+              <span class="brand-avatar brand-avatar-extra" aria-hidden="true" data-tooltip="loupe Probe">LP</span>
+              <button class="brand-avatar brand-avatar-more" type="button" data-avatar-toggle data-collapsed-label="+2" aria-expanded="false" aria-label="Expand or collapse collaborators" data-tooltip="Show 2 more tools">+2</button>
             </div>
-            <span class="brand-chip brand-mono">7 active editors</span>
+            <span class="brand-chip brand-mono">4 active projects</span>
           </div>
           <div class="comp-rows" style="gap:6px" aria-label="Loading skeleton preview">
             <div class="brand-skeleton" style="width:72%"></div>
@@ -4038,7 +4060,7 @@ h2 { font-size: 22px; }
         </div>
       </div>
       <div class="glass-scene brand" data-theme="dark">
-        <img src="theme/img/crucible-launch-still.webp" alt="">
+        <img src="theme/img/cover-horizon-molten.webp" alt="">
         <div class="glass-hud brand-glass">
           <span class="glass-hud-title">Dark Liquid Glass</span>
           <span class="glass-hud-meta">66% smoke</span>
@@ -4103,18 +4125,18 @@ h2 { font-size: 22px; }
     <div class="dev-grid">
       <div class="brand-editor">
         <div class="brand-editor-head">
-          <span class="brand-editor-title" id="code-filename">foundry-scene.cru.js</span>
+          <span class="brand-editor-title" id="code-filename">loupe-probe.mjs</span>
           <div class="ui-row">
             <button class="brand-button secondary sm" type="button" id="code-mode-toggle" aria-pressed="false">CLI View</button>
             <button class="brand-button quiet icon-only sm" type="button" aria-label="Copy snippet" id="editor-copy-btn"><svg aria-hidden="true"><use href="#i-copy"/></svg></button>
           </div>
         </div>
         <div class="brand-editor-body" id="code-snippet-api">
-          <div class="brand-code-line"><span class="brand-line-no">1</span><span><span class="syn-comment">// Crucible v2 scene setup with optical glass material</span></span></div>
-          <div class="brand-code-line"><span class="brand-line-no">2</span><span><span class="syn-keyword">import</span> { <span class="syn-fn">createScene</span>, <span class="syn-fn">glazeMesh</span> } <span class="syn-keyword">from</span> <span class="syn-string">"@codepawlhq/crucible"</span></span></div>
+          <div class="brand-code-line"><span class="brand-line-no">1</span><span><span class="syn-comment">// Loupe programmatic UI probe setup</span></span></div>
+          <div class="brand-code-line"><span class="brand-line-no">2</span><span><span class="syn-keyword">import</span> { <span class="syn-fn">runProbe</span>, <span class="syn-fn">formatAgentSummary</span> } <span class="syn-keyword">from</span> <span class="syn-string">"@codepawlhq/loupe"</span></span></div>
           <div class="brand-code-line"><span class="brand-line-no">3</span><span></span></div>
-          <div class="brand-code-line is-active"><span class="brand-line-no">4</span><span><span class="syn-keyword">const</span> scene = <span class="syn-fn">createScene</span>({ <span class="syn-prop">ratio</span>: <span class="syn-string">"16:9"</span>, <span class="syn-prop">fps</span>: <span class="syn-number">60</span> })</span></div>
-          <div class="brand-code-line"><span class="brand-line-no">5</span><span><span class="syn-fn">glazeMesh</span>(scene, {</span></div>
+          <div class="brand-code-line is-active"><span class="brand-line-no">4</span><span><span class="syn-keyword">const</span> scene = <span class="syn-fn">runProbe</span>({ <span class="syn-prop">ratio</span>: <span class="syn-string">"16:9"</span>, <span class="syn-prop">fps</span>: <span class="syn-number">60</span> })</span></div>
+          <div class="brand-code-line"><span class="brand-line-no">5</span><span><span class="syn-fn">formatAgentSummary</span>(scene, {</span></div>
           <div class="brand-code-line"><span class="brand-line-no">6</span><span>  <span class="syn-prop">ior</span>: <span class="syn-number">1.48</span>,</span></div>
           <div class="brand-code-line is-warn"><span class="brand-line-no">7</span><span>  <span class="syn-prop">glassBlur</span>: <span class="brand-lint-underline warn"><span class="syn-number">24</span></span>, <span class="syn-comment">// keep floating frost &lt;= 18px</span></span></div>
           <div class="brand-code-line is-bad"><span class="brand-line-no">8</span><span>  <span class="syn-prop">roughness</span>: <span class="syn-lint-underline bad"><span class="syn-number">1.4</span></span>, <span class="syn-comment">// must stay inside [0.0, 1.0]</span></span></div>
@@ -4122,14 +4144,14 @@ h2 { font-size: 22px; }
         </div>
         <div class="brand-editor-body" id="code-snippet-cli" hidden>
           <div class="brand-code-line"><span class="brand-line-no">1</span><span><span class="syn-comment"># Validate schema and export 16:9 WebM + GLB</span></span></div>
-          <div class="brand-code-line is-active"><span class="brand-line-no">2</span><span><span class="syn-fn">npx</span> <span class="syn-prop">@codepawlhq/crucible</span> <span class="syn-keyword">check</span> foundry-scene.cru</span></div>
-          <div class="brand-code-line"><span class="brand-line-no">3</span><span><span class="syn-fn">npx</span> <span class="syn-prop">@codepawlhq/crucible</span> <span class="syn-keyword">render</span> foundry-scene.cru <span class="syn-punct">--ratio</span> <span class="syn-number">16:9</span></span></div>
-          <div class="brand-code-line"><span class="brand-line-no">4</span><span><span class="syn-fn">npx</span> <span class="syn-prop">@codepawlhq/crucible</span> <span class="syn-keyword">export</span> <span class="syn-punct">--format</span> <span class="syn-string">"glb"</span> <span class="syn-punct">--out</span> dist/orb.glb</span></div>
+          <div class="brand-code-line is-active"><span class="brand-line-no">2</span><span><span class="syn-fn">npx</span> <span class="syn-prop">@codepawlhq/loupe</span> <span class="syn-keyword">check</span> app.config.json</span></div>
+          <div class="brand-code-line"><span class="brand-line-no">3</span><span><span class="syn-fn">npx</span> <span class="syn-prop">@codepawlhq/loupe</span> <span class="syn-keyword">render</span> app.config.json <span class="syn-punct">--ratio</span> <span class="syn-number">16:9</span></span></div>
+          <div class="brand-code-line"><span class="brand-line-no">4</span><span><span class="syn-fn">npx</span> <span class="syn-prop">@codepawlhq/loupe</span> <span class="syn-keyword">export</span> <span class="syn-punct">--format</span> <span class="syn-string">"glb"</span> <span class="syn-punct">--out</span> dist/orb.glb</span></div>
         </div>
         <div class="brand-lint-list">
           <div class="brand-lint-item">
             <span class="brand-lint-main"><span class="brand-status bad"><svg aria-hidden="true"><use href="#i-cross"/></svg></span><span><code>roughness</code> must stay in [0.0, 1.0]</span></span>
-            <span class="brand-lint-loc">8:14 crucible/roughness-range</span>
+            <span class="brand-lint-loc">8:14 ui/no-heavy-blur</span>
           </div>
           <div class="brand-lint-item">
             <span class="brand-lint-main"><span class="brand-status warn"><svg aria-hidden="true"><use href="#i-warn"/></svg></span><span><code>glassBlur</code> above 18px muddies UI</span></span>
@@ -4137,7 +4159,7 @@ h2 { font-size: 22px; }
           </div>
           <div class="brand-lint-item">
             <span class="brand-lint-main"><span class="brand-status ok"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span>Deterministic seed and v2 schema valid</span></span>
-            <span class="brand-lint-loc">4:19 crucible/schema-v2</span>
+            <span class="brand-lint-loc">4:19 loupe/schema-v2</span>
           </div>
         </div>
       </div>
@@ -4146,7 +4168,7 @@ h2 { font-size: 22px; }
         <div class="comp-head"><b>Documentation UI</b><span>.brand-crumb / .brand-callout / .brand-table</span></div>
         <div class="comp-rows">
           <div class="brand-crumb">
-            <span>Docs</span><span>/</span><span>Crucible</span><span>/</span><strong>Scene &amp; Glaze API</strong>
+            <span>Docs</span><span>/</span><span>CodePawl</span><span>/</span><strong>Probe &amp; Rules API</strong>
             <span class="ui-row" style="margin-left:auto;gap:6px"><kbd class="brand-kbd">Ctrl</kbd><kbd class="brand-kbd">K</kbd><kbd class="brand-kbd">G</kbd><kbd class="brand-kbd">R</kbd></span>
           </div>
           <div class="brand-callout info">
@@ -4176,11 +4198,11 @@ h2 { font-size: 22px; }
 
     <div class="studio-demo">
       <div class="viewport-box brand" data-theme="dark">
-        <img src="theme/img/crucible-launch-still.webp" alt="">
+        <img src="theme/img/cover-horizon-molten.webp" alt="">
         <div class="viewport-top">
           <div class="glass-hud brand-glass">
-            <span class="glass-hud-title">foundry-orb.cru</span>
-            <span class="glass-hud-meta">Glaze 60 fps</span>
+            <span class="glass-hud-title">report.json</span>
+            <span class="glass-hud-meta">14px frost</span>
           </div>
           <div class="axis-gizmo brand-glass" aria-label="3D orientation axes">
             <svg viewBox="0 0 44 44" aria-hidden="true">
@@ -4198,7 +4220,7 @@ h2 { font-size: 22px; }
 
       <div class="inspector-box" id="scene-inspector">
         <div class="comp-head">
-          <b>LiquidRibbon_01</b>
+          <b>DashboardShell</b>
           <span class="brand-chip brand-mono">Mesh</span>
         </div>
         <div class="comp-range-row">
@@ -4225,23 +4247,23 @@ h2 { font-size: 22px; }
     </div>
 
     <div class="agent-grid">
-      <div class="comp-card">
+      <div class="comp-rows" style="align-content:start">
         <div class="comp-head">
-          <b>Agent &amp; Director UI</b>
+          <b>Agent &amp; Harness UI</b>
           <button class="brand-button secondary sm" type="button" id="agent-replay">Replay run</button>
         </div>
         <div class="brand-agent-card">
           <div class="brand-thinking" id="agent-thinking" data-state="working">
             <span class="brand-spinner" aria-hidden="true"></span>
             <span class="brand-status ok brand-thinking-done"><svg aria-hidden="true"><use href="#i-check"/></svg></span>
-            <span class="brand-shimmer-text" id="agent-thinking-label">Planning camera arc</span>
+            <span class="brand-shimmer-text" id="agent-thinking-label">Scanning layout tree</span>
           </div>
 
           <div class="brand-tool-call" data-tool-call data-open="true">
             <button class="brand-tool-call-head" type="button" aria-expanded="true">
               <span class="brand-tool-call-main">
                 <span class="brand-status ok"><svg aria-hidden="true"><use href="#i-check"/></svg></span>
-                <span class="brand-tool-call-name">scene_apply</span>
+                <span class="brand-tool-call-name">loupe_probe</span>
               </span>
               <span class="brand-tool-call-meta">
                 <span class="brand-tool-call-time">142ms</span>
@@ -4250,7 +4272,7 @@ h2 { font-size: 22px; }
             </button>
             <div class="brand-tool-call-body">
               <div class="brand-tool-call-inner">
-                <div class="brand-tool-call-payload"><span class="syn-prop">"node"</span>: <span class="syn-string">"LiquidRibbon_01"</span>, <span class="syn-prop">"ior"</span>: <span class="syn-number">1.48</span>, <span class="syn-prop">"ratio"</span>: <span class="syn-string">"16:9"</span></div>
+                <div class="brand-tool-call-payload"><span class="syn-prop">"node"</span>: <span class="syn-string">"DashboardShell"</span>, <span class="syn-prop">"ior"</span>: <span class="syn-number">1.48</span>, <span class="syn-prop">"ratio"</span>: <span class="syn-string">"16:9"</span></div>
               </div>
             </div>
           </div>
@@ -4259,7 +4281,7 @@ h2 { font-size: 22px; }
             <button class="brand-tool-call-head" type="button" aria-expanded="false">
               <span class="brand-tool-call-main">
                 <span class="brand-status info"><svg aria-hidden="true"><use href="#i-info"/></svg></span>
-                <span class="brand-tool-call-name">render_preview_frame</span>
+                <span class="brand-tool-call-name">capture_proof_sheet</span>
               </span>
               <span class="brand-tool-call-meta">
                 <span class="brand-tool-call-time">38ms</span>
@@ -4277,8 +4299,8 @@ h2 { font-size: 22px; }
             <div class="brand-approval-slot-inner">
               <div class="brand-approval" id="agent-approval-bar" data-approval data-decision="pending">
                 <div class="brand-approval-copy">
-                  <strong>Export 16:9 hero render</strong>
-                  <span>foundry-orb.cru across 240 Glaze frames</span>
+                  <strong>Export Proof Pack</strong>
+                  <span>report.json across 5 responsive viewports</span>
                 </div>
                 <div class="brand-approval-actions">
                   <button class="brand-button quiet sm" type="button" data-approval-action="reject" data-label="Declined">Decline</button>
@@ -4296,8 +4318,8 @@ h2 { font-size: 22px; }
           <div class="ui-row" style="justify-content:space-between">
             <span class="brand-muted" style="font-size:12.5px">Container-queried agent controls</span>
             <div class="brand-msg-actions">
-              <button class="brand-button quiet icon-only sm" type="button" aria-label="Copy response" data-tooltip="Copy summary" data-copy-text="foundry-orb.cru ready at 60fps"><svg aria-hidden="true"><use href="#i-copy"/></svg></button>
-              <button class="brand-button quiet icon-only sm" type="button" aria-label="Regenerate shot" data-tooltip="Retry shot" data-toast="Re-queuing director pass"><svg aria-hidden="true"><use href="#i-retry"/></svg></button>
+              <button class="brand-button quiet icon-only sm" type="button" aria-label="Copy response" data-tooltip="Copy summary" data-copy-text="report.json ready at 60fps"><svg aria-hidden="true"><use href="#i-copy"/></svg></button>
+              <button class="brand-button quiet icon-only sm" type="button" aria-label="Regenerate shot" data-tooltip="Retry shot" data-toast="Re-running agent pass"><svg aria-hidden="true"><use href="#i-retry"/></svg></button>
               <button class="brand-button quiet icon-only sm" type="button" aria-label="Approve look" data-tooltip="Good lighting pass" data-toast="Saved shot feedback"><svg aria-hidden="true"><use href="#i-thumb-up"/></svg></button>
             </div>
           </div>
@@ -4315,21 +4337,21 @@ h2 { font-size: 22px; }
             <button class="brand-button secondary sm" type="button" data-context-open="scene-ctx-menu">Open menu</button>
           </div>
           <div class="brand-menu brand-glass" id="scene-ctx-menu" data-context-menu role="menu" data-open="false" inert>
-            <span class="brand-menu-label">Scene actions</span>
-            <button class="brand-menu-item" type="button" role="menuitem" data-toast="Duplicated LiquidRibbon_01"><span>Duplicate node</span><span class="brand-menu-meta">Shift+D</span></button>
-            <button class="brand-menu-item" type="button" role="menuitem" data-toast="Camera focused on selection"><span>Focus camera</span><span class="brand-menu-meta">F</span></button>
+            <span class="brand-menu-label">Node actions</span>
+            <button class="brand-menu-item" type="button" role="menuitem" data-toast="Duplicated DashboardShell"><span>Duplicate node</span><span class="brand-menu-meta">Shift+D</span></button>
+            <button class="brand-menu-item" type="button" role="menuitem" data-toast="Focused selected node"><span>Focus camera</span><span class="brand-menu-meta">F</span></button>
             <button class="brand-menu-item" type="button" role="menuitem" data-toast="Copied transform matrix"><span>Copy transform</span><span class="brand-menu-meta">Ctrl+C</span></button>
             <button class="brand-menu-item danger" type="button" role="menuitem" data-toast="Removed node from scene"><span>Delete node</span><span class="brand-menu-meta">Del</span></button>
           </div>
-          <div class="scroll-log brand-scroll" tabindex="0" aria-label="Scrollable director output log">
-            <div><span class="syn-comment">[00:00.14]</span> <span class="syn-fn">crucible.scene</span> loaded schema v2</div>
-            <div><span class="syn-comment">[00:00.28]</span> <span class="syn-prop">LiquidRibbon_01</span> bound to GLSL glass shader</div>
+          <div class="scroll-log brand-scroll" tabindex="0" aria-label="Scrollable agent output log">
+            <div><span class="syn-comment">[00:00.14]</span> <span class="syn-fn">loupe.probe</span> loaded schema v2</div>
+            <div><span class="syn-comment">[00:00.28]</span> <span class="syn-prop">DashboardShell</span> bound to tokens.css variables</div>
             <div><span class="syn-comment">[00:00.41]</span> <span class="syn-number">14px</span> Liquid Glass HUD mounted on layer 2</div>
             <div><span class="syn-comment">[00:00.59]</span> <span class="syn-string">@container</span> width 340px triggers compact stack</div>
             <div><span class="syn-comment">[00:00.72]</span> Deterministic geometry hash verified</div>
             <div><span class="syn-comment">[00:00.88]</span> Frame buffer warm at 60 fps</div>
           </div>
-          <p class="brand-prose">All primitives share <code>brand.css</code> + <code>brand.js</code> and register inside <code>components.md</code> so Studio sidebars and landing pages never drift.</p>
+          <p class="brand-prose">All primitives share <code>brand.css</code> + <code>brand.js</code> and register inside <code>components.md</code> so app sidebars and landing pages never drift.</p>
         </div>
       </div>
     </div>
@@ -4353,7 +4375,7 @@ h2 { font-size: 22px; }
           <div class="brand-look-grid">
             <button class="brand-look-option" type="button" role="radio" aria-checked="true">
               <span class="brand-look-media">
-                <img src="theme/img/crucible-launch-still.webp" alt="">
+                <img src="theme/img/cover-horizon-molten.webp" alt="">
                 <span class="brand-look-key">1</span>
                 <span class="brand-look-check" aria-hidden="true"><svg><use href="#i-tick"/></svg></span>
               </span>
@@ -4376,7 +4398,7 @@ h2 { font-size: 22px; }
               <span class="brand-look-meta"><strong>Arch Rim</strong><span>Wide architectural</span></span>
             </button>
           </div>
-          <p class="brand-prose">Crucible offers 2 to 3 visual options on taste calls so the user picks by clicking or pressing <code>1</code>, <code>2</code>, or <code>3</code>.</p>
+          <p class="brand-prose">CodePawl offers 2 to 3 visual options on taste calls so the user picks by clicking or pressing <code>1</code>, <code>2</code>, or <code>3</code>.</p>
         </div>
       </div>
     </div>
@@ -4423,7 +4445,7 @@ h2 { font-size: 22px; }
         <div class="topic brand-on-charcoal">
           <div class="topic-media">
             <span class="topic-badge brand-glass">16:10 Studio &amp; Demo</span>
-            <span class="brand-frame frame-16x10"><img src="theme/img/crucible-launch-still.webp" alt=""></span>
+            <span class="brand-frame frame-16x10"><img src="theme/img/cover-horizon-molten.webp" alt=""></span>
           </div>
           <span class="topic-title">Real Code &amp; Lab renders for product interfaces &amp; demos</span>
           <span class="topic-foot"><svg class="brand-mark brand-mark-codepawl" viewBox="0 0 64 64" role="img" aria-label="CodePawl"><use href="#brand-mark-codepawl"/></svg><span class="brand-wordmark">codepawl</span></span>
@@ -4478,7 +4500,7 @@ h2 { font-size: 22px; }
       </div>
       <div class="legend">
         <b><svg aria-hidden="true"><use href="#i-spark"/></svg>Free per subject</b>
-        <span class="brand-chip">Varied geometry (ribbon, lens, arch, 3D)</span>
+        <span class="brand-chip">Varied geometry (ribbon, lens, arch)</span>
         <span class="brand-chip">Multi-ratio (21:9, 16:9, 16:10, 4:5, 1:1)</span>
         <span class="brand-chip">Pastel mist palette inside art</span>
         <span class="brand-chip">Light #ffffff or dark #111114 canvas</span>
@@ -4575,7 +4597,7 @@ h2 { font-size: 22px; }
         <div class="stagger-list" id="stagger-list">
           <div class="stagger-item"><span>01 16:9 Viewport</span><span class="brand-chip brand-mono">0ms</span></div>
           <div class="stagger-item"><span>02 14px Liquid Glass</span><span class="brand-chip brand-mono">45ms</span></div>
-          <div class="stagger-item"><span>03 Export GLB</span><span class="brand-chip brand-mono">90ms</span></div>
+          <div class="stagger-item"><span>03 Export pack</span><span class="brand-chip brand-mono">90ms</span></div>
         </div>
         <div class="motion-marks-bar brand-on-ink">
           <div class="motion-marks-pair">
@@ -4605,16 +4627,16 @@ h2 { font-size: 22px; }
           <button class="brand-button secondary sm" type="button" id="reveal-replay">Replay reveal</button>
         </div>
         <div class="fluted-stage brand" id="fluted-stage" data-theme="dark">
-          <img src="theme/img/crucible-launch-still.webp" alt="">
+          <img src="theme/img/cover-horizon-molten.webp" alt="">
           <div class="brand-fluted-glass" id="fluted-layer" aria-hidden="true"></div>
           <div class="brand-fluted-handle" id="fluted-handle" aria-hidden="true"></div>
           <div class="fluted-top-tags">
-            <span class="fluted-tag brand-glass">Sharp 3D</span>
+            <span class="fluted-tag brand-glass">Sharp</span>
             <span class="fluted-tag brand-glass">Fluted Glass</span>
           </div>
           <div class="fluted-stage-copy">
             <h3><span class="brand-text-reveal" id="optical-headline" data-text-reveal data-revealed="true">Liquid Optical Precision</span></h3>
-            <span>Move pointer or drag across the frame to compare sharp 3D vs fluted refraction</span>
+            <span>Move pointer or drag across the frame to compare sharp image vs fluted refraction</span>
           </div>
         </div>
       </div>
@@ -4627,7 +4649,7 @@ h2 { font-size: 22px; }
         <div class="ticker-grid">
           <div class="brand-metric">
             <strong class="brand-ticker" data-ticker="60" data-suffix=" fps">60 fps</strong>
-            <span>Live Glaze viewport</span>
+            <span>Live probe budget</span>
           </div>
           <div class="brand-metric">
             <strong class="brand-ticker" data-ticker="14" data-suffix=" px">14 px</strong>
@@ -4646,8 +4668,8 @@ h2 { font-size: 22px; }
       <div class="motion-plate">
         <div class="comp-head"><b>State Morph, Magnetic &amp; Progress Ring</b><span>.brand-state-btn / .brand-magnetic / .brand-ring</span></div>
         <div class="micro-row">
-          <button class="brand-button primary brand-state-btn" type="button" data-state-button data-state="idle" data-state-toast="Exported foundry-orb.glb">
-            <span class="brand-state-layer" data-layer="idle">Export GLB</span>
+          <button class="brand-button primary brand-state-btn" type="button" data-state-button data-state="idle" data-state-toast="Exported proof-sheet.png">
+            <span class="brand-state-layer" data-layer="idle">Export pack</span>
             <span class="brand-state-layer" data-layer="loading"><span class="brand-spinner" aria-hidden="true"></span><span>Packing</span></span>
             <span class="brand-state-layer" data-layer="success"><svg aria-hidden="true"><use href="#i-tick"/></svg><span>Exported</span></span>
           </button>
@@ -4656,7 +4678,7 @@ h2 { font-size: 22px; }
         </div>
         <div class="ring-stage">
           <div class="ring-meta">
-            <div class="brand-ring" id="demo-ring" data-ring-value="78" aria-label="Render completion">
+            <div class="brand-ring" id="demo-ring" data-ring-value="78" aria-label="Audit completion">
               <svg viewBox="0 0 48 48" aria-hidden="true">
                 <circle class="brand-ring-track" cx="24" cy="24" r="20"/>
                 <circle class="brand-ring-fill" cx="24" cy="24" r="20"/>
@@ -4664,7 +4686,7 @@ h2 { font-size: 22px; }
               <span class="brand-ring-value">78%</span>
             </div>
             <div class="ring-copy">
-              <strong>Glaze pass progress</strong>
+              <strong>Audit pass progress</strong>
               <span>SVG stroke-dashoffset interpolated over 620ms</span>
             </div>
           </div>
@@ -4722,7 +4744,7 @@ h2 { font-size: 22px; }
         <button class="brand-tab" type="button" role="tab" aria-selected="false" data-usage-filter="surface">Surface &amp; Glass</button>
         <button class="brand-tab" type="button" role="tab" aria-selected="false" data-usage-filter="components">Components</button>
         <button class="brand-tab" type="button" role="tab" aria-selected="false" data-usage-filter="motion">Motion</button>
-        <button class="brand-tab" type="button" role="tab" aria-selected="false" data-usage-filter="code">Code &amp; 3D</button>
+        <button class="brand-tab" type="button" role="tab" aria-selected="false" data-usage-filter="code">Code &amp; Agent</button>
         <span class="brand-tab-indicator" aria-hidden="true"></span>
       </div>
       <span class="brand-chip brand-mono" id="usage-count">14 rules</span>
@@ -4873,11 +4895,11 @@ h2 { font-size: 22px; }
       </div>
       <div class="usage-rule" data-domain="code">
         <div class="usage-rule-head">
-          <span class="usage-rule-id">studio/axis-and-select</span>
+          <span class="usage-rule-id">accent/molten-glow</span>
           <span class="brand-chip brand-mono">X/Y/Z + orange</span>
         </div>
         <div class="usage-lines">
-          <div class="usage-line is-do"><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Do:</strong> Reserve <code>--axis-x/y/z</code> for transforms and molten highlight strictly for 3D selection.</span></div>
+          <div class="usage-line is-do"><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Do:</strong> Reserve <code>--axis-x/y/z</code> for transforms and molten highlight strictly for media/data glow.</span></div>
           <div class="usage-line is-dont"><svg aria-hidden="true"><use href="#i-cross"/></svg><span><strong>Don't:</strong> Bleed molten orange into web CTAs or form focus rings.</span></div>
         </div>
       </div>
@@ -4921,7 +4943,7 @@ h2 { font-size: 22px; }
 
       <div class="file-group">
         <span class="brand-display" style="font-size:20px;line-height:34px">Theme</span>
-        <div class="file-list" data-folder="theme" data-files="package.json tokens.json tokens.dtcg.json brand.css brand.js icons.svg components.md build.mjs check-brand.mjs check-fonts.mjs"></div>
+        <div class="file-list" data-folder="theme" data-files="package.json tokens.json tokens.css tokens.dtcg.json brand.css brand.js icons.svg components.md build.mjs check-brand.mjs"></div>
       </div>
     </div>
   </section>
@@ -4932,7 +4954,7 @@ h2 { font-size: 22px; }
       <strong id="demo-modal-title">Export scene package</strong>
       <button class="brand-icon-close" type="button" aria-label="Close modal" data-modal-close><svg aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
-    <p class="brand-prose">Packages <code>foundry-orb.cru</code> with textures into a deterministic GLB and 60fps MP4 bundle.</p>
+    <p class="brand-prose">Packages <code>report.json</code> with textures into a deterministic PNG proof sheet and JSON report.</p>
     <div class="brand-dialog-foot">
       <button class="brand-button secondary sm" type="button" data-modal-close>Cancel</button>
       <button class="brand-button primary sm" type="button" data-modal-close data-toast="Package export queued">Export bundle</button>
@@ -4942,7 +4964,7 @@ h2 { font-size: 22px; }
 <div class="brand-drawer-backdrop" id="demo-drawer" role="dialog" aria-modal="true" aria-labelledby="demo-drawer-title" data-open="false" inert>
   <aside class="brand-drawer brand-glass brand-scroll">
     <div class="brand-dialog-head">
-      <strong id="demo-drawer-title">Scene Inspector Sheet</strong>
+      <strong id="demo-drawer-title">Inspector Sheet</strong>
       <button class="brand-icon-close" type="button" aria-label="Close inspector" data-drawer-close><svg aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <div class="comp-rows" style="align-content:start">
@@ -4985,7 +5007,7 @@ h2 { font-size: 22px; }
       <button class="brand-cmdk-item" type="button" role="option" aria-selected="false" data-cmdk-scroll="#chu" data-keywords="typography inter neo-grotesque fonts"><span>Typography (Inter Neo-Grotesque)</span><span class="brand-cmdk-meta">#chu</span></button>
       <div class="brand-cmdk-group">Actions</div>
       <button class="brand-cmdk-item" type="button" role="option" aria-selected="false" data-cmdk-click="#theme-toggle" data-toast="Toggled color theme" data-keywords="dark light theme appearance"><span>Toggle Light / Dark theme</span><span class="brand-cmdk-meta">Theme</span></button>
-      <button class="brand-cmdk-item" type="button" role="option" aria-selected="false" data-cmdk-click="[data-drawer-open='demo-drawer']" data-keywords="drawer sheet inspector"><span>Open Scene Inspector Sheet</span><span class="brand-cmdk-meta">Drawer</span></button>
+      <button class="brand-cmdk-item" type="button" role="option" aria-selected="false" data-cmdk-click="[data-drawer-open='demo-drawer']" data-keywords="drawer sheet inspector"><span>Open Inspector Sheet</span><span class="brand-cmdk-meta">Drawer</span></button>
       <button class="brand-cmdk-item" type="button" role="option" aria-selected="false" data-cmdk-click="#undo-toast-demo" data-keywords="toast notification undo stack"><span>Trigger Actionable Undo Toast</span><span class="brand-cmdk-meta">Toast</span></button>
       <button class="brand-cmdk-item" type="button" role="option" aria-selected="false" data-cmdk-click="#agent-replay" data-cmdk-scroll="#code-docs-3d" data-keywords="replay thinking approve"><span>Replay Agent Thinking &amp; Approval</span><span class="brand-cmdk-meta">Agent</span></button>
       <button class="brand-cmdk-item" type="button" role="option" aria-selected="false" data-cmdk-click="[data-shortcuts-open='brand-shortcuts']" data-keywords="keyboard shortcuts keys help"><span>Show Keyboard Shortcuts</span><span class="brand-cmdk-meta">?</span></button>
@@ -5010,13 +5032,13 @@ h2 { font-size: 22px; }
         <div class="brand-shortcut-row"><span>Dismiss overlay</span><span class="brand-shortcut-keys"><kbd class="brand-kbd">Esc</kbd></span></div>
       </div>
       <div class="brand-shortcuts-group">
-        <span class="brand-shortcuts-title">3D Viewport</span>
+        <span class="brand-shortcuts-title">Editor & Canvas</span>
         <div class="brand-shortcut-row"><span>Move / Rotate / Scale</span><span class="brand-shortcut-keys"><kbd class="brand-kbd">G</kbd><kbd class="brand-kbd">R</kbd><kbd class="brand-kbd">S</kbd></span></div>
         <div class="brand-shortcut-row"><span>Fine scrub X/Y/Z axis</span><span class="brand-shortcut-keys"><kbd class="brand-kbd">Shift</kbd><kbd class="brand-kbd">Drag</kbd></span></div>
         <div class="brand-shortcut-row"><span>Reset axis default</span><span class="brand-shortcut-keys"><kbd class="brand-kbd">2x Click</kbd></span></div>
       </div>
       <div class="brand-shortcuts-group">
-        <span class="brand-shortcuts-title">AI Director</span>
+        <span class="brand-shortcuts-title">Agent Prompt</span>
         <div class="brand-shortcut-row"><span>Send prompt pass</span><span class="brand-shortcut-keys"><kbd class="brand-kbd">Enter</kbd></span></div>
         <div class="brand-shortcut-row"><span>Pick look option</span><span class="brand-shortcut-keys"><kbd class="brand-kbd">1</kbd><kbd class="brand-kbd">2</kbd><kbd class="brand-kbd">3</kbd></span></div>
       </div>
@@ -5029,7 +5051,7 @@ h2 { font-size: 22px; }
   </div>
 </div>
 <script>
-// Reusable UI runtime for CodePawl & Crucible sites. Import directly or inline via `<!--brand:js-->` in build.mjs.
+// Reusable UI runtime for CodePawl sites. Import directly or inline via `<!--brand:js-->` in build.mjs.
 
 let toastStackElement;
 let toastPaused = false;
@@ -6488,7 +6510,7 @@ const PALETTE = [
   { name: "Action", hex: "#181818", share: 10 },
   { name: "Dark Surface", hex: "#222226", share: 5 },
   { name: "Neutral Shade", hex: "#d4d4d8", share: 2 },
-  { name: "Molten (3D only)", hex: "#fc9132", share: 1 },
+  { name: "Molten (glow)", hex: "#fc9132", share: 1 },
 ];
 const PAIRS = [
   { text: "#0d0d0d", background: "#ffffff" },
@@ -6513,10 +6535,10 @@ const SYNTAX_SWATCH_TOKENS = [
   { name: "Function", cssVar: "--syn-fn" },
   { name: "Number", cssVar: "--syn-number" },
   { name: "Property", cssVar: "--syn-prop" },
-  { name: "3D Axis X", cssVar: "--axis-x" },
-  { name: "3D Axis Y", cssVar: "--axis-y" },
-  { name: "3D Axis Z", cssVar: "--axis-z" },
-  { name: "3D Active", cssVar: "--viewport-select" },
+  { name: "Chart Series X", cssVar: "--axis-x" },
+  { name: "Chart Series Y", cssVar: "--axis-y" },
+  { name: "Chart Series Z", cssVar: "--axis-z" },
+  { name: "Highlight", cssVar: "--viewport-select" },
 ];
 function renderDynamicSwatches(containerId, list) {
   const host = document.getElementById(containerId);
@@ -6741,7 +6763,7 @@ if (codeModeBtn && codeApi && codeCli && codeFilename) {
     codeModeBtn.textContent = showingCli ? "CLI View" : "JS API";
     codeApi.hidden = !showingCli;
     codeCli.hidden = showingCli;
-    codeFilename.textContent = showingCli ? "foundry-scene.cru.js" : "terminal.sh";
+    codeFilename.textContent = showingCli ? "loupe-probe.mjs" : "terminal.sh";
   });
 }
 if (editorCopyBtn) {
@@ -6780,7 +6802,7 @@ function replayThinkingRun() {
   thinkingTimerIds.forEach((timerId) => clearTimeout(timerId));
   thinkingTimerIds = [];
   if (!thinkingBox || !thinkingLabel) return;
-  const phases = ["Planning camera arc", "Building ribbon geometry", "Glazing refractive pass", "Shot ready for review"];
+  const phases = ["Scanning layout tree", "Building ribbon geometry", "Glazing refractive pass", "Shot ready for review"];
   if (approvalSlot && window.CodePawlBrand) window.CodePawlBrand.showBrandApproval(approvalSlot, false);
   thinkingBox.dataset.state = "working";
   thinkingLabel.textContent = phases[0];
@@ -6934,7 +6956,7 @@ const BRAND_ICONS = [
   { id: "i-camera", label: "camera", group: "3d" },
   { id: "i-gizmo", label: "gizmo", group: "3d" },
   { id: "i-wireframe", label: "wireframe", group: "3d" },
-  { id: "i-glaze", label: "glaze", group: "3d" },
+  { id: "i-glaze", label: "lens", group: "media" },
   { id: "i-keyframe", label: "keyframe", group: "3d" },
   { id: "i-sun-light", label: "sun-light", group: "3d" },
   { id: "i-viewport", label: "viewport", group: "3d" },

@@ -1,4 +1,4 @@
-/* CodePawl and Crucible brand theme. Tokens come from tokens.json: edit there, then run `node theme/build.mjs`.
+/* CodePawl brand theme. Tokens come from tokens.json: edit there, then run `node theme/build.mjs`.
    Everything below the token block is written by hand and only uses the tokens. */
 
 /* tokens:start */
@@ -872,7 +872,7 @@ footer .brand,
 .brand-menu-label {
   padding: 6px 10px 4px;
   font: 500 11.5px/1.2 var(--font-text);
-  color: var(--subtle);
+  color: var(--muted);
 }
 .brand-menu-label:not(:first-child) {
   margin-top: 4px;
@@ -1160,9 +1160,15 @@ footer .brand,
 }
 .brand-tab {
   all: unset;
+  box-sizing: border-box;
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  min-height: 28px;
   cursor: pointer;
-  padding: 8px 2px 10px;
+  padding: 8px 4px 10px;
   font: 500 14px/1.2 var(--font-text);
   color: var(--muted);
   transition: color var(--duration-fast) var(--ease-out);
@@ -1478,7 +1484,7 @@ footer .brand,
   color: var(--bad);
 }
 
-/* Code syntax, linting diagnostics, docs UI & Crucible 3D primitives */
+/* Code syntax, linting diagnostics & docs UI primitives */
 .syn-comment { color: var(--syn-comment); }
 .syn-keyword { color: var(--syn-keyword); }
 .syn-string { color: var(--syn-string); }
@@ -2021,22 +2027,25 @@ footer .brand,
   outline-offset: 2px;
 }
 .brand-avatar-group[data-expanded="true"] .brand-avatar + .brand-avatar {
-  margin-left: 4px;
+  margin-left: 8px;
 }
 .brand-avatar-group[data-expanded="true"] .brand-avatar-extra {
   width: 32px;
-  margin-left: 4px !important;
+  margin-left: 8px !important;
   opacity: 1;
   transform: scale(1);
   box-shadow: inset 0 0 0 1px var(--line-accent), 0 0 0 2px var(--surface);
   pointer-events: auto;
 }
+.brand-avatar-group[data-expanded="true"] .brand-avatar-more {
+  margin-left: 8px;
+}
 @media (hover: hover) and (pointer: fine) {
   .brand-avatar-group:hover .brand-avatar + .brand-avatar:not(.brand-avatar-extra) {
-    margin-left: 4px;
+    margin-left: 6px;
   }
-  .brand-avatar:hover,
-  .brand-avatar-more:hover {
+  .brand-avatar-group:not([data-expanded="true"]) .brand-avatar:hover,
+  .brand-avatar-group:not([data-expanded="true"]) .brand-avatar-more:hover {
     transform: translateY(-3px) scale(1.08);
     z-index: 4;
     box-shadow: inset 0 0 0 1px var(--glow-edge), 0 0 0 2px var(--surface), var(--glass-shadow);
@@ -2265,9 +2274,8 @@ footer .brand,
   padding: 0 10px 10px;
 }
 .brand-tool-call-payload {
-  border-radius: var(--radius-control);
+  border-radius: 0;
   background: var(--code-bg);
-  box-shadow: inset 0 0 0 1px var(--line);
   padding: 9px 11px;
   font: 400 12px/1.55 var(--font-mono);
   color: var(--muted);
@@ -2462,6 +2470,15 @@ footer .brand,
   place-items: center;
   overflow: hidden;
   min-width: 132px;
+  min-height: 36px;
+  padding-block: 6px;
+}
+@media (max-width: 640px) {
+  .brand-input,
+  .brand-textarea,
+  .brand-select {
+    font-size: 16px;
+  }
 }
 .brand-state-layer {
   grid-area: slot;
@@ -2470,15 +2487,18 @@ footer .brand,
   justify-content: center;
   gap: 8px;
   opacity: 0;
-  transform: translateY(8px);
+  visibility: hidden;
+  transform: translateY(4px);
   pointer-events: none;
-  transition: opacity var(--duration-base) var(--ease-out), transform var(--duration-overlay) var(--ease-spring);
+  transition: opacity var(--duration-base) var(--ease-out), transform var(--duration-overlay) var(--ease-spring), visibility 0s linear var(--duration-base);
 }
 .brand-state-btn[data-state="idle"] [data-layer="idle"],
 .brand-state-btn[data-state="loading"] [data-layer="loading"],
 .brand-state-btn[data-state="success"] [data-layer="success"] {
   opacity: 1;
+  visibility: visible;
   transform: translateY(0);
+  transition-delay: 0s;
 }
 .brand-state-btn[data-state="loading"] .brand-spinner {
   width: 14px;

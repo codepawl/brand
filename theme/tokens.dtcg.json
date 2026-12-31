@@ -51,17 +51,17 @@
       "molten": {
         "$type": "color",
         "$value": "#fc9132",
-        "$description": "Reserved strictly for 3D render/product glow, never web chrome or buttons"
+        "$description": "Reserved strictly for media/data highlight glow, never web chrome or buttons"
       },
       "molten-deep": {
         "$type": "color",
         "$value": "#df5829",
-        "$description": "Reserved strictly for 3D render/product highlights, never web chrome"
+        "$description": "Reserved strictly for media/data highlight accents, never web chrome"
       },
       "molten-glow": {
         "$type": "color",
         "$value": "#ffb25e",
-        "$description": "Motion peak inside 3D/product glow only"
+        "$description": "Motion peak inside media/data glow only"
       }
     },
     "semantic": {

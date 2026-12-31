@@ -22,9 +22,9 @@ Applies to `codepawl.com` and `an.codepawl.com`.
 | `shadow` | `#181818` | Dark mark shade on light |
 | `shadow-on-dark` | `#1c1c20` | Dark mark shade on dark |
 | `face-shadow` | `#d4d4d8` | Soft neutral shade inside marks |
-| `molten` | `#fc9132` | Reserved strictly for 3D render/product glow, never web chrome or buttons |
-| `molten-deep` | `#df5829` | Reserved strictly for 3D render/product highlights, never web chrome |
-| `molten-glow` | `#ffb25e` | Motion peak inside 3D/product glow only |
+| `molten` | `#fc9132` | Reserved strictly for media/data highlight glow, never web chrome or buttons |
+| `molten-deep` | `#df5829` | Reserved strictly for media/data highlight accents, never web chrome |
+| `molten-glow` | `#ffb25e` | Motion peak inside media/data glow only |
 
 ### Light & Dark Semantic Roles
 
@@ -106,7 +106,7 @@ Applies to `codepawl.com` and `an.codepawl.com`.
 
 - **Concept**: Concept A monochrome geometric (CodePawl Tri-Pawl aperture), rendered bare without square dark tiles or drop shadows. Never cartoon eyes, paw prints, ratchets, gears, or cogs.
 - **Lockup scale**: 1:1 with wordmark letter height (0.92em in .brand-lockup, 19-20px in navbars next to 21-22px lowercase Plus Jakarta Sans).
-- **Subtitles**: Never place role subtitles (such as Studio or Engine 3D) under or beside logos.
+- **Subtitles**: Never place role subtitles under or beside logos.
 - **Media corner radius**: `6px`
 - **Product showcases**: Real product screenshots and minimal diagrams across multi-ratio surfaces (21:9 banners, 16:9 heroes and video cards, 16:10 viewports, and 1:1 galleries, zero baked HUD overlays).
 - **Editorial covers & banners**: Unified 1970s ink-and-watercolor editorial illustrations on warm cream paper for all new products, portfolio case studies, and blog/update covers. Aim for a softly faded, aged vintage print feel with muted contrast, sparse minimal linework, and a high-signal visual metaphor that clearly communicates what the product or post actually does. Generate with gemini-nano-banana-3 (3:2 at 2K, center-cropped to 1280x800 WebP q=90 method=6) using theme/img/editorial-1970s-ref.jpg as multimodal input. Shape-only prompts describing one centered iconic object on a plain surface with generous quiet margins for both 16:10 and 1:1 crops (no extra props/domes, no painting-style adjectives, full bleed, strictly no text, mastheads, borders, or white sidebars). Deduplicate covers per topic, render crisp static img elements (no live shader overlays or style switchers), and use gentle 650ms cubic-bezier(0.22, 1, 0.36, 1) hover motion.
@@ -132,7 +132,7 @@ Applies to `codepawl.com` and `an.codepawl.com`.
 - No decorative `rounded-full` pill badge chips, status dots, or grey square icon tiles.
 - No `<hr>` dividers, eyebrow labels above headings, colored left-border callouts, or card-in-card stacked borders.
 - No `backdrop-filter: blur(>18px)` full-page glass cards or glass-on-glass stacking.
-- No orange web CTAs or focus rings (molten orange is reserved strictly for 3D scene highlights and viewport selection).
+- No orange web CTAs or focus rings (molten orange is reserved strictly for media/data highlight accents).
 - No em dashes, en dashes, middle dots, or semicolons in UI and editorial prose.
 
 ```sh

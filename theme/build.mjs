@@ -421,7 +421,7 @@ function writeDesignMd() {
     '- No decorative `rounded-full` pill badge chips, status dots, or grey square icon tiles.',
     '- No `<hr>` dividers, eyebrow labels above headings, colored left-border callouts, or card-in-card stacked borders.',
     '- No `backdrop-filter: blur(>18px)` full-page glass cards or glass-on-glass stacking.',
-    '- No orange web CTAs or focus rings (molten orange is reserved strictly for 3D scene highlights and viewport selection).',
+    '- No orange web CTAs or focus rings (molten orange is reserved strictly for media/data highlight accents).',
     '- No em dashes, en dashes, middle dots, or semicolons in UI and editorial prose.',
     '',
     '```sh',

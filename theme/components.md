@@ -30,11 +30,11 @@ For bundled apps, import `@codepawlhq/theme/brand.css` (or `@codepawlhq/theme/to
 | `.brand-plate` / `.brand-card` | Primary surface plates | Zero borders on quiet text blocks, container-query responsive |
 | `.brand-card-interactive` | Clickable card hover | Subtle lift + edge highlight (`@media (hover: hover)`) |
 | `.brand-glass` | Floating Liquid Glass overlay | `14px` blur (`--glass-blur`), reserved strictly for HUDs, bars, popovers, and tooltips |
-| `.brand-fluted-glass` | Vertical fluted optical lens pane | Repeating specular glass ribs over `6px` 3D media |
+| `.brand-fluted-glass` | Vertical fluted optical lens pane | Repeating specular glass ribs over `6px` editorial/product media |
 | `.brand-glow-surface[data-glow]` | Pointer-tracked optical sheen | `180ms` hover enter, `320ms` calm unhover settle |
 | `.brand-frame` | Media frame (`6px` radius) | Pair with `21:9`, `16:9`, `16:10`, `4:5`, or `1:1` frames |
 | `.brand-empty` | Contextual blank slate | Supports first-use (`primary sm` CTA), zero-search, and `.brand-empty.is-error` retry variants |
-| `.brand-ambient` | Slow living page backdrop | Add to a page root (`body` or the top wrapper) that paints no opaque background of its own. Two fixed `::before` / `::after` layers (`z-index: -1`, `pointer-events: none`, `contain: strict`) cross-fade and drift the five pastel sweeps (`--ambient-blush-peach`, `--ambient-ice-periwinkle`, `--ambient-celadon-mint`, `--ambient-wisteria-lilac`, `--ambient-warm-champagne`, low alpha, deeper in dark). `transform` and `opacity` only, `47s` to `97s` loops, no script. Static under `prefers-reduced-motion`, hidden under `forced-colors` and print. Keep it off 3D viewports and editor panels |
+| `.brand-ambient` | Slow living page backdrop | Add to a page root (`body` or the top wrapper) that paints no opaque background of its own. Two fixed `::before` / `::after` layers (`z-index: -1`, `pointer-events: none`, `contain: strict`) cross-fade and drift the five pastel sweeps (`--ambient-blush-peach`, `--ambient-ice-periwinkle`, `--ambient-celadon-mint`, `--ambient-wisteria-lilac`, `--ambient-warm-champagne`, low alpha, deeper in dark). `transform` and `opacity` only, `47s` to `97s` loops, no script. Static under `prefers-reduced-motion`, hidden under `forced-colors` and print. Keep it off dense editor panels and data tables |
 | `.brand-ambient-quiet` | Faint backdrop for long reads | Add beside `.brand-ambient` on docs, legal, changelog and post pages. Sets `--ambient-strength: 22%` (default `60%`) so the field never competes with text |
 | `.brand-scroll` | Slim monochrome scrollbar | Every page gets it globally (`:root` and `*`); the class stays as an alias for the same look |
 
