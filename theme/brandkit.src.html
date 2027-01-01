@@ -147,7 +147,7 @@ h2 { font-size: 22px; }
 
 .glass-stage { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .glass-scene { position: relative; aspect-ratio: 16 / 10; border-radius: var(--radius-plate); overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); display: flex; flex-direction: column; justify-content: space-between; padding: 16px; }
-.glass-scene > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+.glass-scene > .bp-cover { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; border: 0; border-radius: 0; }
 .glass-hud { position: relative; z-index: 1; border-radius: var(--radius-pill); padding: 8px 10px 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--fg); }
 .glass-hud-dock { position: relative; z-index: 1; align-self: flex-start; border-radius: var(--radius-pill); padding: 6px; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--fg); }
 .glass-hud-title { font: 500 13px/1.2 var(--font-text); }
@@ -215,14 +215,17 @@ h2 { font-size: 22px; }
 .cmdk-trigger { min-height: 34px; padding: 0 10px; gap: 8px; }
 .inspector-density-active { box-shadow: inset 0 0 0 1px var(--line-accent); }
 .optical-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; min-width: 0; }
-.fluted-stage { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius-card); overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); display: flex; flex-direction: column; justify-content: space-between; padding: 14px; min-width: 0; cursor: ew-resize; touch-action: none; --split: 52%; user-select: none; }
-.fluted-stage > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; pointer-events: none; }
-.fluted-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2; background: linear-gradient(180deg, transparent 36%, color-mix(in srgb, var(--ink-dark) 84%, transparent) 100%); }
-.fluted-top-tags { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 8px; pointer-events: none; }
-.fluted-tag { padding: 5px 10px; border-radius: var(--radius-pill); font: 500 11.5px/1 var(--font-mono); color: var(--fg); }
-.fluted-stage-copy { position: relative; z-index: 3; display: grid; gap: 4px; max-width: 92%; pointer-events: none; }
-.fluted-stage-copy h3 { margin: 0; font: var(--font-display-weight) clamp(22px, 2.6vw, 30px)/1.08 var(--font-display); letter-spacing: var(--font-display-tracking); }
-.fluted-stage-copy span { font: 400 13px/1.35 var(--font-text); color: var(--muted); }
+.brand-look-media > .bp-cover { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 0; }
+.brand-frame > .bp-cover { width: 100%; height: 100%; border: 0; border-radius: 0; }
+.product-marks-row { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.product-mark-tile { display: grid; place-items: center; gap: 10px; padding: 28px 20px; border-radius: var(--radius-plate); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.product-mark-tile .brand-mark { width: 36px; height: 36px; --mark-body: var(--fg); }
+.product-mark-tile span { font: 600 14px/1 var(--font-mono); color: var(--fg); }
+.bp-reveal-stage { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius-card); overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 18px; min-width: 0; }
+.bp-reveal-stage > .bp-cover { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 0; z-index: 0; }
+.bp-reveal-copy { position: relative; z-index: 2; display: grid; gap: 4px; max-width: 92%; pointer-events: none; padding: 0; }
+.bp-reveal-copy h3 { margin: 0; font: var(--font-display-weight) clamp(20px, 2.4vw, 28px)/1.08 var(--font-display); letter-spacing: var(--font-display-tracking); }
+.bp-reveal-copy span { font: 400 13px/1.35 var(--font-text); color: var(--muted); }
 .ticker-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; min-width: 0; }
 .scroll-log { max-height: 118px; overflow-y: auto; border-radius: var(--radius-control); background: var(--code-bg); box-shadow: inset 0 0 0 1px var(--line); padding: 10px 12px; display: grid; gap: 6px; font: 400 12px/1.45 var(--font-mono); color: var(--muted); }
 .micro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; min-width: 0; }
@@ -266,7 +269,7 @@ h2 { font-size: 22px; }
 .usage-pipeline .brand-code code { white-space: normal; overflow-wrap: anywhere; overflow: visible; text-overflow: clip; line-height: 1.5; padding: 2px 0; }
 .studio-demo { display: grid; grid-template-columns: 1.55fr 1fr; gap: 16px; min-width: 0; }
 .viewport-box { position: relative; aspect-ratio: 16 / 10; border-radius: var(--radius-plate); overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); display: flex; flex-direction: column; justify-content: space-between; padding: 16px; min-width: 0; }
-.viewport-box > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+.viewport-box > .bp-cover { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; border: 0; border-radius: 0; }
 .viewport-top { position: relative; z-index: 1; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .axis-gizmo { width: 58px; height: 58px; border-radius: var(--radius-pill); display: grid; place-items: center; flex: none; }
 .axis-gizmo svg { width: 42px; height: 42px; display: block; }
@@ -275,14 +278,14 @@ h2 { font-size: 22px; }
 .timeline-bar { position: relative; height: 28px; border-radius: var(--radius-control); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); display: flex; align-items: center; padding: 0 12px; }
 .timeline-keys { position: relative; flex: 1; height: 4px; border-radius: var(--radius-pill); background: var(--surface-hover); }
 .timeline-key { position: absolute; top: 50%; width: 7px; height: 7px; border-radius: 2px; background: var(--muted); transform: translate(-50%, -50%) rotate(45deg); pointer-events: none; }
-.timeline-head { position: absolute; top: -6px; width: 2px; height: 16px; border-radius: 1px; background: var(--molten); transform: translateX(-50%); pointer-events: none; }
+.timeline-head { position: absolute; top: -6px; width: 2px; height: 16px; border-radius: 1px; background: var(--signal); transform: translateX(-50%); pointer-events: none; }
 
 .rules { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
 .rule { border-radius: var(--radius-card); background: var(--surface); padding: 12px 12px 14px; display: grid; gap: 12px; }
 .rule-stage { aspect-ratio: 1; border-radius: 14px; display: grid; place-items: center; overflow: hidden; background: var(--white); --mark-body: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
 .rule-stage .brand-mark { width: 46%; }
 .rule-stage.on-ink { background: var(--ink-dark); --mark-body: var(--white); box-shadow: inset 0 0 0 1px var(--line); }
-.rule-stage.on-molten { background: var(--molten); --mark-body: var(--ink); box-shadow: none; }
+.rule-stage.on-signal { background: var(--signal); --mark-body: var(--ink); box-shadow: none; }
 .rule-stage.stretched .brand-mark { transform: scale(1.45, 0.8); }
 .rule-stage.keyline .brand-mark { filter: drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff); }
 .rule-stage .paw { width: 56%; height: auto; fill: var(--charcoal); }
@@ -397,6 +400,11 @@ h2 { font-size: 22px; }
       <div class="tile span-2 ink-tile brand-ink-black"><!--brand:mark codepawl--></div>
       <div class="tile span-2 ink-tile brand-ink-white"><!--brand:mark codepawl--></div>
       <div class="tile span-2 ink-tile brand-ink-soft"><!--brand:mark codepawl--></div>
+      <div class="product-marks-row">
+        <div class="product-mark-tile"><!--brand:mark batten--><span>batten</span></div>
+        <div class="product-mark-tile"><!--brand:mark loupe--><span>loupe</span></div>
+        <div class="product-mark-tile"><!--brand:mark marrow--><span>marrow</span></div>
+      </div>
     </div>
   </section>
 
@@ -713,7 +721,7 @@ h2 { font-size: 22px; }
 
     <div class="glass-stage">
       <div class="glass-scene brand" data-theme="light">
-        <img src="theme/img/cover-cobalt-dawn.webp" alt="">
+        <div class="bp-cover" aria-hidden="true"><div class="bp-stage"><svg class="bp-scene" viewBox="0 0 260 160" fill="none"><rect x="34" y="28" width="192" height="104" rx="8" class="bp-fill-card bp-stroke"/><line x1="34" y1="50" x2="226" y2="50" class="bp-stroke-faint"/><rect x="48" y="64" width="76" height="54" rx="5" class="bp-fill-soft bp-stroke"/><rect x="136" y="64" width="76" height="24" rx="5" class="bp-fill-card bp-stroke-strong"/><rect x="136" y="96" width="76" height="22" rx="5" class="bp-fill-card bp-stroke-dash"/><line x1="124" y1="76" x2="136" y2="76" class="bp-signal-stroke"/><circle cx="130" cy="76" r="2.8" class="bp-signal-fill"/></svg></div></div>
         <div class="glass-hud brand-glass">
           <span class="glass-hud-title">Light Liquid Glass</span>
           <span class="glass-hud-meta">14px blur</span>
@@ -735,7 +743,7 @@ h2 { font-size: 22px; }
         </div>
       </div>
       <div class="glass-scene brand" data-theme="dark">
-        <img src="theme/img/cover-horizon-molten.webp" alt="">
+        <div class="bp-cover" aria-hidden="true"><div class="bp-stage"><svg class="bp-scene" viewBox="0 0 260 160" fill="none"><path d="M 130 42 L 172 66 L 130 90 L 88 66 Z" class="bp-fill-soft bp-stroke-strong"/><path d="M 88 66 L 130 90 L 130 132 L 88 108 Z" class="bp-fill-card bp-stroke-strong"/><path d="M 172 66 L 130 90 L 130 132 L 172 108 Z" class="bp-fill-card bp-stroke-strong"/><line x1="130" y1="42" x2="130" y2="18" class="bp-signal-stroke"/><circle cx="130" cy="18" r="2.8" class="bp-signal-fill"/><text x="138" y="21" class="bp-pill-text">Y</text></svg></div></div>
         <div class="glass-hud brand-glass">
           <span class="glass-hud-title">Dark Liquid Glass</span>
           <span class="glass-hud-meta">66% smoke</span>
@@ -873,7 +881,7 @@ h2 { font-size: 22px; }
 
     <div class="studio-demo">
       <div class="viewport-box brand" data-theme="dark">
-        <img src="theme/img/cover-horizon-molten.webp" alt="">
+        <div class="bp-cover" aria-hidden="true"><div class="bp-stage"><svg class="bp-scene" viewBox="0 0 260 180" fill="none"><path d="M 34 38 V 24 H 48 M 212 24 H 226 V 38 M 34 142 V 156 H 48 M 212 156 H 226 V 142" class="bp-stroke-faint"/><path d="M 130 56 L 172 80 L 130 104 L 88 80 Z" class="bp-fill-soft bp-stroke-strong"/><path d="M 88 80 L 130 104 L 130 148 L 88 124 Z" class="bp-fill-card bp-stroke-strong"/><path d="M 172 80 L 130 104 L 130 148 L 172 124 Z" class="bp-fill-card bp-stroke-strong"/><line x1="130" y1="56" x2="130" y2="26" class="bp-signal-stroke"/><circle cx="130" cy="26" r="2.8" class="bp-signal-fill"/><text x="138" y="29" class="bp-pill-text">Y</text><line x1="172" y1="124" x2="200" y2="140" class="bp-stroke-strong"/><text x="206" y="143" class="bp-mono-ink">X</text><line x1="88" y1="124" x2="60" y2="140" class="bp-stroke-strong"/><text x="46" y="143" class="bp-mono-ink">Z</text></svg></div></div>
         <div class="viewport-top">
           <div class="glass-hud brand-glass">
             <span class="glass-hud-title">report.json</span>
@@ -1050,27 +1058,27 @@ h2 { font-size: 22px; }
           <div class="brand-look-grid">
             <button class="brand-look-option" type="button" role="radio" aria-checked="true">
               <span class="brand-look-media">
-                <img src="theme/img/cover-horizon-molten.webp" alt="">
+                <span class="bp-cover" data-theme="dark" aria-hidden="true"><span class="bp-stage bp-cover-compact"><svg class="bp-scene" viewBox="0 0 220 130" fill="none"><path d="M 66 65 L 92 65 M 136 65 C 150 65, 148 36, 162 36 M 136 65 L 162 65 M 136 65 C 150 65, 148 94, 162 94" class="bp-stroke-strong"/><rect x="18" y="45" width="48" height="40" rx="5" class="bp-fill-card bp-stroke"/><rect x="92" y="38" width="44" height="54" rx="5" class="bp-fill-card bp-stroke-strong"/><rect x="162" y="22" width="42" height="26" rx="4" class="bp-fill-card bp-stroke"/><rect x="162" y="52" width="42" height="26" rx="4" class="bp-fill-card bp-stroke-strong"/><circle cx="194" cy="65" r="2.8" class="bp-signal-fill"/><rect x="162" y="82" width="42" height="26" rx="4" class="bp-fill-card bp-stroke-dash"/></svg></span></span>
                 <span class="brand-look-key">1</span>
                 <span class="brand-look-check" aria-hidden="true"><svg><use href="#i-tick"/></svg></span>
               </span>
-              <span class="brand-look-meta"><strong>Night Key</strong><span>Deep contrast</span></span>
+              <span class="brand-look-meta"><strong>Node Graph</strong><span>Harness flow</span></span>
             </button>
             <button class="brand-look-option" type="button" role="radio" aria-checked="false">
               <span class="brand-look-media">
-                <img src="theme/img/cover-cobalt-dawn.webp" alt="">
+                <span class="bp-cover" data-theme="light" aria-hidden="true"><span class="bp-stage bp-cover-compact"><svg class="bp-scene" viewBox="0 0 220 130" fill="none"><rect x="28" y="28" width="54" height="54" rx="5" class="bp-fill-card bp-stroke"/><rect x="138" y="48" width="54" height="54" rx="5" class="bp-fill-card bp-stroke"/><path d="M 82 55 C 102 55, 108 65, 110 65 C 112 65, 118 75, 138 75" class="bp-stroke-strong"/><line x1="94" y1="58" x2="126" y2="72" class="bp-signal-dash"/><circle cx="110" cy="65" r="14" class="bp-fill-card bp-stroke-strong"/><rect x="106.5" y="47.5" width="7" height="7" transform="rotate(45 110 51)" class="bp-handle-signal"/></svg></span></span>
                 <span class="brand-look-key">2</span>
                 <span class="brand-look-check" aria-hidden="true"><svg><use href="#i-tick"/></svg></span>
               </span>
-              <span class="brand-look-meta"><strong>Optical Mist</strong><span>Soft light field</span></span>
+              <span class="brand-look-meta"><strong>Tensor Graph</strong><span>Autograd node</span></span>
             </button>
             <button class="brand-look-option" type="button" role="radio" aria-checked="false">
               <span class="brand-look-media">
-                <img src="theme/img/cover-studio-aperture.webp" alt="">
+                <span class="bp-cover" data-theme="light" aria-hidden="true"><span class="bp-stage bp-cover-compact"><svg class="bp-scene" viewBox="0 0 220 130" fill="none"><rect x="34" y="22" width="152" height="86" rx="7" class="bp-fill-card bp-stroke"/><rect x="46" y="36" width="60" height="58" rx="5" class="bp-fill-soft bp-stroke"/><rect x="118" y="36" width="56" height="24" rx="4" class="bp-fill-card bp-stroke-strong"/><rect x="118" y="70" width="56" height="24" rx="4" class="bp-fill-none bp-signal-stroke"/><line x1="106" y1="48" x2="118" y2="48" class="bp-signal-stroke"/><text x="112" y="42" text-anchor="middle" class="bp-pill-text">12</text></svg></span></span>
                 <span class="brand-look-key">3</span>
                 <span class="brand-look-check" aria-hidden="true"><svg><use href="#i-tick"/></svg></span>
               </span>
-              <span class="brand-look-meta"><strong>Arch Rim</strong><span>Wide architectural</span></span>
+              <span class="brand-look-meta"><strong>Auto-Layout</strong><span>Gap &amp; spacing</span></span>
             </button>
           </div>
           <p class="brand-prose">CodePawl offers 2 to 3 visual options on taste calls so the user picks by clicking or pressing <code>1</code>, <code>2</code>, or <code>3</code>.</p>
@@ -1080,85 +1088,54 @@ h2 { font-size: 22px; }
   </section>
 
   <section id="chu-de">
-    <h2>One theme, many subjects &amp; ratios</h2>
+    <h2>One Blueprint system, many ratios</h2>
     <div class="topics-stack chrome">
       <div class="topic brand-on-charcoal">
         <div class="topic-media">
-          <span class="topic-badge brand-glass">21:9 Banner &amp; Header</span>
-          <span class="brand-frame frame-21x9"><img src="theme/img/cover-lab-monolith.webp" alt=""></span>
+          <span class="brand-frame frame-21x9">
+            <span class="bp-cover" data-theme="dark" aria-hidden="true"><span class="bp-stage"><svg class="bp-scene" viewBox="0 0 420 150" fill="none"><path d="M 102 75 L 154 75 M 266 75 C 292 75, 290 36, 316 36 M 266 75 L 316 75 M 266 75 C 292 75, 290 114, 316 114" class="bp-stroke-strong"/><rect x="20" y="48" width="82" height="54" rx="6" class="bp-fill-card bp-stroke"/><text x="32" y="79" class="bp-mono">session</text><rect x="154" y="34" width="112" height="82" rx="6" class="bp-fill-card bp-stroke-strong"/><rect x="151.5" y="31.5" width="5" height="5" class="bp-handle"/><rect x="263.5" y="31.5" width="5" height="5" class="bp-handle"/><rect x="151.5" y="113.5" width="5" height="5" class="bp-handle"/><rect x="263.5" y="113.5" width="5" height="5" class="bp-handle"/><text x="210" y="79" text-anchor="middle" class="bp-mono-ink">harness</text><rect x="316" y="20" width="84" height="32" rx="5" class="bp-fill-card bp-stroke"/><text x="328" y="39" class="bp-mono">codex</text><rect x="316" y="59" width="84" height="32" rx="5" class="bp-fill-card bp-stroke-strong"/><text x="328" y="78" class="bp-mono-ink">claude</text><circle cx="388" cy="75" r="3" class="bp-signal-fill"/><rect x="316" y="98" width="84" height="32" rx="5" class="bp-fill-card bp-stroke-dash"/><text x="328" y="117" class="bp-mono">guard</text></svg></span></span>
+          </span>
         </div>
-        <span class="topic-title">Wide architectural spaces for headers, slide decks &amp; YouTube banners</span>
+        <span class="topic-title">21:9 wide Blueprint frame for headers, banners &amp; social cards</span>
         <span class="topic-foot"><!--brand:mark codepawl--><span class="brand-wordmark">codepawl</span></span>
       </div>
       <div class="topics-wide">
         <div class="topic brand-on-paper">
           <div class="topic-media">
-            <span class="topic-badge brand-glass">16:9 Hero, Slide &amp; Video</span>
-            <span class="brand-frame frame-16x9"><img src="theme/img/cover-glaze-prism.webp" alt=""></span>
+            <span class="brand-frame frame-16x9">
+              <span class="bp-cover" data-theme="light" aria-hidden="true"><span class="bp-stage"><svg class="bp-scene" viewBox="0 0 260 150" fill="none"><rect x="32" y="20" width="196" height="82" rx="7" class="bp-fill-card bp-stroke"/><line x1="32" y1="38" x2="228" y2="38" class="bp-stroke-faint"/><text x="44" y="58" class="bp-mono-ink">$</text><rect x="56" y="53" width="96" height="4.5" rx="2.25" class="bp-fill-ink"/><text x="44" y="76" class="bp-mono">$</text><rect x="56" y="71" width="128" height="4" rx="2" class="bp-fill-soft"/><line x1="32" y1="126" x2="228" y2="126" class="bp-stroke-dash"/><line x1="32" y1="126" x2="148" y2="126" class="bp-stroke-strong"/><line x1="148" y1="116" x2="148" y2="136" class="bp-signal-stroke"/><circle cx="148" cy="116" r="3" class="bp-signal-fill"/></svg></span></span>
+            </span>
           </div>
-          <span class="topic-title">Liquid-glass ribbon &amp; optical lens for heroes, slides, and video</span>
+          <span class="topic-title">16:9 timeline and terminal Blueprint frame for release notes</span>
           <span class="topic-foot"><!--brand:mark codepawl--><span class="brand-wordmark">codepawl</span></span>
         </div>
         <div class="topic brand-on-paper">
           <div class="topic-media">
-            <span class="topic-badge brand-glass">1:1 Post &amp; Avatar</span>
-            <span class="brand-frame frame-1x1"><img src="theme/img/cover-emerald-field.webp" alt=""></span>
+            <span class="brand-frame frame-1x1">
+              <span class="bp-cover" data-theme="light" aria-hidden="true"><span class="bp-stage"><svg class="bp-scene" viewBox="0 0 200 200" fill="none"><rect x="28" y="34" width="60" height="60" rx="5" class="bp-fill-card bp-stroke"/><rect x="112" y="106" width="60" height="60" rx="5" class="bp-fill-card bp-stroke"/><path d="M 88 64 C 102 64, 100 100, 100 100 C 100 100, 98 136, 112 136" class="bp-stroke-strong"/><line x1="78" y1="78" x2="122" y2="122" class="bp-signal-dash"/><circle cx="100" cy="100" r="24" class="bp-fill-card bp-stroke-strong"/><rect x="96.5" y="72.5" width="7" height="7" transform="rotate(45 100 76)" class="bp-handle-signal"/></svg></span></span>
+            </span>
           </div>
-          <span class="topic-title">Frosted polyhedra for posts and news grids</span>
-          <span class="topic-foot"><!--brand:mark codepawl--><span class="brand-wordmark">codepawl</span></span>
-        </div>
-      </div>
-      <div class="topics-flip">
-        <div class="topic brand-on-paper">
-          <div class="topic-media">
-            <span class="topic-badge brand-glass">4:5 Editorial &amp; Card</span>
-            <span class="brand-frame frame-4x5"><img src="theme/img/cover-lookdev-amber.webp" alt=""></span>
-          </div>
-          <span class="topic-title">Vertical cards for research notes &amp; social</span>
-          <span class="topic-foot"><!--brand:mark codepawl--><span class="brand-wordmark">codepawl</span></span>
-        </div>
-        <div class="topic brand-on-charcoal">
-          <div class="topic-media">
-            <span class="topic-badge brand-glass">16:10 Studio &amp; Demo</span>
-            <span class="brand-frame frame-16x10"><img src="theme/img/cover-horizon-molten.webp" alt=""></span>
-          </div>
-          <span class="topic-title">Real Code &amp; Lab renders for product interfaces &amp; demos</span>
-          <span class="topic-foot"><!--brand:mark codepawl--><span class="brand-wordmark">codepawl</span></span>
-        </div>
-      </div>
-      <div class="topics-wide">
-        <div class="topic brand-on-charcoal">
-          <div class="topic-media">
-            <span class="brand-cover-hud">16:9 Light-field Cover</span>
-            <span class="brand-cover brand-grain frame-16x9"><img src="theme/img/cover-horizon-molten.webp" alt="Molten horizon long-exposure glass cover"></span>
-          </div>
-          <span class="topic-title">Measured benchmark artifacts &amp; clean editorial covers for lab posts</span>
-          <span class="topic-foot"><!--brand:mark codepawl--><span class="brand-wordmark">codepawl</span></span>
-        </div>
-        <div class="topic brand-on-paper">
-          <div class="topic-media">
-            <span class="brand-cover-hud">1:1 Field Note</span>
-            <span class="brand-cover brand-grain frame-1x1"><img src="theme/img/cover-emerald-field.webp" alt="Emerald field frosted glass optical light study"></span>
-          </div>
-          <span class="topic-title">Emerald field optical refraction for research releases</span>
+          <span class="topic-title">1:1 square Blueprint plate for grids and posts</span>
           <span class="topic-foot"><!--brand:mark codepawl--><span class="brand-wordmark">codepawl</span></span>
         </div>
       </div>
       <div class="topics-pairs">
         <div class="topic brand-on-charcoal">
           <div class="topic-media">
-            <span class="brand-cover-hud">1:1 Release Cover</span>
-            <span class="brand-cover brand-grain frame-1x1"><img src="theme/img/cover-cobalt-dawn.webp" alt="Cobalt dawn glass horizon cover"></span>
+            <span class="brand-frame frame-16x10">
+              <span class="bp-cover" data-theme="dark" aria-hidden="true"><span class="bp-stage"><svg class="bp-scene" viewBox="0 0 260 160" fill="none"><rect x="34" y="24" width="192" height="112" rx="8" class="bp-fill-card bp-stroke"/><line x1="34" y1="46" x2="226" y2="46" class="bp-stroke-faint"/><rect x="46" y="60" width="62" height="5" rx="2.5" class="bp-fill-soft"/><rect x="46" y="74" width="44" height="4" rx="2" class="bp-fill-soft"/><rect x="134" y="84" width="72" height="30" rx="6" class="bp-fill-none bp-signal-stroke"/><rect x="131.75" y="81.75" width="4.5" height="4.5" class="bp-handle-signal"/><rect x="203.75" y="81.75" width="4.5" height="4.5" class="bp-handle-signal"/><rect x="131.75" y="111.75" width="4.5" height="4.5" class="bp-handle-signal"/><rect x="203.75" y="111.75" width="4.5" height="4.5" class="bp-handle-signal"/><rect x="138" y="88" width="64" height="22" rx="4" class="bp-fill-ink"/></svg></span></span>
+            </span>
           </div>
-          <span class="topic-title">Cobalt dawn glass dispersion for developer &amp; CLI releases</span>
+          <span class="topic-title">16:10 dark-mode Blueprint cover with Proof Red target box</span>
           <span class="topic-foot"><!--brand:mark codepawl--><span class="brand-wordmark">codepawl</span></span>
         </div>
         <div class="topic brand-on-paper">
           <div class="topic-media">
-            <span class="brand-cover-hud">1:1 Editorial Plate</span>
-            <span class="brand-cover brand-grain frame-1x1"><img src="theme/img/cover-pastel-veil.webp" alt="Pastel veil frosted daylight architectural prism cover"></span>
+            <span class="brand-frame frame-16x10">
+              <span class="bp-cover" data-theme="light" aria-hidden="true"><span class="bp-stage"><svg class="bp-scene" viewBox="0 0 260 160" fill="none"><rect x="34" y="28" width="90" height="60" rx="6" class="bp-fill-card bp-stroke-strong"/><rect x="34" y="98" width="90" height="38" rx="6" class="bp-fill-card bp-stroke"/><rect x="136" y="28" width="90" height="42" rx="6" class="bp-fill-card bp-stroke"/><rect x="136" y="80" width="90" height="56" rx="6" class="bp-fill-soft bp-stroke"/><line x1="124" y1="16" x2="124" y2="26" class="bp-signal-stroke"/><line x1="136" y1="16" x2="136" y2="26" class="bp-signal-stroke"/><line x1="124" y1="20" x2="136" y2="20" class="bp-signal-stroke"/><text x="130" y="13" text-anchor="middle" class="bp-pill-text">12</text></svg></span></span>
+            </span>
           </div>
-          <span class="topic-title">Pastel veil daylight mist for identity, accounts, and studio notes</span>
+          <span class="topic-title">16:10 light-mode auto-layout spacing probe with clean margin callouts</span>
           <span class="topic-foot"><!--brand:mark codepawl--><span class="brand-wordmark">codepawl</span></span>
         </div>
       </div>
@@ -1286,20 +1263,14 @@ h2 { font-size: 22px; }
     <div class="optical-grid">
       <div class="motion-plate">
         <div class="comp-head">
-          <b>Fluted Liquid Glass &amp; Text Reveal</b>
+          <b>Blueprint Stage &amp; Text Reveal</b>
           <button class="brand-button secondary sm" type="button" id="reveal-replay">Replay reveal</button>
         </div>
-        <div class="fluted-stage brand" id="fluted-stage" data-theme="dark">
-          <img src="theme/img/cover-horizon-molten.webp" alt="">
-          <div class="brand-fluted-glass" id="fluted-layer" aria-hidden="true"></div>
-          <div class="brand-fluted-handle" id="fluted-handle" aria-hidden="true"></div>
-          <div class="fluted-top-tags">
-            <span class="fluted-tag brand-glass">Sharp</span>
-            <span class="fluted-tag brand-glass">Fluted Glass</span>
-          </div>
-          <div class="fluted-stage-copy">
-            <h3><span class="brand-text-reveal" id="optical-headline" data-text-reveal data-revealed="true">Liquid Optical Precision</span></h3>
-            <span>Move pointer or drag across the frame to compare sharp image vs fluted refraction</span>
+        <div class="bp-reveal-stage brand" data-theme="dark">
+          <div class="bp-cover" aria-hidden="true"><div class="bp-stage" style="padding-bottom: 58px;"><svg class="bp-scene" viewBox="0 0 260 110" fill="none"><path d="M 30 26 V 12 H 44 M 216 12 H 230 V 26" class="bp-stroke-faint"/><rect x="38" y="22" width="184" height="66" rx="7" class="bp-fill-card bp-stroke"/><line x1="68" y1="22" x2="68" y2="88" class="bp-stroke-faint"/><rect x="82" y="36" width="96" height="16" rx="4" class="bp-fill-soft bp-stroke"/><rect x="82" y="60" width="60" height="14" rx="4" class="bp-fill-none bp-signal-stroke"/><circle cx="198" cy="44" r="3" class="bp-signal-fill"/></svg></div></div>
+          <div class="bp-reveal-copy">
+            <h3><span class="brand-text-reveal" id="optical-headline" data-text-reveal data-revealed="true">Blueprint Precision</span></h3>
+            <span>Pure-vector surfaces that adapt natively across Light and Dark themes</span>
           </div>
         </div>
       </div>
@@ -1398,7 +1369,7 @@ h2 { font-size: 22px; }
       <div class="rule"><div class="rule-stage on-ink"><!--brand:mark codepawl--></div><span class="brand-status ok"><svg aria-hidden="true"><use href="#i-check"/></svg>On dark canvas</span><span class="rule-id">mark/dark-surface</span></div>
       <div class="rule"><div class="rule-stage stretched"><!--brand:mark codepawl--></div><span class="brand-status bad"><svg aria-hidden="true"><use href="#i-cross"/></svg>Never stretch</span><span class="rule-id">mark/no-stretch</span></div>
       <div class="rule"><div class="rule-stage on-ink keyline"><!--brand:mark codepawl--></div><span class="brand-status bad"><svg aria-hidden="true"><use href="#i-cross"/></svg>No outline stroke</span><span class="rule-id">mark/no-outline</span></div>
-      <div class="rule"><div class="rule-stage on-molten"><!--brand:mark codepawl--></div><span class="brand-status bad"><svg aria-hidden="true"><use href="#i-cross"/></svg>No loud solid fills</span><span class="rule-id">mark/no-solid-fill</span></div>
+      <div class="rule"><div class="rule-stage on-signal"><!--brand:mark codepawl--></div><span class="brand-status bad"><svg aria-hidden="true"><use href="#i-cross"/></svg>No loud solid fills</span><span class="rule-id">mark/no-solid-fill</span></div>
       <div class="rule"><div class="rule-stage"><svg class="paw" viewBox="0 0 100 100" aria-label="Animal paw icon"><ellipse cx="50" cy="66" rx="24" ry="19"/><ellipse cx="20" cy="42" rx="9" ry="12"/><ellipse cx="39" cy="26" rx="9" ry="12"/><ellipse cx="61" cy="26" rx="9" ry="12"/><ellipse cx="80" cy="42" rx="9" ry="12"/></svg></div><span class="brand-status bad"><svg aria-hidden="true"><use href="#i-cross"/></svg>No animal paws</span><span class="rule-id">mark/no-paw</span></div>
     </div>
 
@@ -1466,7 +1437,7 @@ h2 { font-size: 22px; }
         </div>
         <div class="usage-lines">
           <div class="usage-line is-do"><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Do:</strong> Use monochrome <code>999px</code> pills (<code>--action</code>) and read all colors from <code>tokens.json</code>.</span></div>
-          <div class="usage-line is-dont"><svg aria-hidden="true"><use href="#i-cross"/></svg><span><strong>Don't:</strong> Put molten orange, icons inside topbar CTA buttons, or literal hex values in CSS.</span></div>
+          <div class="usage-line is-dont"><svg aria-hidden="true"><use href="#i-cross"/></svg><span><strong>Don't:</strong> Put Proof Red, icons inside topbar CTA buttons, or literal hex values in CSS.</span></div>
         </div>
       </div>
 
@@ -1667,7 +1638,7 @@ h2 { font-size: 22px; }
       <div class="brand-cmdk-group">Jump to section</div>
       <button class="brand-cmdk-item" type="button" role="option" aria-selected="true" data-cmdk-scroll="#icons" data-keywords="icons svg sprite symbols 3d gizmo"><span>Icons (32 SVG Symbols)</span><span class="brand-cmdk-meta">#icons</span></button>
       <button class="brand-cmdk-item" type="button" role="option" aria-selected="false" data-cmdk-scroll="#code-docs-3d" data-keywords="code docs studio agent"><span>Code &amp; Docs</span><span class="brand-cmdk-meta">#code-docs-3d</span></button>
-      <button class="brand-cmdk-item" type="button" role="option" aria-selected="false" data-cmdk-scroll="#chuyen-dong" data-keywords="motion fluted glass ticker blur ring"><span>Motion &amp; Interaction</span><span class="brand-cmdk-meta">#chuyen-dong</span></button>
+      <button class="brand-cmdk-item" type="button" role="option" aria-selected="false" data-cmdk-scroll="#chuyen-dong" data-keywords="motion blueprint ticker blur ring"><span>Motion &amp; Interaction</span><span class="brand-cmdk-meta">#chuyen-dong</span></button>
       <button class="brand-cmdk-item" type="button" role="option" aria-selected="false" data-cmdk-scroll="#cach-dung" data-keywords="usage rules guardrails agent contract"><span>Usage &amp; Agent Guardrails</span><span class="brand-cmdk-meta">#cach-dung</span></button>
       <button class="brand-cmdk-item" type="button" role="option" aria-selected="false" data-cmdk-scroll="#chu" data-keywords="typography pawl sans mono fonts"><span>Typography (Pawl Sans &amp; Mono)</span><span class="brand-cmdk-meta">#chu</span></button>
       <div class="brand-cmdk-group">Actions</div>
@@ -2085,37 +2056,11 @@ if (usageTabs) {
   });
 }
 
-const flutedStage = document.getElementById("fluted-stage");
-const flutedLayer = document.getElementById("fluted-layer");
-const flutedHandle = document.getElementById("fluted-handle");
 const revealReplayButton = document.getElementById("reveal-replay");
 const opticalHeadline = document.getElementById("optical-headline");
-function setFlutedSplit(percentValue, dragging) {
-  if (!flutedStage) return;
-  const clampedPercent = Math.max(12, Math.min(88, percentValue));
-  if (flutedLayer) flutedLayer.dataset.dragging = dragging ? "true" : "false";
-  if (flutedHandle) flutedHandle.dataset.dragging = dragging ? "true" : "false";
-  flutedStage.style.setProperty("--split", clampedPercent.toFixed(1) + "%");
-}
-if (flutedStage) {
-  const handleStagePointer = (event, dragging) => {
-    const stageRect = flutedStage.getBoundingClientRect();
-    if (!stageRect.width) return;
-    const ratio = (event.clientX - stageRect.left) / stageRect.width;
-    setFlutedSplit(ratio * 100, dragging);
-  };
-  flutedStage.addEventListener("pointermove", (event) => handleStagePointer(event, true));
-  flutedStage.addEventListener("pointerdown", (event) => handleStagePointer(event, true));
-  flutedStage.addEventListener("pointerleave", () => setFlutedSplit(52, false));
-}
 if (revealReplayButton && opticalHeadline) {
   revealReplayButton.addEventListener("click", () => {
     if (window.CodePawlBrand) window.CodePawlBrand.triggerBrandReveal(opticalHeadline);
-    if (flutedStage) {
-      setFlutedSplit(92, true);
-      flutedStage.getBoundingClientRect();
-      requestAnimationFrame(() => setFlutedSplit(52, false));
-    }
   });
 }
 

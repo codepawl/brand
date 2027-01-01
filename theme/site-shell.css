@@ -239,12 +239,6 @@ body:not(:has(#root)):not(.themed) [data-site-header] {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
-
-  .brand-cover-hud {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    background: rgba(17, 17, 20, 0.92);
-  }
 }
 
 /* Optical media covers, film grain, and frosted corner pill synced across surfaces */
@@ -286,24 +280,4 @@ body:not(:has(#root)):not(.themed) [data-site-header] {
   .brand-cover:hover img {
     transform: scale(1.024);
   }
-}
-
-.brand-cover-hud {
-  position: absolute;
-  left: 10px;
-  top: 10px;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
-  border-radius: var(--radius-pill, 999px);
-  font: 500 11.5px/1 var(--font-mono, var(--mono));
-  letter-spacing: 0.02em;
-  color: rgba(255, 255, 255, 0.94);
-  background: rgba(17, 17, 20, 0.74);
-  border: 1px solid rgba(255, 255, 255, 0.20);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  pointer-events: none;
 }

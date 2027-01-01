@@ -57,8 +57,6 @@ function tokenBlock() {
     ['mark-face', 'var(--white)'],
     ['mark-face-shadow', 'var(--face-shadow)'],
     ['mark-eye', 'var(--ink)'],
-    ['mark-molten', 'var(--molten)'],
-    ['mark-molten-deep', 'var(--molten-deep)'],
   ];
   const fixed = [
     ...palette,
@@ -138,12 +136,18 @@ function markInner(name) {
     .replace(/<title>[\s\S]*?<\/title>/, '')
     .replace(/<style>[\s\S]*?<\/style>/, '')
     // The fill sits on each layer itself, so it survives inside a <use> copy, where page selectors cannot reach.
-    .replace(/class="(body|shadow|face|face-shadow|eye|molten|molten-deep)"/g, 'class="$1" style="fill:var(--mark-$1)"');
+    .replace(/class="(body|shadow|face|face-shadow|eye)"/g, 'class="$1" style="fill:var(--mark-$1)"');
   return { inner, viewBox: mark.viewBox };
 }
 
-function label(_name) {
-  return 'CodePawl';
+function label(name) {
+  const labels = {
+    codepawl: 'CodePawl',
+    batten: 'batten',
+    loupe: 'loupe',
+    marrow: 'marrow',
+  };
+  return labels[name] ?? name;
 }
 
 function sprite() {
@@ -226,6 +230,9 @@ function writeDesignMd() {
     'accent',
     'action',
     'action-fg',
+    'signal',
+    'signal-tint',
+    'bp-card',
     'line',
     'glass-bg',
     'glass-border',
@@ -277,6 +284,7 @@ function writeDesignMd() {
     '- **Reserved accent:** `--signal` Proof Red (`#c83226` light / `#f05248` dark) strictly for surgical diagram/data highlights, never buttons or focus rings.',
     '- **Glass:** `.brand-glass` (`14px` blur) strictly on floating overlays, menus, popovers, and command palettes (never nested, never on reading pages).',
     '- **Logo:** exact bare `CodePawl/codepawl-mark.svg` CP-1 one-stroke Posca-marker `cp` doodle mark (`20px` next to `21px` lowercase `codepawl` in `Pawl Sans 700`), zero tiles, shadows, or subtitles.',
+    '- **Blueprint covers:** pure-vector Figma-style `.bp-cover` / `.bp-stage` / `.bp-scene` primitives live in `theme/brand.css` (dot-grid canvas, `--bp-card` fill, `--signal` Proof Red callouts, zero raster glass covers).',
     '- **Never add:** pastel ambient haze, halftone dots, orange chrome, horizontal divider lines, eyebrow kickers, fake corner HUD telemetry, nested card borders, decorative pill chips, em/en dashes, or middle dots.',
     '',
     '### Page Archetypes',

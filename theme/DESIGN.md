@@ -11,6 +11,7 @@ Local-only SSOT synced into `codepawl-web`, `batten`, and new apps via `node the
 - **Reserved accent:** `--signal` Proof Red (`#c83226` light / `#f05248` dark) strictly for surgical diagram/data highlights, never buttons or focus rings.
 - **Glass:** `.brand-glass` (`14px` blur) strictly on floating overlays, menus, popovers, and command palettes (never nested, never on reading pages).
 - **Logo:** exact bare `CodePawl/codepawl-mark.svg` CP-1 one-stroke Posca-marker `cp` doodle mark (`20px` next to `21px` lowercase `codepawl` in `Pawl Sans 700`), zero tiles, shadows, or subtitles.
+- **Blueprint covers:** pure-vector Figma-style `.bp-cover` / `.bp-stage` / `.bp-scene` primitives live in `theme/brand.css` (dot-grid canvas, `--bp-card` fill, `--signal` Proof Red callouts, zero raster glass covers).
 - **Never add:** pastel ambient haze, halftone dots, orange chrome, horizontal divider lines, eyebrow kickers, fake corner HUD telemetry, nested card borders, decorative pill chips, em/en dashes, or middle dots.
 
 ### Page Archetypes
@@ -45,9 +46,6 @@ Local-only SSOT synced into `codepawl-web`, `batten`, and new apps via `node the
 | `proof` | `#c83226` | Proof Red surgical highlight for blueprint datum lines, media markers, and winning chart series (light #c83226, dark #f05248) |
 | `proof-deep` | `#a4241a` | Deep Proof Red for hover/active data emphasis |
 | `proof-bright` | `#f05248` | Dark-mode Proof Red surgical highlight (#f05248) |
-| `molten` | `#c83226` | Legacy alias mapped to Proof Red (#c83226) for older stylesheets |
-| `molten-deep` | `#a4241a` | Legacy alias mapped to Proof Red Deep (#a4241a) |
-| `molten-glow` | `#f05248` | Legacy alias mapped to Proof Red Bright (#f05248) |
 
 ### Light & Dark Semantic Roles
 
@@ -63,6 +61,9 @@ Local-only SSOT synced into `codepawl-web`, `batten`, and new apps via `node the
 | `--accent` | `#0d0d0d` | `#ffffff` |
 | `--action` | `#181818` | `#ffffff` |
 | `--action-fg` | `#ffffff` | `#0d0d0d` |
+| `--signal` | `#c83226` | `#f05248` |
+| `--signal-tint` | `rgba(200, 50, 38, 0.08)` | `rgba(240, 82, 72, 0.14)` |
+| `--bp-card` | `#ffffff` | `#202026` |
 | `--line` | `rgba(13, 13, 13, 0.10)` | `rgba(255, 255, 255, 0.12)` |
 | `--glass-bg` | `rgba(255, 255, 255, 0.72)` | `rgba(24, 24, 28, 0.66)` |
 | `--glass-border` | `rgba(255, 255, 255, 0.85)` | `rgba(255, 255, 255, 0.16)` |
@@ -130,12 +131,15 @@ Local-only SSOT synced into `codepawl-web`, `batten`, and new apps via `node the
 - **Lockup scale**: 1:1 with wordmark letter height (0.92em in .brand-lockup, 19-20px in navbars next to 21-22px lowercase Pawl Sans).
 - **Subtitles**: Never place role subtitles under or beside logos.
 - **Media corner radius**: `6px`
-- **Product showcases**: Real product screenshots, live tool outputs, and clean diagrams across multi-ratio surfaces (21:9, 16:9, 16:10, 1:1) with zero baked HUD overlays.
+- **Product showcases**: Pure-vector Figma-style Blueprint Frame covers (.bp-cover), real product screenshots, and live tool outputs across multi-ratio surfaces (21:9, 16:9, 16:10, 4:5, 1:1) with zero raster glass covers or baked HUD overlays.
 - **Post grid layout**: Clean 3-column square-cover grid (repeat(3, minmax(0, 1fr)) desktop, 2 tablet, 1 mobile) for feeds, left-aligned Pawl Sans 600 title, and quiet Category + Date line.
 
 | Mark | Source File | ViewBox |
 | --- | --- | --- |
 | `codepawl` | `CodePawl/codepawl-mark.svg` | `0 0 64 64` |
+| `batten` | `CodePawl/products/batten-mark.svg` | `0 0 64 64` |
+| `loupe` | `CodePawl/products/loupe-mark.svg` | `0 0 64 64` |
+| `marrow` | `CodePawl/products/marrow-mark.svg` | `0 0 64 64` |
 
 ## Generated Files & Verification
 

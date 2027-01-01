@@ -33,7 +33,7 @@ node ~/Documents/brand/theme/sync-theme.mjs sync --check --dir <repo-or-app>
 | `.brand-plate` / `.brand-card` | Primary surface plates | Zero borders on quiet text blocks, container-query responsive |
 | `.brand-card-interactive` | Clickable card hover | Subtle lift + edge highlight (`@media (hover: hover)`) |
 | `.brand-glass` | Floating Liquid Glass overlay | `14px` blur (`--glass-blur`), reserved strictly for HUDs, bars, popovers, and tooltips |
-| `.brand-fluted-glass` | Vertical fluted optical lens pane | Repeating specular glass ribs over `6px` editorial/product media |
+| `.bp-cover` / `.bp-stage` / `.bp-scene` | Pure-vector Blueprint Frame cover | Dot-grid canvas, `--bp-card` fill, `--signal` Proof Red callouts, adapts automatically to Light and Dark themes |
 | `.brand-glow-surface[data-glow]` | Pointer-tracked optical sheen | `180ms` hover enter, `320ms` calm unhover settle |
 | `.brand-frame` | Media frame (`6px` radius) | Pair with `21:9`, `16:9`, `16:10`, `4:5`, or `1:1` frames |
 | `.brand-empty` | Contextual blank slate | Supports first-use (`primary sm` CTA), zero-search, and `.brand-empty.is-error` retry variants |
@@ -136,7 +136,7 @@ node ~/Documents/brand/theme/sync-theme.mjs sync --check --dir <repo-or-app>
 | `glass/no-glass-on-glass` | `1 layer + fallback` | Keep floating glass single-layer and honor `prefers-reduced-transparency` | Stack nested `backdrop-filter` panels or drop high-contrast outlines |
 | `surface/no-dividers` | `0 border-y` | Separate rows with gaps, `--surface-2` pills, or `1px` inset rings | Stack `<hr>`, `border-top`, or `border-bottom` dividers |
 | `media/multi-ratio-6px` | `6px corners` | Ship `21:9`, `16:9`, `16:10`, `4:5`, `1:1` real UI/output captures | Put baked HUD text, borders, or white sidebars inside cover images |
-| `chrome/monochrome-cta` | `0 raw #hex` | Use monochrome `999px` pills (`--action`) and `tokens.json` vars | Put molten orange or icons inside topbar CTA buttons |
+| `chrome/monochrome-cta` | `0 raw #hex` | Use monochrome `999px` pills (`--action`) and `tokens.json` vars | Put Proof Red or icons inside topbar CTA buttons |
 | `icons/two-tier-mono` | `16 / 24px` | Pair bare `16-20px` indicators and `24-28px` `2px` icons with icon-free topbar buttons | Wrap icons in grey square tiles or stack pill badge clouds |
 | `a11y/focus-trap` | `Tab loop` | Trap Tab focus in dialogs, drawers, and command palettes and restore focus on Escape | Let keyboard focus escape overlays |
 | `layout/container-query` | `<= 380px stack` | Add `@container (max-width: 380px)` on cards, tool rows, and bars | Rely solely on window breakpoints or clip mono lines |
