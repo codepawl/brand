@@ -12,7 +12,7 @@ Local-only design system SSOT for CodePawl web apps, documentation sites, and to
 - `theme/site-shell.css` and `theme/site-shell.js`: shared topbar and page shell.
 - `theme/icons.svg`: shared `24x24` `2px`-stroke monochrome icon sprite.
 - `theme/DESIGN.md` and `theme/components.md`: agent quick spec and component index.
-- `CodePawl/`: bare Concept A Tri-Pawl SVG mark and exported lockups.
+- `CodePawl/`: bare `CP-1` one-stroke doodle `cp` SVG mark and exported lockups.
 
 ## Usage (Local Sync)
 
