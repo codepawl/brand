@@ -281,3 +281,33 @@ body:not(:has(#root)):not(.themed) [data-site-header] {
     transform: scale(1.024);
   }
 }
+
+.brand-mark-swap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-mark-swap > .brand-mark-dark {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .brand-mark-swap > .brand-mark-light {
+    display: none;
+  }
+
+  :root:not([data-theme="light"]) .brand-mark-swap > .brand-mark-dark {
+    display: block;
+  }
+}
+
+:root[data-theme="dark"] .brand-mark-swap > .brand-mark-light,
+[data-theme="dark"] .brand-mark-swap > .brand-mark-light {
+  display: none;
+}
+
+:root[data-theme="dark"] .brand-mark-swap > .brand-mark-dark,
+[data-theme="dark"] .brand-mark-swap > .brand-mark-dark {
+  display: block;
+}
