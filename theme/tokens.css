@@ -12,13 +12,13 @@
   --molten: #fc9132;
   --molten-deep: #df5829;
   --molten-glow: #ffb25e;
-  --font-wordmark: "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-wordmark-weight: 600;
-  --font-display: "Inter", system-ui, sans-serif;
-  --font-text: "Inter", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --font-display-weight: 500;
-  --font-display-tracking: -0.032em;
+  --font-wordmark: "Pawl Sans", "Sarasa UI SC", "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans", "Microsoft YaHei UI", "Malgun Gothic", system-ui, sans-serif;
+  --font-wordmark-weight: 700;
+  --font-display: "Pawl Sans", "Sarasa UI SC", "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans", "Microsoft YaHei UI", "Malgun Gothic", system-ui, sans-serif;
+  --font-text: "Pawl Sans", "Sarasa UI SC", "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans", "Microsoft YaHei UI", "Malgun Gothic", system-ui, sans-serif;
+  --font-mono: "Pawl Mono", "Sarasa Mono SC", "Noto Sans Mono CJK SC", "MS Gothic", ui-monospace, monospace;
+  --font-display-weight: 600;
+  --font-display-tracking: -0.025em;
   --radius-media: 6px;
   --radius-plate: 16px;
   --radius-card: 12px;
@@ -56,7 +56,7 @@
   --mark-eye: var(--ink);
   --mark-molten: var(--molten);
   --mark-molten-deep: var(--molten-deep);
-  --bg: #ffffff;
+  --bg: #fafafa;
   --surface: #ffffff;
   --surface-2: rgba(13, 13, 13, 0.04);
   --surface-hover: rgba(13, 13, 13, 0.06);
@@ -86,19 +86,10 @@
   --syn-number: #a85a00;
   --syn-prop: #4f46a5;
   --syn-punct: #6e6e77;
-  --axis-x: #d64545;
-  --axis-y: #2e8b57;
-  --axis-z: #2b6fd6;
-  --viewport-select: #fc9132;
   --glow-core: rgba(255, 255, 255, 0.72);
   --glow-warm: rgba(252, 198, 152, 0.24);
   --glow-cool: rgba(186, 212, 248, 0.26);
   --glow-edge: rgba(13, 13, 13, 0.18);
-  --ambient-blush-peach: rgba(255, 176, 150, 0.46);
-  --ambient-ice-periwinkle: rgba(158, 180, 255, 0.46);
-  --ambient-celadon-mint: rgba(150, 226, 190, 0.42);
-  --ambient-wisteria-lilac: rgba(200, 170, 248, 0.42);
-  --ambient-warm-champagne: rgba(250, 218, 156, 0.48);
   --shadow-elevated: 0 2px 6px rgba(0, 0, 0, 0.04), 0 18px 40px rgba(0, 0, 0, 0.08);
   color-scheme: light;
 }
@@ -134,19 +125,10 @@
     --syn-number: #f3b859;
     --syn-prop: #c4b5fd;
     --syn-punct: #9b9ba8;
-    --axis-x: #f06565;
-    --axis-y: #5fc48a;
-    --axis-z: #63a4ff;
-    --viewport-select: #fc9132;
     --glow-core: rgba(255, 255, 255, 0.16);
     --glow-warm: rgba(252, 165, 108, 0.14);
     --glow-cool: rgba(148, 188, 255, 0.14);
     --glow-edge: rgba(255, 255, 255, 0.26);
-    --ambient-blush-peach: rgba(150, 84, 84, 0.26);
-    --ambient-ice-periwinkle: rgba(86, 100, 170, 0.28);
-    --ambient-celadon-mint: rgba(70, 130, 110, 0.24);
-    --ambient-wisteria-lilac: rgba(120, 92, 170, 0.26);
-    --ambient-warm-champagne: rgba(150, 120, 70, 0.22);
     --shadow-elevated: 0 2px 6px rgba(0, 0, 0, 0.35), 0 18px 44px rgba(0, 0, 0, 0.50);
     color-scheme: dark;
   }
@@ -183,24 +165,15 @@
   --syn-number: #f3b859;
   --syn-prop: #c4b5fd;
   --syn-punct: #9b9ba8;
-  --axis-x: #f06565;
-  --axis-y: #5fc48a;
-  --axis-z: #63a4ff;
-  --viewport-select: #fc9132;
   --glow-core: rgba(255, 255, 255, 0.16);
   --glow-warm: rgba(252, 165, 108, 0.14);
   --glow-cool: rgba(148, 188, 255, 0.14);
   --glow-edge: rgba(255, 255, 255, 0.26);
-  --ambient-blush-peach: rgba(150, 84, 84, 0.26);
-  --ambient-ice-periwinkle: rgba(86, 100, 170, 0.28);
-  --ambient-celadon-mint: rgba(70, 130, 110, 0.24);
-  --ambient-wisteria-lilac: rgba(120, 92, 170, 0.26);
-  --ambient-warm-champagne: rgba(150, 120, 70, 0.22);
   --shadow-elevated: 0 2px 6px rgba(0, 0, 0, 0.35), 0 18px 44px rgba(0, 0, 0, 0.50);
   color-scheme: dark;
 }
 [data-theme="light"] {
-  --bg: #ffffff;
+  --bg: #fafafa;
   --surface: #ffffff;
   --surface-2: rgba(13, 13, 13, 0.04);
   --surface-hover: rgba(13, 13, 13, 0.06);
@@ -230,31 +203,22 @@
   --syn-number: #a85a00;
   --syn-prop: #4f46a5;
   --syn-punct: #6e6e77;
-  --axis-x: #d64545;
-  --axis-y: #2e8b57;
-  --axis-z: #2b6fd6;
-  --viewport-select: #fc9132;
   --glow-core: rgba(255, 255, 255, 0.72);
   --glow-warm: rgba(252, 198, 152, 0.24);
   --glow-cool: rgba(186, 212, 248, 0.26);
   --glow-edge: rgba(13, 13, 13, 0.18);
-  --ambient-blush-peach: rgba(255, 176, 150, 0.46);
-  --ambient-ice-periwinkle: rgba(158, 180, 255, 0.46);
-  --ambient-celadon-mint: rgba(150, 226, 190, 0.42);
-  --ambient-wisteria-lilac: rgba(200, 170, 248, 0.42);
-  --ambient-warm-champagne: rgba(250, 218, 156, 0.48);
   --shadow-elevated: 0 2px 6px rgba(0, 0, 0, 0.04), 0 18px 40px rgba(0, 0, 0, 0.08);
   color-scheme: light;
 }
 :lang(ja) {
-  --font-display: "Inter", "Noto Sans JP", sans-serif;
-  --font-text: "Inter", "Noto Sans JP", sans-serif;
+  --font-display: "Pawl Sans", "Sarasa UI J", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  --font-text: "Pawl Sans", "Sarasa UI J", "Hiragino Sans", "Noto Sans JP", sans-serif;
 }
 :lang(ko) {
-  --font-display: "Inter", "Noto Sans KR", sans-serif;
-  --font-text: "Inter", "Noto Sans KR", sans-serif;
+  --font-display: "Pawl Sans", "Sarasa UI K", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  --font-text: "Pawl Sans", "Sarasa UI K", "Malgun Gothic", "Noto Sans KR", sans-serif;
 }
 :lang(zh) {
-  --font-display: "Inter", "Noto Sans SC", sans-serif;
-  --font-text: "Inter", "Noto Sans SC", sans-serif;
+  --font-display: "Pawl Sans", "Sarasa UI SC", "PingFang SC", "Microsoft YaHei UI", "Noto Sans SC", sans-serif;
+  --font-text: "Pawl Sans", "Sarasa UI SC", "PingFang SC", "Microsoft YaHei UI", "Noto Sans SC", sans-serif;
 }

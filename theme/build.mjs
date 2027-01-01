@@ -7,11 +7,11 @@
 //   <!--brand:fonts ja-->              extra fonts for a page in that language (ja, ko, zh); set <html lang> to match
 //   <!--brand:css-->                   brand.css inlined in a <style>
 //   <!--brand:sprite-->                both marks as <symbol>s (put once, right after <body>)
-//   <!--brand:icons-->                 shared 24x24 UI and 3D icon sprite (put once after <body>)
+//   <!--brand:icons-->                 shared 24x24 UI and media icon sprite (put once after <body>)
 //   <!--brand:mark codepawl-->         a mark as <svg><use>: light, recoloured through --mark-* on an ancestor
-//   <!--brand:mark crucible inline-->  a full inline copy, needed for per-layer motion (.brand-animate)
+//   <!--brand:mark codepawl inline-->  a full inline copy, needed for per-layer motion (.brand-animate)
 // Extra words after the name become extra classes: <!--brand:mark codepawl inline brand-animate-->
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -184,7 +184,9 @@ markTag.count = 0;
 
 export function compile(sourcePath, outPath, css) {
   const fontLink = (url) => `<link rel="stylesheet" href="${url.replaceAll('&', '&amp;')}">`;
-  const fonts = '<link rel="preconnect" href="https://fonts.googleapis.com">\n' + fontLink(tokens.type.fontsUrl);
+  const fonts = /^https?:\/\//.test(tokens.type.fontsUrl)
+    ? '<link rel="preconnect" href="https://fonts.googleapis.com">\n' + fontLink(tokens.type.fontsUrl)
+    : fontLink(tokens.type.fontsUrl);
   const runtimePath = resolve(themeFolder, 'brand.js');
   const runtimeJs = readFileSync(runtimePath, 'utf8')
     .replace(/\r\n/g, '\n')
@@ -200,81 +202,6 @@ export function compile(sourcePath, outPath, css) {
     .replace(/<!--brand:mark ([^>]*?)-->/g, (whole, argumentText) => markTag(argumentText));
   writeFileSync(outPath, page);
   console.log(`built ${outPath} (${Math.round(page.length / 1024)} KB)`);
-}
-
-function writeDtcgTokens() {
-  const semanticHints = {
-    bg: 'Flat primary page reading canvas; keep achromatic',
-    surface: 'Primary card and control container background',
-    'surface-2': 'Subtle neutral fill for secondary buttons, chips, and table rows',
-    action: 'Monochrome primary CTA pill fill only; never use molten orange',
-    'action-fg': 'High-contrast text and icon color inside primary CTA pills',
-    'glass-bg': 'Floating Liquid Glass overlay surface strictly over media or viewports',
-    'glass-blur': 'Maximum backdrop blur cap; never exceed 18px',
-    'code-active-line': 'Highlight active code lines without dimming neighbor lines',
-    'viewport-select': 'Reserved strictly for 3D viewport selection and timeline playhead',
-  };
-  const paletteTokens = {};
-  Object.entries(tokens.palette).forEach(([tokenName, tokenValue]) => {
-    paletteTokens[tokenName] = {
-      $type: 'color',
-      $value: tokenValue,
-      ...(tokens.paletteUse && tokens.paletteUse[tokenName] ? { $description: tokens.paletteUse[tokenName] } : {}),
-    };
-  });
-  const semanticTokens = {};
-  Object.entries(tokens.theme.light).forEach(([tokenName, lightValue]) => {
-    const isDimension = lightValue.endsWith('px');
-    const isShadow = tokenName.includes('shadow');
-    const tokenType = isDimension ? 'dimension' : isShadow ? 'shadow' : 'color';
-    const darkValue = tokens.theme.dark[tokenName];
-    semanticTokens[tokenName] = {
-      $type: tokenType,
-      $value: lightValue,
-      ...(darkValue !== undefined ? { $extensions: { 'com.codepawl.modes': { light: lightValue, dark: darkValue } } } : {}),
-      ...(semanticHints[tokenName] ? { $description: semanticHints[tokenName] } : {}),
-    };
-  });
-  const radiusTokens = {};
-  Object.entries(tokens.shape)
-    .filter(([tokenName]) => tokenName.startsWith('radius-'))
-    .forEach(([tokenName, pixels]) => {
-      radiusTokens[tokenName] = { $type: 'dimension', $value: `${pixels}px` };
-    });
-  const spaceTokens = {};
-  tokens.space.forEach((pixels, index) => {
-    spaceTokens[`space-${index + 1}`] = { $type: 'dimension', $value: `${pixels}px` };
-  });
-  const durationTokens = {};
-  Object.entries(tokens.motion.durations).forEach(([tokenName, milliseconds]) => {
-    durationTokens[tokenName] = { $type: 'duration', $value: `${milliseconds}ms` };
-  });
-  const dtcg = {
-    $schema: 'https://tr.designtokens.org/format/',
-    $description: 'W3C DTCG 2025.10 export generated from theme/tokens.json for agent-readable design consumption.',
-    color: {
-      palette: paletteTokens,
-      semantic: semanticTokens,
-    },
-    dimension: {
-      radius: radiusTokens,
-      space: spaceTokens,
-    },
-    duration: durationTokens,
-    cubicBezier: {
-      ease: { $type: 'cubicBezier', $value: tokens.motion.ease },
-      easeOut: { $type: 'cubicBezier', $value: tokens.motion.easeOut },
-      easeInOut: { $type: 'cubicBezier', $value: tokens.motion.easeInOut },
-      easeSpring: { $type: 'cubicBezier', $value: tokens.motion.easeSpring },
-    },
-    typography: {
-      wordmark: { $type: 'fontFamily', $value: tokens.type.wordmark, $description: 'Logo wordmarks only' },
-      display: { $type: 'fontFamily', $value: tokens.type.languages.default.display, $description: 'Unified Inter neo-grotesque display with optical sizing' },
-      text: { $type: 'fontFamily', $value: tokens.type.languages.default.text, $description: 'Body and UI text with cv02/cv03/cv04/cv11' },
-      mono: { $type: 'fontFamily', $value: tokens.type.mono, $description: 'Code, CLI, and 3D numeric coordinates' },
-    },
-  };
-  writeFileSync(resolve(themeFolder, 'tokens.dtcg.json'), JSON.stringify(dtcg, null, 2) + '\n');
 }
 
 function sanitizeProse(text) {
@@ -340,13 +267,33 @@ function writeDesignMd() {
     '# CodePawl Design System (DESIGN.md)',
     '',
     'Generated from `theme/tokens.json` via `node theme/build.mjs`. Edit `tokens.json`, never this file.',
-    'Applies to `codepawl.com` and `an.codepawl.com`.',
+    'Local-only SSOT synced into `codepawl-web`, `batten`, and new apps via `node theme/sync-theme.mjs`.',
     '',
-    '## Visual Identity',
+    '## Agent Quick Spec (10-Second Rules)',
     '',
-    `- **Style**: ${sanitizeProse(tokens.artDirection.style)} (locked ${tokens.artDirection.lockedDate})`,
-    `- **Chrome**: ${sanitizeProse(tokens.artDirection.chrome)}`,
-    `- **Ambient**: ${sanitizeProse(tokens.artDirection.ambient)}`,
+    '- **Single style:** Minimal Monochrome Gallery + Floating Glass.',
+    '- **Canvas:** flat `#fafafa` light / `#111114` dark (`--bg`). Quiet secondary fills `--surface-2` (`4%` light / `5%` dark).',
+    '- **Actions:** `999px` monochrome pill CTAs (`--action` `#181818` light / `#ffffff` dark, `--action-fg` inverted).',
+    '- **Reserved accent:** `--molten: #fc9132` strictly for surgical media/data highlights, never buttons or focus rings.',
+    '- **Glass:** `.brand-glass` (`14px` blur) strictly on floating overlays, menus, popovers, and command palettes (never nested, never on reading pages).',
+    '- **Logo:** exact bare `CodePawl/codepawl-mark.svg` Concept A Tri-Pawl mark (`20px` next to `21px` lowercase `codepawl` in `Pawl Sans 700`), zero tiles, shadows, or subtitles.',
+    '- **Never add:** pastel ambient haze, halftone dots, orange chrome, horizontal divider lines, eyebrow kickers, nested card borders, decorative pill chips, em/en dashes, or middle dots.',
+    '',
+    '### Page Archetypes',
+    '',
+    '| Archetype | Layout & density | Key tokens / primitives |',
+    '| --- | --- | --- |',
+    '| **Landing** (`codepawl.com`) | Flat canvas, `64px` icon-free topbar, calm hero + `999px` pill CTA, max 3 to 5 sections, quiet footer | `--bg`, `--surface-2`, `--action`, `--radius-pill`, `--radius-media` |',
+    '| **Docs & Blog** | Centered prose (`623-660px`, `17px/28px`), wide `<figure>` media, syntax-highlighted code (`--code-bg`) | `--code-bg`, `--syn-*`, `--code-active-line`, `--font-mono` |',
+    '| **Tool & App** (`batten`, `loupe`) | Working canvas fills 70%+ of viewport, compact `8px` controls (`36px` height), floating glass overlays | `tailwind.css` shadcn / `solidcn` bridge, `.brand-glass`, `--radius-control` |',
+    '| **Experiment** | Focused single-column showcase, real live artifact + concise notes, zero marketing fluff | `--font-display`, `--font-mono`, real outputs |',
+    '',
+    '### Component Stack Routing (Local-Only, Zero npm Publish)',
+    '',
+    '- **React + Tailwind v4 apps:** copy any needed component directly from **shadcn/ui** into `src/components/ui/`, styled automatically via vendored `tailwind.css`.',
+    '- **SolidJS + Tailwind v4 apps (`batten`):** copy any needed component from **Solid UI / `solidcn`** (Kobalte + corvu) into `src/components/ui/`, styled automatically via vendored `tailwind.css`.',
+    '- **Static HTML / docs:** vendor `tokens.css` + `brand.css` + `site-shell.css`.',
+    '- **Sync command:** `node ~/Documents/brand/theme/sync-theme.mjs --dir <repo-or-app>` (copies files into the target repo so CI/Cloudflare builds never depend on external paths or npm).',
     '',
     '## Palette & Theme Tokens',
     '',
@@ -391,46 +338,130 @@ function writeDesignMd() {
     `- \`--ease-in-out\`: \`${tokens.motion.easeInOut}\``,
     `- \`--ease-spring\`: \`${tokens.motion.easeSpring}\``,
     '',
-    '## Marks & Media Surfaces',
+    '## Marks & Media',
     '',
     `- **Concept**: ${sanitizeProse(tokens.artDirection.marksRule.concept)}`,
     `- **Lockup scale**: ${sanitizeProse(tokens.artDirection.marksRule.lockupScale)}`,
     `- **Subtitles**: ${sanitizeProse(tokens.artDirection.marksRule.noSubtitles)}`,
     `- **Media corner radius**: \`${tokens.artDirection.media.cornerRadiusPx}px\``,
     `- **Product showcases**: ${sanitizeProse(tokens.artDirection.media.productShowcases)}`,
-    `- **Editorial covers & banners**: ${sanitizeProse(tokens.artDirection.media.editorialCoversAndBanners)}`,
     `- **Post grid layout**: ${sanitizeProse(tokens.artDirection.media.postGridLayout)}`,
     '',
     '| Mark | Source File | ViewBox |',
     '| --- | --- | --- |',
     ...markRows,
     '',
-    '## Reusable Runtime & Agent Contract',
+    '## Generated Files & Verification',
     '',
-    '- `@codepawlhq/theme`: published npm package exposing `tokens.css`, `tokens.json`, `tokens.dtcg.json`, `brand.css`, `brand.js`, `site-shell.css`, `site-shell.js`, `icons.svg`, `DESIGN.md`, `components.md`, `assets/*`, and the `codepawl-theme` sync CLI.',
-    '- `@codepawlhq/ui`: typed React 19+ component library built on `@codepawlhq/theme`.',
-    '- `theme/tokens.json`: canonical source of truth for palette, type, shape, motion, marks, and art direction.',
-    '- `theme/tokens.css`: token-only CSS custom properties export generated by `build.mjs`.',
-    '- `theme/tokens.dtcg.json`: W3C DTCG 2025.10 export generated by `build.mjs`.',
-    '- `theme/brand.css` & `theme/brand.js`: shared component styles and runtime (`initBrandUI()`).',
-    '- `theme/components.md`: component index, agent decision contract, and quantitative bounds.',
-    '- `theme/icons.svg`: shared `24x24` `2px`-stroke monochrome icon sprite (`<!--brand:icons-->`).',
-    '',
-    '## Hard Slop Bans & Verification',
-    '',
-    '- No decorative `rounded-full` pill badge chips, status dots, or grey square icon tiles.',
-    '- No `<hr>` dividers, eyebrow labels above headings, colored left-border callouts, or card-in-card stacked borders.',
-    '- No `backdrop-filter: blur(>18px)` full-page glass cards or glass-on-glass stacking.',
-    '- No orange web CTAs or focus rings (molten orange is reserved strictly for media/data highlight accents).',
-    '- No em dashes, en dashes, middle dots, or semicolons in UI and editorial prose.',
+    '- `theme/tokens.json`: canonical SSOT.',
+    '- `theme/tokens.css`: framework-agnostic CSS custom properties.',
+    '- `theme/tailwind.css`: Tailwind v4 `@theme inline` bridge mapping standard shadcn/ui and `solidcn` variables (`--background`, `--foreground`, `--card`, `--popover`, `--primary`, `--secondary`, `--muted`, `--accent`, `--destructive`, `--border`, `--input`, `--ring`, `--radius`) straight to CodePawl tokens.',
+    '- `theme/fonts.css` & `theme/fonts/`: self-hosted `Pawl Sans` + `Pawl Mono` v0.2.0 (`core`/`sym` WOFF2s, SIL OFL 1.1).',
+    '- `theme/brand.css` & `theme/brand.js`: shared vanilla CSS primitives and runtime (`initBrandUI()`).',
+    '- `theme/site-shell.css` & `theme/site-shell.js`: shared topbar and page shell.',
+    '- `theme/icons.svg`: shared `24x24` `2px`-stroke monochrome icon sprite.',
     '',
     '```sh',
     'node theme/build.mjs',
     'node theme/check-brand.mjs brandkit.html theme/brand.js theme/icons.svg CodePawl',
+    'house-lint --only ui brandkit.html theme/brand.css',
     '```',
     '',
   ];
   writeFileSync(resolve(themeFolder, 'DESIGN.md'), lines.join('\n'));
+}
+
+function writeTailwindCss() {
+  const tw = [
+    '/* CodePawl Tailwind v4 bridge for shadcn/ui (React) and Solid UI / solidcn (SolidJS + Kobalte).',
+    '   Generated from tokens.json by theme/build.mjs. Do not edit directly. */',
+    '',
+    ':root,',
+    '[data-theme="light"] {',
+    '  --background: var(--bg);',
+    '  --foreground: var(--fg);',
+    '  --card: var(--surface);',
+    '  --card-foreground: var(--fg);',
+    '  --popover: var(--glass-bg);',
+    '  --popover-foreground: var(--fg);',
+    '  --primary: var(--action);',
+    '  --primary-foreground: var(--action-fg);',
+    '  --secondary: var(--surface-2);',
+    '  --secondary-foreground: var(--fg);',
+    '  --tw-muted: var(--surface-2);',
+    '  --muted-foreground: rgba(13, 13, 13, 0.60);',
+    '  --tw-accent: var(--surface-hover);',
+    '  --accent-foreground: var(--fg);',
+    '  --destructive: var(--bad);',
+    '  --destructive-foreground: #ffffff;',
+    '  --border: var(--line);',
+    '  --input: var(--line);',
+    '  --ring: color-mix(in srgb, var(--fg) 32%, transparent);',
+    '  --radius: var(--radius-control);',
+    '}',
+    '',
+    '@media (prefers-color-scheme: dark) {',
+    '  :root:not([data-theme="light"]) {',
+    '    --muted-foreground: rgba(255, 255, 255, 0.70);',
+    '    --destructive-foreground: #111114;',
+    '  }',
+    '}',
+    '',
+    ':root[data-theme="dark"],',
+    '[data-theme="dark"],',
+    '.dark {',
+    '  --background: var(--bg);',
+    '  --foreground: var(--fg);',
+    '  --card: var(--surface);',
+    '  --card-foreground: var(--fg);',
+    '  --popover: var(--glass-bg);',
+    '  --popover-foreground: var(--fg);',
+    '  --primary: var(--action);',
+    '  --primary-foreground: var(--action-fg);',
+    '  --secondary: var(--surface-2);',
+    '  --secondary-foreground: var(--fg);',
+    '  --tw-muted: var(--surface-2);',
+    '  --muted-foreground: rgba(255, 255, 255, 0.70);',
+    '  --tw-accent: var(--surface-hover);',
+    '  --accent-foreground: var(--fg);',
+    '  --destructive: var(--bad);',
+    '  --destructive-foreground: #111114;',
+    '  --border: var(--line);',
+    '  --input: var(--line);',
+    '  --ring: color-mix(in srgb, var(--fg) 36%, transparent);',
+    '  --radius: var(--radius-control);',
+    '}',
+    '',
+    '@theme inline {',
+    '  --color-background: var(--background);',
+    '  --color-foreground: var(--foreground);',
+    '  --color-card: var(--card);',
+    '  --color-card-foreground: var(--card-foreground);',
+    '  --color-popover: var(--popover);',
+    '  --color-popover-foreground: var(--popover-foreground);',
+    '  --color-primary: var(--primary);',
+    '  --color-primary-foreground: var(--primary-foreground);',
+    '  --color-secondary: var(--secondary);',
+    '  --color-secondary-foreground: var(--secondary-foreground);',
+    '  --color-muted: var(--tw-muted);',
+    '  --color-muted-foreground: var(--muted-foreground);',
+    '  --color-accent: var(--tw-accent);',
+    '  --color-accent-foreground: var(--accent-foreground);',
+    '  --color-destructive: var(--destructive);',
+    '  --color-destructive-foreground: var(--destructive-foreground);',
+    '  --color-border: var(--border);',
+    '  --color-input: var(--input);',
+    '  --color-ring: var(--ring);',
+    '  --radius-sm: calc(var(--radius) - 2px);',
+    '  --radius-md: var(--radius);',
+    '  --radius-lg: var(--radius-card);',
+    '  --radius-xl: var(--radius-plate);',
+    '  --font-sans: var(--font-text);',
+    '  --font-mono: var(--font-mono);',
+    '}',
+    '',
+  ].join('\n');
+  writeFileSync(resolve(themeFolder, 'tailwind.css'), tw);
 }
 
 function writeTokensCss() {
@@ -438,42 +469,10 @@ function writeTokensCss() {
   writeFileSync(resolve(themeFolder, 'tokens.css'), header + tokenBlock() + '\n');
 }
 
-function syncPackageAssets() {
-  const targetAssetsRoot = resolve(themeFolder, 'assets');
-  const allowedExtensions = new Set(['.svg', '.png', '.ico', '.icns', '.webp']);
-  const skippedSegments = new Set(['x', 'linkedin', 'youtube']);
-  rmSync(targetAssetsRoot, { recursive: true, force: true });
-  mkdirSync(targetAssetsRoot, { recursive: true });
-  for (const brandDir of ['CodePawl']) {
-    const sourceDir = resolve(brandFolder, brandDir);
-    if (existsSync(sourceDir)) {
-      cpSync(sourceDir, resolve(targetAssetsRoot, brandDir), {
-        recursive: true,
-        filter: (srcPath) => {
-          const normalized = srcPath.replaceAll('\\', '/');
-          const baseName = normalized.split('/').pop() ?? '';
-          if (baseName.startsWith('XOA-DI-') || skippedSegments.has(baseName)) {
-            return false;
-          }
-          if (!normalized.slice(sourceDir.replaceAll('\\', '/').length)) {
-            return true;
-          }
-          const dotIndex = baseName.lastIndexOf('.');
-          if (dotIndex === -1) {
-            return true;
-          }
-          return allowedExtensions.has(baseName.slice(dotIndex).toLowerCase());
-        },
-      });
-    }
-  }
-}
-
 const css = refreshCss();
 writeTokensCss();
-writeDtcgTokens();
+writeTailwindCss();
 writeDesignMd();
-syncPackageAssets();
 const [sourceArgument, outArgument] = process.argv.slice(2);
 if (sourceArgument && outArgument) {
   compile(resolve(sourceArgument), resolve(outArgument), css);

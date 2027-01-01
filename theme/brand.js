@@ -143,6 +143,7 @@ function closeDropdown(drop) {
   if (trigger) trigger.setAttribute('aria-expanded', 'false');
   if (menu && menu.dataset.open === 'true') {
     menu.dataset.open = 'false';
+    menu.style.visibility = 'hidden';
     menu.setAttribute('inert', '');
   }
 }
@@ -862,6 +863,7 @@ function bindDropdown(drop) {
         if (menu.parentElement !== document.body) document.body.append(menu);
         positionMenu();
         trigger.setAttribute('aria-expanded', 'true');
+        menu.style.visibility = '';
         menu.dataset.open = 'true';
         menu.removeAttribute('inert');
         const items = menuItems();

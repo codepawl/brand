@@ -15,13 +15,13 @@
   --molten: #fc9132;
   --molten-deep: #df5829;
   --molten-glow: #ffb25e;
-  --font-wordmark: "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-wordmark-weight: 600;
-  --font-display: "Inter", system-ui, sans-serif;
-  --font-text: "Inter", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --font-display-weight: 500;
-  --font-display-tracking: -0.032em;
+  --font-wordmark: "Pawl Sans", "Sarasa UI SC", "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans", "Microsoft YaHei UI", "Malgun Gothic", system-ui, sans-serif;
+  --font-wordmark-weight: 700;
+  --font-display: "Pawl Sans", "Sarasa UI SC", "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans", "Microsoft YaHei UI", "Malgun Gothic", system-ui, sans-serif;
+  --font-text: "Pawl Sans", "Sarasa UI SC", "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans", "Microsoft YaHei UI", "Malgun Gothic", system-ui, sans-serif;
+  --font-mono: "Pawl Mono", "Sarasa Mono SC", "Noto Sans Mono CJK SC", "MS Gothic", ui-monospace, monospace;
+  --font-display-weight: 600;
+  --font-display-tracking: -0.025em;
   --radius-media: 6px;
   --radius-plate: 16px;
   --radius-card: 12px;
@@ -59,7 +59,7 @@
   --mark-eye: var(--ink);
   --mark-molten: var(--molten);
   --mark-molten-deep: var(--molten-deep);
-  --bg: #ffffff;
+  --bg: #fafafa;
   --surface: #ffffff;
   --surface-2: rgba(13, 13, 13, 0.04);
   --surface-hover: rgba(13, 13, 13, 0.06);
@@ -89,19 +89,10 @@
   --syn-number: #a85a00;
   --syn-prop: #4f46a5;
   --syn-punct: #6e6e77;
-  --axis-x: #d64545;
-  --axis-y: #2e8b57;
-  --axis-z: #2b6fd6;
-  --viewport-select: #fc9132;
   --glow-core: rgba(255, 255, 255, 0.72);
   --glow-warm: rgba(252, 198, 152, 0.24);
   --glow-cool: rgba(186, 212, 248, 0.26);
   --glow-edge: rgba(13, 13, 13, 0.18);
-  --ambient-blush-peach: rgba(255, 176, 150, 0.46);
-  --ambient-ice-periwinkle: rgba(158, 180, 255, 0.46);
-  --ambient-celadon-mint: rgba(150, 226, 190, 0.42);
-  --ambient-wisteria-lilac: rgba(200, 170, 248, 0.42);
-  --ambient-warm-champagne: rgba(250, 218, 156, 0.48);
   --shadow-elevated: 0 2px 6px rgba(0, 0, 0, 0.04), 0 18px 40px rgba(0, 0, 0, 0.08);
   color-scheme: light;
 }
@@ -137,19 +128,10 @@
     --syn-number: #f3b859;
     --syn-prop: #c4b5fd;
     --syn-punct: #9b9ba8;
-    --axis-x: #f06565;
-    --axis-y: #5fc48a;
-    --axis-z: #63a4ff;
-    --viewport-select: #fc9132;
     --glow-core: rgba(255, 255, 255, 0.16);
     --glow-warm: rgba(252, 165, 108, 0.14);
     --glow-cool: rgba(148, 188, 255, 0.14);
     --glow-edge: rgba(255, 255, 255, 0.26);
-    --ambient-blush-peach: rgba(150, 84, 84, 0.26);
-    --ambient-ice-periwinkle: rgba(86, 100, 170, 0.28);
-    --ambient-celadon-mint: rgba(70, 130, 110, 0.24);
-    --ambient-wisteria-lilac: rgba(120, 92, 170, 0.26);
-    --ambient-warm-champagne: rgba(150, 120, 70, 0.22);
     --shadow-elevated: 0 2px 6px rgba(0, 0, 0, 0.35), 0 18px 44px rgba(0, 0, 0, 0.50);
     color-scheme: dark;
   }
@@ -186,24 +168,15 @@
   --syn-number: #f3b859;
   --syn-prop: #c4b5fd;
   --syn-punct: #9b9ba8;
-  --axis-x: #f06565;
-  --axis-y: #5fc48a;
-  --axis-z: #63a4ff;
-  --viewport-select: #fc9132;
   --glow-core: rgba(255, 255, 255, 0.16);
   --glow-warm: rgba(252, 165, 108, 0.14);
   --glow-cool: rgba(148, 188, 255, 0.14);
   --glow-edge: rgba(255, 255, 255, 0.26);
-  --ambient-blush-peach: rgba(150, 84, 84, 0.26);
-  --ambient-ice-periwinkle: rgba(86, 100, 170, 0.28);
-  --ambient-celadon-mint: rgba(70, 130, 110, 0.24);
-  --ambient-wisteria-lilac: rgba(120, 92, 170, 0.26);
-  --ambient-warm-champagne: rgba(150, 120, 70, 0.22);
   --shadow-elevated: 0 2px 6px rgba(0, 0, 0, 0.35), 0 18px 44px rgba(0, 0, 0, 0.50);
   color-scheme: dark;
 }
 [data-theme="light"] {
-  --bg: #ffffff;
+  --bg: #fafafa;
   --surface: #ffffff;
   --surface-2: rgba(13, 13, 13, 0.04);
   --surface-hover: rgba(13, 13, 13, 0.06);
@@ -233,33 +206,24 @@
   --syn-number: #a85a00;
   --syn-prop: #4f46a5;
   --syn-punct: #6e6e77;
-  --axis-x: #d64545;
-  --axis-y: #2e8b57;
-  --axis-z: #2b6fd6;
-  --viewport-select: #fc9132;
   --glow-core: rgba(255, 255, 255, 0.72);
   --glow-warm: rgba(252, 198, 152, 0.24);
   --glow-cool: rgba(186, 212, 248, 0.26);
   --glow-edge: rgba(13, 13, 13, 0.18);
-  --ambient-blush-peach: rgba(255, 176, 150, 0.46);
-  --ambient-ice-periwinkle: rgba(158, 180, 255, 0.46);
-  --ambient-celadon-mint: rgba(150, 226, 190, 0.42);
-  --ambient-wisteria-lilac: rgba(200, 170, 248, 0.42);
-  --ambient-warm-champagne: rgba(250, 218, 156, 0.48);
   --shadow-elevated: 0 2px 6px rgba(0, 0, 0, 0.04), 0 18px 40px rgba(0, 0, 0, 0.08);
   color-scheme: light;
 }
 :lang(ja) {
-  --font-display: "Inter", "Noto Sans JP", sans-serif;
-  --font-text: "Inter", "Noto Sans JP", sans-serif;
+  --font-display: "Pawl Sans", "Sarasa UI J", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  --font-text: "Pawl Sans", "Sarasa UI J", "Hiragino Sans", "Noto Sans JP", sans-serif;
 }
 :lang(ko) {
-  --font-display: "Inter", "Noto Sans KR", sans-serif;
-  --font-text: "Inter", "Noto Sans KR", sans-serif;
+  --font-display: "Pawl Sans", "Sarasa UI K", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  --font-text: "Pawl Sans", "Sarasa UI K", "Malgun Gothic", "Noto Sans KR", sans-serif;
 }
 :lang(zh) {
-  --font-display: "Inter", "Noto Sans SC", sans-serif;
-  --font-text: "Inter", "Noto Sans SC", sans-serif;
+  --font-display: "Pawl Sans", "Sarasa UI SC", "PingFang SC", "Microsoft YaHei UI", "Noto Sans SC", sans-serif;
+  --font-text: "Pawl Sans", "Sarasa UI SC", "PingFang SC", "Microsoft YaHei UI", "Noto Sans SC", sans-serif;
 }
 /* tokens:end */
 
@@ -840,7 +804,7 @@ footer .brand,
   transform: translateY(-4px) scale(0.96);
   pointer-events: none;
   visibility: hidden;
-  transition: opacity var(--duration-base) var(--ease-out), transform var(--duration-base) var(--ease-out), visibility 0s linear var(--duration-base);
+  transition: opacity var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out), visibility 0s linear 0s;
 }
 .brand-menu.brand-glass {
   background: color-mix(in srgb, var(--surface) 88%, transparent);
@@ -1428,24 +1392,6 @@ footer .brand,
   backdrop-filter: blur(var(--glass-blur));
   pointer-events: none;
 }
-/* Subtle atmospheric horizon halo behind hero composers or auth plates */
-.brand-ambient-horizon {
-  position: relative;
-}
-.brand-ambient-horizon::before {
-  content: "";
-  position: absolute;
-  inset: -12% -18% auto -18%;
-  height: clamp(280px, 46vw, 440px);
-  pointer-events: none;
-  z-index: 0;
-  background:
-    radial-gradient(48% 64% at 28% 36%, var(--glow-warm), transparent 72%),
-    radial-gradient(46% 62% at 72% 40%, var(--glow-cool), transparent 72%);
-  -webkit-mask-image: radial-gradient(ellipse 84% 78% at 50% 42%, #000 0%, rgba(0, 0, 0, 0.72) 48%, transparent 88%);
-  mask-image: radial-gradient(ellipse 84% 78% at 50% 42%, #000 0%, rgba(0, 0, 0, 0.72) 48%, transparent 88%);
-  filter: blur(18px);
-}
 @media (prefers-reduced-motion: reduce) {
   .brand-cover img {
     transition: none;
@@ -1612,7 +1558,7 @@ footer .brand,
   min-width: 16px;
   height: 17px;
   padding: 0 4.5px;
-  font-size: 10px;
+  font-size: 11px;
   background: color-mix(in srgb, var(--fg) 5%, transparent);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 10%, transparent);
 }
@@ -1862,9 +1808,11 @@ footer .brand,
   width: 18px;
   height: 18px;
 }
-.brand-settings-link:hover {
-  background: var(--surface-hover);
-  color: var(--fg);
+@media (hover: hover) and (pointer: fine) {
+  .brand-settings-link:hover {
+    background: var(--surface-hover);
+    color: var(--fg);
+  }
 }
 .brand-settings-link:focus-visible {
   outline: 2px solid var(--fg);
@@ -1875,9 +1823,13 @@ footer .brand,
   color: var(--fg);
   font-weight: 500;
 }
-.brand-settings-link.is-danger:hover,
 .brand-settings-link.is-danger[aria-current="page"] {
   color: var(--bad);
+}
+@media (hover: hover) and (pointer: fine) {
+  .brand-settings-link.is-danger:hover {
+    color: var(--bad);
+  }
 }
 .brand-settings-panel {
   min-width: 0;
@@ -1923,8 +1875,10 @@ footer .brand,
     font: 400 14px/1.3 var(--font-text);
     text-decoration: none;
   }
-  .brand-settings-back:hover {
-    color: var(--fg);
+  @media (hover: hover) and (pointer: fine) {
+    .brand-settings-back:hover {
+      color: var(--fg);
+    }
   }
 }
 /* A dialog that holds a whole page in a frame, such as the CodePawl account dialog. The close X sits
@@ -2749,10 +2703,13 @@ footer .brand,
   grid-template-columns: minmax(0, 1fr);
   gap: 2px;
 }
+.brand-cmdk .brand-kbd {
+  color: color-mix(in srgb, var(--fg) 76%, transparent);
+}
 .brand-cmdk-group {
   padding: 6px 10px 2px;
   font: 500 11.5px/1.2 var(--font-text);
-  color: var(--subtle);
+  color: color-mix(in srgb, var(--fg) 74%, transparent);
 }
 .brand-cmdk-item {
   all: unset;
@@ -2798,7 +2755,7 @@ footer .brand,
   text-overflow: ellipsis;
   white-space: nowrap;
   font: 400 12px/1.2 var(--font-mono);
-  color: var(--muted);
+  color: color-mix(in srgb, var(--fg) 74%, transparent);
 }
 .brand-cmdk-empty {
   padding: 20px 12px;
@@ -2871,9 +2828,11 @@ footer .brand,
   border-radius: 50%;
   color: var(--muted);
 }
-.brand-chip-remove:hover {
-  color: var(--fg);
-  background: var(--surface-hover);
+@media (hover: hover) and (pointer: fine) {
+  .brand-chip-remove:hover {
+    color: var(--fg);
+    background: var(--surface-hover);
+  }
 }
 .brand-chip-remove svg {
   width: 11px;
@@ -3194,75 +3153,5 @@ footer .brand,
     transition: none;
     background: none;
     color: var(--fg);
-  }
-}
-
-/* Ambient backdrop: a slow, living light-field behind the page. Add .brand-ambient to a page root (body or the top wrapper).
-   Two fixed layers of the five pastel sweeps cross-fade and drift; only transform and opacity animate, so it runs on the GPU
-   with no script. The reading canvas stays white or near black because the fields are low alpha. */
-.brand-ambient::before,
-.brand-ambient::after {
-  content: "";
-  position: fixed;
-  inset: -18vmax;
-  z-index: -1;
-  pointer-events: none;
-  contain: strict;
-  will-change: transform, opacity;
-}
-.brand-ambient::before {
-  background:
-    radial-gradient(circle 52vmax at 20% 22%, color-mix(in srgb, var(--ambient-blush-peach) var(--ambient-strength, 60%), transparent), transparent),
-    radial-gradient(circle 56vmax at 80% 30%, color-mix(in srgb, var(--ambient-ice-periwinkle) var(--ambient-strength, 60%), transparent), transparent),
-    radial-gradient(circle 54vmax at 48% 88%, color-mix(in srgb, var(--ambient-celadon-mint) var(--ambient-strength, 60%), transparent), transparent);
-  animation:
-    brand-ambient-drift-a 83s ease-in-out infinite alternate,
-    brand-ambient-fade-a 47s ease-in-out infinite alternate;
-}
-.brand-ambient::after {
-  background:
-    radial-gradient(circle 52vmax at 24% 30%, color-mix(in srgb, var(--ambient-warm-champagne) var(--ambient-strength, 60%), transparent), transparent),
-    radial-gradient(circle 56vmax at 76% 22%, color-mix(in srgb, var(--ambient-wisteria-lilac) var(--ambient-strength, 60%), transparent), transparent),
-    radial-gradient(circle 54vmax at 54% 84%, color-mix(in srgb, var(--ambient-blush-peach) var(--ambient-strength, 60%), transparent), transparent);
-  animation:
-    brand-ambient-drift-b 97s ease-in-out infinite alternate,
-    brand-ambient-fade-b 47s ease-in-out infinite alternate;
-}
-/* Long-read pages (docs, legal, changelogs, posts): add .brand-ambient-quiet beside .brand-ambient to keep the field faint behind text. */
-.brand-ambient-quiet { --ambient-strength: 22%; }
-@keyframes brand-ambient-drift-a {
-  from { transform: translate3d(-4vmax, -3vmax, 0) scale(1); }
-  to { transform: translate3d(5vmax, 4vmax, 0) scale(1.14); }
-}
-@keyframes brand-ambient-drift-b {
-  from { transform: translate3d(5vmax, -2vmax, 0) scale(1.1); }
-  to { transform: translate3d(-5vmax, 4vmax, 0) scale(1); }
-}
-@keyframes brand-ambient-fade-a {
-  from { opacity: 1; }
-  to { opacity: 0.04; }
-}
-@keyframes brand-ambient-fade-b {
-  from { opacity: 0.04; }
-  to { opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .brand-ambient::before,
-  .brand-ambient::after {
-    animation: none;
-    will-change: auto;
-  }
-  .brand-ambient::before { opacity: 0.9; }
-  .brand-ambient::after { opacity: 0.5; }
-}
-/* A site with a motion switch (data-motion="paused" on the root) stops the drift where it is. */
-html[data-motion="paused"] .brand-ambient::before,
-html[data-motion="paused"] .brand-ambient::after {
-  animation-play-state: paused;
-}
-@media (forced-colors: active), print {
-  .brand-ambient::before,
-  .brand-ambient::after {
-    display: none;
   }
 }

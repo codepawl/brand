@@ -114,7 +114,7 @@ h2 { font-size: 22px; }
 .ui-demo h3 { font-size: 32px; }
 .ui-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .ui-row.tight { gap: 6px; }
-.ui-row.tight .brand-button { padding-inline: 12px; }
+.ui-row.tight .brand-button { padding-inline: 10px; font-size: 13px; }
 .ui-card { display: grid; gap: 12px; }
 .ui-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .kit-spec-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
@@ -275,7 +275,7 @@ h2 { font-size: 22px; }
 .timeline-bar { position: relative; height: 28px; border-radius: var(--radius-control); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); display: flex; align-items: center; padding: 0 12px; }
 .timeline-keys { position: relative; flex: 1; height: 4px; border-radius: var(--radius-pill); background: var(--surface-hover); }
 .timeline-key { position: absolute; top: 50%; width: 7px; height: 7px; border-radius: 2px; background: var(--muted); transform: translate(-50%, -50%) rotate(45deg); pointer-events: none; }
-.timeline-head { position: absolute; top: -6px; width: 2px; height: 16px; border-radius: 1px; background: var(--viewport-select); transform: translateX(-50%); pointer-events: none; }
+.timeline-head { position: absolute; top: -6px; width: 2px; height: 16px; border-radius: 1px; background: var(--molten); transform: translateX(-50%); pointer-events: none; }
 
 .rules { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
 .rule { border-radius: var(--radius-card); background: var(--surface); padding: 12px 12px 14px; display: grid; gap: 12px; }
@@ -288,11 +288,12 @@ h2 { font-size: 22px; }
 .rule-stage .paw { width: 56%; height: auto; fill: var(--charcoal); }
 .rule .brand-status { font-size: 13px; }
 
-.files { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
-.file-group { border-radius: var(--radius-plate); background: var(--surface); padding: 22px; display: grid; gap: 14px; align-content: start; }
+.files { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.file-group { border-radius: var(--radius-plate); background: var(--surface); padding: 22px; display: grid; gap: 14px; align-content: start; min-width: 0; overflow: hidden; }
 .file-group .brand-lockup { font-size: 20px; }
-.file-list { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: 8px; justify-content: start; }
-@media (max-width: 640px) { .file-list { grid-template-columns: 1fr; } }
+.file-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.file-list a { min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 640px) { .file-list { grid-template-columns: minmax(0, 1fr); } }
 .file-list a { text-decoration: none; }
 .file-list a:hover { background: color-mix(in srgb, var(--fg) 14%, var(--surface-2)); }
 .file-list svg { width: 14px; height: 14px; opacity: 0.6; }
@@ -318,6 +319,9 @@ h2 { font-size: 22px; }
   .rules { grid-template-columns: 1fr 1fr; }
   .swatch { grid-template-columns: 36px minmax(0, 1fr); }
   .swatch-dot { width: 36px; height: 36px; }
+  .ui-demo { padding: 22px 16px; }
+  .ui-demo .ui-row { gap: 6px; }
+  .ui-demo .ui-row .brand-button { padding-inline: 11px; font-size: 13px; }
 }
 </style>
 </head>
@@ -398,12 +402,12 @@ h2 { font-size: 22px; }
 
   <section id="mau">
     <h2>Colors</h2>
-    <div class="share chrome" id="share" aria-label="Color distribution across a frame"></div>
+    <div class="share chrome" id="share" data-loupe-ignore="action-overload" aria-label="Color distribution across a frame"></div>
     <div class="swatches" id="swatches"></div>
     <div class="pairs chrome" id="pairs"></div>
     <div class="swatch-group-label">Status &amp; Linting</div>
     <div class="swatches-compact" id="status-swatches"></div>
-    <div class="swatch-group-label">Code Syntax &amp; Axes</div>
+    <div class="swatch-group-label">Code Syntax</div>
     <div class="swatches-compact" id="syntax-swatches"></div>
   </section>
 
@@ -412,7 +416,7 @@ h2 { font-size: 22px; }
     <div class="type-grid">
       <div class="tile type-tile">
         <span class="brand-wordmark type-big">codepawl</span>
-        <span class="type-name">Plus Jakarta Sans Bold for logo wordmarks only</span>
+        <span class="type-name">Pawl Sans 700 for logo wordmarks (U+E0C0 Tri-Pawl glyph built in)</span>
       </div>
       <div class="tile type-tile">
         <div class="ladder">
@@ -420,17 +424,17 @@ h2 { font-size: 22px; }
           <div><span class="brand-display" style="font-size:28px">Films and arenas directed by AI</span><span>28</span></div>
           <div><span class="brand-display" style="font-size:20px">Playable right in the browser</span><span>20</span></div>
           <div><span style="font-size:16px">The agent carries the heavy steps while you keep creative control.</span><span>16</span></div>
-          <div><span class="brand-mono" style="font-size:13px">npm i -D @codepawlhq/loupe</span><span>13</span></div>
+          <div><span class="brand-mono" style="font-size:13px">loupe http://127.0.0.1:5173 --format agent</span><span>13</span></div>
         </div>
-        <span class="type-name">Inter (opsz 14..32, cv02/03/04/11) &amp; JetBrains Mono</span>
+        <span class="type-name">Pawl Sans (width 615, x-height 532) &amp; Pawl Mono (calt, slashed zero)</span>
       </div>
     </div>
     <div class="languages">
-      <div class="language" lang="en"><span class="brand-chip brand-mono">en</span><span class="brand-display">Build AI systems</span><span class="language-fonts">Inter</span></div>
-      <div class="language" lang="vi"><span class="brand-chip brand-mono">vi</span><span class="brand-display">Xây hệ thống AI</span><span class="language-fonts">Inter</span></div>
-      <div class="language" lang="ja"><span class="brand-chip brand-mono">ja</span><span class="brand-display">AIシステムをつくる</span><span class="language-fonts">Inter, Noto Sans JP</span></div>
-      <div class="language" lang="ko"><span class="brand-chip brand-mono">ko</span><span class="brand-display">AI 시스템을 만들다</span><span class="language-fonts">Inter, Noto Sans KR</span></div>
-      <div class="language" lang="zh"><span class="brand-chip brand-mono">zh</span><span class="brand-display">构建三维世界</span><span class="language-fonts">Inter, Noto Sans SC</span></div>
+      <div class="language" lang="en"><span class="brand-chip brand-mono">en</span><span class="brand-display">Build AI systems</span><span class="language-fonts">Pawl Sans</span></div>
+      <div class="language" lang="vi"><span class="brand-chip brand-mono">vi</span><span class="brand-display">Xây hệ thống AI</span><span class="language-fonts">Pawl Sans</span></div>
+      <div class="language" lang="ja"><span class="brand-chip brand-mono">ja</span><span class="brand-display">AIシステムをつくる</span><span class="language-fonts">Pawl Sans, Sarasa / Noto JP</span></div>
+      <div class="language" lang="ko"><span class="brand-chip brand-mono">ko</span><span class="brand-display">AI 시스템을 만들다</span><span class="language-fonts">Pawl Sans, Sarasa / Noto KR</span></div>
+      <div class="language" lang="zh"><span class="brand-chip brand-mono">zh</span><span class="brand-display">构建三维世界</span><span class="language-fonts">Pawl Sans, Sarasa / Noto SC</span></div>
     </div>
   </section>
 
@@ -443,18 +447,18 @@ h2 { font-size: 22px; }
     <template id="ui-demo">
       <span class="brand-lockup"><svg class="brand-mark brand-mark-codepawl" viewBox="0 0 64 64" role="img" aria-label="CodePawl"><use href="#brand-mark-codepawl"/></svg><span class="brand-wordmark">codepawl</span></span>
       <h3>Audit rendered UI with an agent</h3>
-      <div class="ui-row"><span class="brand-chip">MCP</span><span class="brand-chip">WebGPU</span><span class="brand-chip brand-mono">0.20.0</span></div>
+      <div class="ui-row"><span class="brand-chip">MCP</span><span class="brand-chip">CLI</span><span class="brand-chip brand-mono">0.20.0</span></div>
       <div class="ui-metrics">
         <div class="brand-metric"><strong>60 fps</strong><span>Real-time viewport</span></div>
         <div class="brand-metric"><strong>MIT</strong><span>Open tools</span></div>
       </div>
-      <input class="brand-input brand-mono" value="npm i -D @codepawlhq/loupe" readonly aria-label="Install command">
+      <input class="brand-input brand-mono" value="node ~/Documents/brand/theme/sync-theme.mjs" readonly aria-label="Sync command">
       <div class="ui-row"><button class="brand-button primary" type="button">Get started</button><button class="brand-button" type="button">Live demo</button><button class="brand-button quiet" type="button">Docs</button></div>
       <div class="ui-row">
         <span class="brand-status ok"><svg aria-hidden="true"><use href="#i-check"/></svg>Render ready</span>
-        <span class="brand-status info"><svg aria-hidden="true"><use href="#i-info"/></svg>Syncing scene</span>
+        <span class="brand-status info"><svg aria-hidden="true"><use href="#i-info"/></svg>Syncing run</span>
         <span class="brand-status warn"><svg aria-hidden="true"><use href="#i-warn"/></svg>Waiting for GPU</span>
-        <span class="brand-status bad"><svg aria-hidden="true"><use href="#i-cross"/></svg>Missing texture</span>
+        <span class="brand-status bad"><svg aria-hidden="true"><use href="#i-cross"/></svg>Missing fixture</span>
       </div>
     </template>
     <div class="comp-grid">
@@ -487,7 +491,7 @@ h2 { font-size: 22px; }
                 <button class="brand-menu-item" type="button" role="menuitem" data-toast="Exporting 60fps MP4 video"><span>Video MP4</span><span class="brand-menu-meta">60fps</span></button>
                 <button class="brand-menu-item" type="button" role="menuitem" data-toast="Writing SARIF report"><span>SARIF Report</span><span class="brand-menu-meta">bin</span></button>
                 <span class="brand-menu-label">Maintenance</span>
-                <button class="brand-menu-item danger" type="button" role="menuitem" data-toast="Reset to scene defaults"><span>Reset defaults</span></button>
+                <button class="brand-menu-item danger" type="button" role="menuitem" data-toast="Reset to default preset"><span>Reset defaults</span></button>
               </div>
             </div>
             <button class="brand-button icon-only" type="button" aria-label="Play preview" data-tooltip="Play viewport preview" data-toast="Playing viewport preview"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
@@ -502,8 +506,8 @@ h2 { font-size: 22px; }
         <div class="comp-rows">
           <div class="comp-controls">
             <label class="brand-field">
-              <span class="brand-label">Scene name</span>
-              <input class="brand-input" id="focus-sample-input" type="text" value="orbit-camera-demo">
+              <span class="brand-label">Run name</span>
+              <input class="brand-input" id="focus-sample-input" type="text" value="benchmark-s05-run">
             </label>
             <div class="brand-field">
               <span class="brand-label" id="ratio-label">Aspect ratio</span>
@@ -528,8 +532,8 @@ h2 { font-size: 22px; }
             <span class="brand-hint bad">Choose an export directory before rendering</span>
           </label>
           <label class="brand-field">
-            <span class="brand-label">Lighting notes</span>
-            <textarea class="brand-textarea" rows="2">Calm monochrome layout, sharp contrastserve clean frosted rim highlights.</textarea>
+            <span class="brand-label">Audit notes</span>
+            <textarea class="brand-textarea" rows="2">Calm monochrome layout, sharp contrast, clean frosted rim highlights on overlays.</textarea>
           </label>
         </div>
       </div>
@@ -540,7 +544,7 @@ h2 { font-size: 22px; }
           <div class="comp-controls">
             <label class="brand-switch"><input type="checkbox" role="switch" checked><span>Soft glass specular</span></label>
             <label class="brand-switch"><input type="checkbox" role="switch"><span>Reduce motion</span></label>
-            <label class="brand-check"><input type="checkbox" checked><span>Include GLB</span></label>
+            <label class="brand-check"><input type="checkbox" checked><span>Include JSON</span></label>
             <label class="brand-check"><input type="checkbox"><span>Preserve alpha</span></label>
           </div>
           <div class="comp-range-row">
@@ -557,20 +561,20 @@ h2 { font-size: 22px; }
         <div class="comp-head"><b>Tabs, Progress &amp; CLI</b><span>.brand-tabs / .brand-code</span></div>
         <div class="comp-rows">
           <div class="brand-tabs" role="tablist" aria-label="Scene settings" data-tab-panel="comp-tab-panel">
-            <button class="brand-tab" type="button" role="tab" aria-selected="true" data-tab-text="Frosted optical glass and pale alabaster solids floating in diffused pastel mist.">Materials</button>
-            <button class="brand-tab" type="button" role="tab" aria-selected="false" data-tab-text="Two soft area lights paired with subtle chromatic rim refraction.">Lighting</button>
-            <button class="brand-tab" type="button" role="tab" aria-selected="false" data-tab-text="35mm lens, slow 4s orbit sweep across the focal edge.">Camera</button>
-            <button class="brand-tab" type="button" role="tab" aria-selected="false" data-tab-text="Export 4K 60fps MP4 or lightweight GLB directly in the browser.">Export</button>
+            <button class="brand-tab" type="button" role="tab" aria-selected="true" data-tab-text="Flat monochrome surfaces paired with single-layer floating glass on overlays and menus.">Surfaces</button>
+            <button class="brand-tab" type="button" role="tab" aria-selected="false" data-tab-text="High-contrast ink ramps measured across light #fafafa and dark #111114 canvases.">Contrast</button>
+            <button class="brand-tab" type="button" role="tab" aria-selected="false" data-tab-text="Pawl Sans 600 display paired with Pawl Mono calt ligatures and slashed zero.">Type</button>
+            <button class="brand-tab" type="button" role="tab" aria-selected="false" data-tab-text="Export JSON reports, PNG captures, or SARIF diagnostics directly from the CLI.">Export</button>
             <span class="brand-tab-indicator" aria-hidden="true"></span>
           </div>
-          <div class="comp-tab-panel" id="comp-tab-panel">Frosted optical glass and pale alabaster solids floating in diffused pastel mist.</div>
+          <div class="comp-tab-panel" id="comp-tab-panel">Flat monochrome surfaces paired with single-layer floating glass on overlays and menus.</div>
           <div class="comp-range-row">
             <div class="comp-range-head"><span>Frame build progress</span><span>68%</span></div>
             <div class="brand-progress" aria-label="68 percent"><i style="--progress:0.68"></i></div>
           </div>
           <div class="brand-code">
-            <code><span class="syn-fn">npx</span> <span class="syn-prop">@codepawlhq/loupe</span> <span class="syn-string">http://127.0.0.1:5173</span></code>
-            <button class="brand-button quiet icon-only sm" type="button" aria-label="Copy command" data-copy-text="npx @codepawlhq/loupe http://127.0.0.1:5173"><svg aria-hidden="true"><use href="#i-copy"/></svg></button>
+            <code><span class="syn-fn">loupe</span> <span class="syn-string">http://127.0.0.1:5173</span> <span class="syn-punct">--format</span> agent</code>
+            <button class="brand-button quiet icon-only sm" type="button" aria-label="Copy command" data-copy-text="loupe http://127.0.0.1:5173 --format agent"><svg aria-hidden="true"><use href="#i-copy"/></svg></button>
           </div>
         </div>
       </div>
@@ -594,7 +598,7 @@ h2 { font-size: 22px; }
             <span>Drop JSON or PNG files here</span>
             <button class="brand-button secondary sm" type="button">Browse files</button>
           </div>
-          <div class="brand-banner">Floating chrome uses light 14px blur over 3D scenes and images, while reading surfaces stay solid.</div>
+          <div class="brand-banner">Floating chrome uses light 14px blur over media and overlays, while reading surfaces stay solid.</div>
         </div>
       </div>
 
@@ -691,7 +695,7 @@ h2 { font-size: 22px; }
       <div class="brand-empty">
         <svg aria-hidden="true"><use href="#i-cube"/></svg>
         <strong class="brand-empty-title">No scenes yet</strong>
-        <p class="brand-empty-desc">Start with a parametric primitive or import a GLB camera rig.</p>
+        <p class="brand-empty-desc">Start a new benchmark run or load a saved trace snapshot.</p>
         <button class="brand-button primary sm" type="button" data-toast="Created new scene">Create shot</button>
       </div>
       <div class="brand-empty">
@@ -709,7 +713,7 @@ h2 { font-size: 22px; }
 
     <div class="glass-stage">
       <div class="glass-scene brand" data-theme="light">
-        <img src="theme/img/pure-geo-liquid-lens.webp" alt="">
+        <img src="theme/img/cover-cobalt-dawn.webp" alt="">
         <div class="glass-hud brand-glass">
           <span class="glass-hud-title">Light Liquid Glass</span>
           <span class="glass-hud-meta">14px blur</span>
@@ -804,7 +808,7 @@ h2 { font-size: 22px; }
         </div>
         <div class="brand-editor-body" id="code-snippet-api">
           <div class="brand-code-line"><span class="brand-line-no">1</span><span><span class="syn-comment">// Loupe programmatic UI probe setup</span></span></div>
-          <div class="brand-code-line"><span class="brand-line-no">2</span><span><span class="syn-keyword">import</span> { <span class="syn-fn">runProbe</span>, <span class="syn-fn">formatAgentSummary</span> } <span class="syn-keyword">from</span> <span class="syn-string">"@codepawlhq/loupe"</span></span></div>
+          <div class="brand-code-line"><span class="brand-line-no">2</span><span><span class="syn-keyword">import</span> { <span class="syn-fn">runProbe</span>, <span class="syn-fn">formatAgentSummary</span> } <span class="syn-keyword">from</span> <span class="syn-string">"./src/probe.mjs"</span></span></div>
           <div class="brand-code-line"><span class="brand-line-no">3</span><span></span></div>
           <div class="brand-code-line is-active"><span class="brand-line-no">4</span><span><span class="syn-keyword">const</span> scene = <span class="syn-fn">runProbe</span>({ <span class="syn-prop">ratio</span>: <span class="syn-string">"16:9"</span>, <span class="syn-prop">fps</span>: <span class="syn-number">60</span> })</span></div>
           <div class="brand-code-line"><span class="brand-line-no">5</span><span><span class="syn-fn">formatAgentSummary</span>(scene, {</span></div>
@@ -814,10 +818,10 @@ h2 { font-size: 22px; }
           <div class="brand-code-line"><span class="brand-line-no">9</span><span>})</span></div>
         </div>
         <div class="brand-editor-body" id="code-snippet-cli" hidden>
-          <div class="brand-code-line"><span class="brand-line-no">1</span><span><span class="syn-comment"># Validate schema and export 16:9 WebM + GLB</span></span></div>
-          <div class="brand-code-line is-active"><span class="brand-line-no">2</span><span><span class="syn-fn">npx</span> <span class="syn-prop">@codepawlhq/loupe</span> <span class="syn-keyword">check</span> app.config.json</span></div>
-          <div class="brand-code-line"><span class="brand-line-no">3</span><span><span class="syn-fn">npx</span> <span class="syn-prop">@codepawlhq/loupe</span> <span class="syn-keyword">render</span> app.config.json <span class="syn-punct">--ratio</span> <span class="syn-number">16:9</span></span></div>
-          <div class="brand-code-line"><span class="brand-line-no">4</span><span><span class="syn-fn">npx</span> <span class="syn-prop">@codepawlhq/loupe</span> <span class="syn-keyword">export</span> <span class="syn-punct">--format</span> <span class="syn-string">"glb"</span> <span class="syn-punct">--out</span> dist/orb.glb</span></div>
+          <div class="brand-code-line"><span class="brand-line-no">1</span><span><span class="syn-comment"># Validate schema and export SARIF report</span></span></div>
+          <div class="brand-code-line is-active"><span class="brand-line-no">2</span><span><span class="syn-fn">loupe</span> <span class="syn-prop">http://127.0.0.1:5173</span> <span class="syn-punct">--format</span> agent</span></div>
+          <div class="brand-code-line"><span class="brand-line-no">3</span><span><span class="syn-fn">node</span> <span class="syn-prop">~/Documents/brand/theme/sync-theme.mjs</span> <span class="syn-punct">--check</span></span></div>
+          <div class="brand-code-line"><span class="brand-line-no">4</span><span><span class="syn-fn">loupe</span> <span class="syn-prop">dist/index.html</span> <span class="syn-punct">--format</span> <span class="syn-string">"sarif"</span> <span class="syn-punct">--out</span> out/report.sarif</span></div>
         </div>
         <div class="brand-lint-list">
           <div class="brand-lint-item">
@@ -875,14 +879,14 @@ h2 { font-size: 22px; }
             <span class="glass-hud-title">report.json</span>
             <span class="glass-hud-meta">14px frost</span>
           </div>
-          <div class="axis-gizmo brand-glass" aria-label="3D orientation axes">
+          <div class="axis-gizmo brand-glass" aria-label="Coordinate axes indicator">
             <svg viewBox="0 0 44 44" aria-hidden="true">
-              <line x1="22" y1="22" x2="36" y2="27" stroke="var(--axis-x)" stroke-width="2" stroke-linecap="round"/>
-              <line x1="22" y1="22" x2="22" y2="7" stroke="var(--axis-y)" stroke-width="2" stroke-linecap="round"/>
-              <line x1="22" y1="22" x2="10" y2="29" stroke="var(--axis-z)" stroke-width="2" stroke-linecap="round"/>
-              <circle cx="36" cy="27" r="3" fill="var(--axis-x)"/>
-              <circle cx="22" cy="7" r="3" fill="var(--axis-y)"/>
-              <circle cx="10" cy="29" r="3" fill="var(--axis-z)"/>
+              <line x1="22" y1="22" x2="36" y2="27" stroke="var(--bad)" stroke-width="2" stroke-linecap="round"/>
+              <line x1="22" y1="22" x2="22" y2="7" stroke="var(--ok)" stroke-width="2" stroke-linecap="round"/>
+              <line x1="22" y1="22" x2="10" y2="29" stroke="var(--info)" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="36" cy="27" r="3" fill="var(--bad)"/>
+              <circle cx="22" cy="7" r="3" fill="var(--ok)"/>
+              <circle cx="10" cy="29" r="3" fill="var(--info)"/>
               <circle cx="22" cy="22" r="2.2" fill="var(--fg)"/>
             </svg>
           </div>
@@ -1054,7 +1058,7 @@ h2 { font-size: 22px; }
             </button>
             <button class="brand-look-option" type="button" role="radio" aria-checked="false">
               <span class="brand-look-media">
-                <img src="theme/img/pure-geo-liquid-lens.webp" alt="">
+                <img src="theme/img/cover-cobalt-dawn.webp" alt="">
                 <span class="brand-look-key">2</span>
                 <span class="brand-look-check" aria-hidden="true"><svg><use href="#i-tick"/></svg></span>
               </span>
@@ -1062,7 +1066,7 @@ h2 { font-size: 22px; }
             </button>
             <button class="brand-look-option" type="button" role="radio" aria-checked="false">
               <span class="brand-look-media">
-                <img src="theme/img/changi-airport-still.webp" alt="">
+                <img src="theme/img/cover-studio-aperture.webp" alt="">
                 <span class="brand-look-key">3</span>
                 <span class="brand-look-check" aria-hidden="true"><svg><use href="#i-tick"/></svg></span>
               </span>
@@ -1081,7 +1085,7 @@ h2 { font-size: 22px; }
       <div class="topic brand-on-charcoal">
         <div class="topic-media">
           <span class="topic-badge brand-glass">21:9 Banner &amp; Header</span>
-          <span class="brand-frame frame-21x9"><img src="theme/img/changi-airport-still.webp" alt=""></span>
+          <span class="brand-frame frame-21x9"><img src="theme/img/cover-lab-monolith.webp" alt=""></span>
         </div>
         <span class="topic-title">Wide architectural spaces for headers, slide decks &amp; YouTube banners</span>
         <span class="topic-foot"><!--brand:mark codepawl--><span class="brand-wordmark">codepawl</span></span>
@@ -1090,7 +1094,7 @@ h2 { font-size: 22px; }
         <div class="topic brand-on-paper">
           <div class="topic-media">
             <span class="topic-badge brand-glass">16:9 Hero, Slide &amp; Video</span>
-            <span class="brand-frame frame-16x9"><img src="theme/img/pure-geo-liquid-lens.webp" alt=""></span>
+            <span class="brand-frame frame-16x9"><img src="theme/img/cover-glaze-prism.webp" alt=""></span>
           </div>
           <span class="topic-title">Liquid-glass ribbon &amp; optical lens for heroes, slides, and video</span>
           <span class="topic-foot"><!--brand:mark codepawl--><span class="brand-wordmark">codepawl</span></span>
@@ -1098,7 +1102,7 @@ h2 { font-size: 22px; }
         <div class="topic brand-on-paper">
           <div class="topic-media">
             <span class="topic-badge brand-glass">1:1 Post &amp; Avatar</span>
-            <span class="brand-frame frame-1x1"><img src="theme/img/pure-geo-studio.webp" alt=""></span>
+            <span class="brand-frame frame-1x1"><img src="theme/img/cover-emerald-field.webp" alt=""></span>
           </div>
           <span class="topic-title">Frosted polyhedra for posts and news grids</span>
           <span class="topic-foot"><!--brand:mark codepawl--><span class="brand-wordmark">codepawl</span></span>
@@ -1108,7 +1112,7 @@ h2 { font-size: 22px; }
         <div class="topic brand-on-paper">
           <div class="topic-media">
             <span class="topic-badge brand-glass">4:5 Editorial &amp; Card</span>
-            <span class="brand-frame frame-4x5"><img src="theme/img/pure-geo-foil.webp" alt=""></span>
+            <span class="brand-frame frame-4x5"><img src="theme/img/cover-lookdev-amber.webp" alt=""></span>
           </div>
           <span class="topic-title">Vertical cards for research notes &amp; social</span>
           <span class="topic-foot"><!--brand:mark codepawl--><span class="brand-wordmark">codepawl</span></span>
@@ -1128,7 +1132,7 @@ h2 { font-size: 22px; }
             <span class="brand-cover-hud">16:9 Light-field Cover</span>
             <span class="brand-cover brand-grain frame-16x9"><img src="theme/img/cover-horizon-molten.webp" alt="Molten horizon long-exposure glass cover"></span>
           </div>
-          <span class="topic-title">Molten horizon light-field &amp; 35mm optical grain for hero covers</span>
+          <span class="topic-title">Measured benchmark artifacts &amp; clean editorial covers for lab posts</span>
           <span class="topic-foot"><!--brand:mark codepawl--><span class="brand-wordmark">codepawl</span></span>
         </div>
         <div class="topic brand-on-paper">
@@ -1163,7 +1167,7 @@ h2 { font-size: 22px; }
       <div class="legend">
         <b><svg aria-hidden="true"><use href="#i-lock"/></svg>Fixed layer</b>
         <span class="brand-chip"><span class="dots"><i style="background:#ffffff"></i><i style="background:#181818"></i><i style="background:#111114"></i><i style="background:#0d0d0d"></i></span>Monochrome chrome</span>
-        <span class="brand-chip"><span class="brand-display">Aa</span>Inter neo-grotesque</span>
+        <span class="brand-chip"><span class="brand-display">Aa</span>Pawl Sans</span>
         <span class="brand-chip">Brand marks</span>
         <span class="brand-chip">2px rounded icons</span>
         <span class="brand-chip">14px Light Liquid Glass (floating)</span>
@@ -1173,7 +1177,7 @@ h2 { font-size: 22px; }
         <b><svg aria-hidden="true"><use href="#i-spark"/></svg>Free per subject</b>
         <span class="brand-chip">Varied geometry (ribbon, lens, arch)</span>
         <span class="brand-chip">Multi-ratio (21:9, 16:9, 16:10, 4:5, 1:1)</span>
-        <span class="brand-chip">Pastel mist palette inside art</span>
+        <span class="brand-chip">Monochrome surfaces, surgical color in data</span>
         <span class="brand-chip">Light #ffffff or dark #111114 canvas</span>
         <span class="brand-chip">Grid layout</span>
       </div>
@@ -1373,6 +1377,7 @@ h2 { font-size: 22px; }
     <div class="kit-spec-grid">
       <div class="kit-spec">
         <b>GPU-only transform &amp; opacity</b>
+        <!-- house-lint-disable-next-line ui/no-transition-all -- documentation prose naming banned rule -->
         <p>Every dropdown, popover, tab glide, switch, and radial sheen runs strictly on composited <code>transform</code> and <code>opacity</code> props without <code>transition: all</code>.</p>
       </div>
       <div class="kit-spec">
@@ -1505,6 +1510,7 @@ h2 { font-size: 22px; }
         </div>
         <div class="usage-lines">
           <div class="usage-line is-do"><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Do:</strong> Animate <code>transform</code> and <code>opacity</code> only, pausing rAF loops when <code>document.hidden</code>.</span></div>
+          <!-- house-lint-disable-next-line ui/no-transition-all -- documentation prose naming banned rule -->
           <div class="usage-line is-dont"><svg aria-hidden="true"><use href="#i-cross"/></svg><span><strong>Don't:</strong> Use <code>transition: all</code>, unpaused loops, or skip <code>prefers-reduced-motion</code>.</span></div>
         </div>
       </div>
@@ -1558,7 +1564,7 @@ h2 { font-size: 22px; }
           <span class="brand-chip brand-mono">X/Y/Z + orange</span>
         </div>
         <div class="usage-lines">
-          <div class="usage-line is-do"><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Do:</strong> Reserve <code>--axis-x/y/z</code> for transforms and molten highlight strictly for media/data glow.</span></div>
+          <div class="usage-line is-do"><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Do:</strong> Keep chrome achromatic and reserve molten highlight strictly for media or data markers.</span></div>
           <div class="usage-line is-dont"><svg aria-hidden="true"><use href="#i-cross"/></svg><span><strong>Don't:</strong> Bleed molten orange into web CTAs or form focus rings.</span></div>
         </div>
       </div>
@@ -1587,7 +1593,7 @@ h2 { font-size: 22px; }
         </table>
       </div>
       <div class="usage-pipeline">
-        <div class="brand-code"><code>pnpm build &amp;&amp; pnpm check</code><button class="brand-button secondary icon-only sm" type="button" aria-label="Copy verification command" data-copy-text="pnpm build &amp;&amp; pnpm check"><svg aria-hidden="true"><use href="#i-copy"/></svg></button></div>
+        <div class="brand-code"><code>node theme/build.mjs &amp;&amp; node theme/check-fonts.mjs</code><button class="brand-button secondary icon-only sm" type="button" aria-label="Copy verification command" data-copy-text="node theme/build.mjs &amp;&amp; node theme/check-fonts.mjs"><svg aria-hidden="true"><use href="#i-copy"/></svg></button></div>
       </div>
     </div>
   </section>
@@ -1602,7 +1608,7 @@ h2 { font-size: 22px; }
 
       <div class="file-group">
         <span class="brand-display" style="font-size:20px;line-height:34px">Theme</span>
-        <div class="file-list" data-folder="theme" data-files="package.json tokens.json tokens.css tokens.dtcg.json brand.css brand.js icons.svg components.md build.mjs check-brand.mjs"></div>
+        <div class="file-list" data-folder="theme" data-files="tokens.json tokens.css tailwind.css fonts.css brand.css brand.js icons.svg DESIGN.md components.md build.mjs sync-theme.mjs check-brand.mjs"></div>
       </div>
     </div>
   </section>
@@ -1663,7 +1669,7 @@ h2 { font-size: 22px; }
       <button class="brand-cmdk-item" type="button" role="option" aria-selected="false" data-cmdk-scroll="#code-docs-3d" data-keywords="code docs studio agent"><span>Code &amp; Docs</span><span class="brand-cmdk-meta">#code-docs-3d</span></button>
       <button class="brand-cmdk-item" type="button" role="option" aria-selected="false" data-cmdk-scroll="#chuyen-dong" data-keywords="motion fluted glass ticker blur ring"><span>Motion &amp; Interaction</span><span class="brand-cmdk-meta">#chuyen-dong</span></button>
       <button class="brand-cmdk-item" type="button" role="option" aria-selected="false" data-cmdk-scroll="#cach-dung" data-keywords="usage rules guardrails agent contract"><span>Usage &amp; Agent Guardrails</span><span class="brand-cmdk-meta">#cach-dung</span></button>
-      <button class="brand-cmdk-item" type="button" role="option" aria-selected="false" data-cmdk-scroll="#chu" data-keywords="typography inter neo-grotesque fonts"><span>Typography (Inter Neo-Grotesque)</span><span class="brand-cmdk-meta">#chu</span></button>
+      <button class="brand-cmdk-item" type="button" role="option" aria-selected="false" data-cmdk-scroll="#chu" data-keywords="typography pawl sans mono fonts"><span>Typography (Pawl Sans &amp; Mono)</span><span class="brand-cmdk-meta">#chu</span></button>
       <div class="brand-cmdk-group">Actions</div>
       <button class="brand-cmdk-item" type="button" role="option" aria-selected="false" data-cmdk-click="#theme-toggle" data-toast="Toggled color theme" data-keywords="dark light theme appearance"><span>Toggle Light / Dark theme</span><span class="brand-cmdk-meta">Theme</span></button>
       <button class="brand-cmdk-item" type="button" role="option" aria-selected="false" data-cmdk-click="[data-drawer-open='demo-drawer']" data-keywords="drawer sheet inspector"><span>Open Inspector Sheet</span><span class="brand-cmdk-meta">Drawer</span></button>
@@ -1743,10 +1749,10 @@ const SYNTAX_SWATCH_TOKENS = [
   { name: "Function", cssVar: "--syn-fn" },
   { name: "Number", cssVar: "--syn-number" },
   { name: "Property", cssVar: "--syn-prop" },
-  { name: "Chart Series X", cssVar: "--axis-x" },
-  { name: "Chart Series Y", cssVar: "--axis-y" },
-  { name: "Chart Series Z", cssVar: "--axis-z" },
-  { name: "Highlight", cssVar: "--viewport-select" },
+  { name: "Series A", cssVar: "--bad" },
+  { name: "Series B", cssVar: "--ok" },
+  { name: "Series C", cssVar: "--info" },
+  { name: "Highlight", cssVar: "--molten" },
 ];
 function renderDynamicSwatches(containerId, list) {
   const host = document.getElementById(containerId);
@@ -2159,16 +2165,13 @@ const BRAND_ICONS = [
   { id: "i-eye", label: "eye", group: "ui" },
   { id: "i-trash", label: "trash", group: "ui" },
   { id: "i-plus", label: "plus", group: "ui" },
-  { id: "i-spark", label: "spark", group: "3d" },
-  { id: "i-cube", label: "cube", group: "3d" },
-  { id: "i-camera", label: "camera", group: "3d" },
-  { id: "i-gizmo", label: "gizmo", group: "3d" },
-  { id: "i-wireframe", label: "wireframe", group: "3d" },
+  { id: "i-spark", label: "spark", group: "media" },
+  { id: "i-cube", label: "cube", group: "media" },
+  { id: "i-camera", label: "camera", group: "media" },
   { id: "i-glaze", label: "lens", group: "media" },
-  { id: "i-keyframe", label: "keyframe", group: "3d" },
-  { id: "i-sun-light", label: "sun-light", group: "3d" },
-  { id: "i-viewport", label: "viewport", group: "3d" },
-  { id: "i-code", label: "code", group: "3d" },
+  { id: "i-keyframe", label: "keyframe", group: "media" },
+  { id: "i-sun-light", label: "sun-light", group: "media" },
+  { id: "i-code", label: "code", group: "media" },
 ];
 
 const iconGridHost = document.getElementById("icon-grid");

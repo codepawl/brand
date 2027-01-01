@@ -13,8 +13,10 @@ const tokens = JSON.parse(readFileSync(resolve(themeFolder, 'tokens.json'), 'utf
 function loadPlaywright() {
   const home = os.homedir();
   const candidates = [
+    resolve(brandFolder, '..', 'projects', 'loupe'),
     resolve(brandFolder, '..', 'projects', 'codepawl', 'codepawl-web'),
     resolve(brandFolder, '..', 'codepawl', 'codepawl-web'),
+    join(home, 'Documents', 'projects', 'loupe'),
     join(home, 'Documents', 'projects', 'codepawl', 'codepawl-web'),
     join(home, 'Documents', 'codepawl', 'codepawl-web'),
   ];
@@ -41,28 +43,48 @@ function readMonoSvg(name) {
 
 const { chromium } = loadPlaywright();
 const codepawlSvg = readMonoSvg('codepawl');
-const dreamyBannerPath = resolve(themeFolder, 'img', 'pure-geo-liquid-lens.webp');
-const dreamyBannerData = existsSync(dreamyBannerPath)
-  ? `data:image/webp;base64,${readFileSync(dreamyBannerPath).toString('base64')}`
+const bannerBackdropPath = resolve(themeFolder, 'img', 'hero-wave-stipple-light.webp');
+const bannerBackdropData = existsSync(bannerBackdropPath)
+  ? `data:image/webp;base64,${readFileSync(bannerBackdropPath).toString('base64')}`
   : '';
 
 const lightCanvas = tokens.theme.light.bg;
 const lightInk = tokens.theme.light.fg;
 const darkCanvas = tokens.theme.dark.bg;
 const darkInk = tokens.theme.dark.fg;
-const wordmarkWeight = tokens.type.wordmarkWeight ?? 600;
+const wordmarkWeight = tokens.type.wordmarkWeight ?? 700;
+const displayTracking = tokens.type.displayTracking ?? '-0.025em';
 const lockupScale = tokens.shape['mark-lockup-scale'] ?? 0.92;
-const fontsUrl = tokens.type.fontsUrl;
+
+function buildInlineFontCss() {
+  const weights = [
+    ['PawlSans-Regular-core.woff2', 400],
+    ['PawlSans-SemiBold-core.woff2', 600],
+    ['PawlSans-Bold-core.woff2', 700],
+  ];
+  return weights
+    .map(([file, weight]) => {
+      const fontPath = resolve(themeFolder, 'fonts', file);
+      if (!existsSync(fontPath)) return '';
+      const b64 = readFileSync(fontPath).toString('base64');
+      return `@font-face { font-family: "Pawl Sans"; font-weight: ${weight}; font-style: normal; src: url("data:font/woff2;base64,${b64}") format("woff2"); }`;
+    })
+    .filter(Boolean)
+    .join('\n');
+}
+
+const inlineFontCss = buildInlineFontCss();
 
 mkdirSync(resolve(brandFolder, 'CodePawl', 'x'), { recursive: true });
 mkdirSync(resolve(brandFolder, 'CodePawl', 'linkedin'), { recursive: true });
 mkdirSync(resolve(brandFolder, 'CodePawl', 'youtube'), { recursive: true });
 
+const launchArgs = ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--disable-audio-output'];
 let browser;
 try {
-  browser = await chromium.launch();
+  browser = await chromium.launch({ args: launchArgs });
 } catch {
-  browser = await chromium.launch({ channel: 'chrome' });
+  browser = await chromium.launch({ channel: 'chrome', args: launchArgs });
 }
 try {
   async function renderMarkup({ width, height, html, outputPath, omitBackground = false }) {
@@ -86,42 +108,42 @@ try {
     const markSize = Math.round(fontSize * lockupScale);
     const gap = Math.round(fontSize * 0.24);
     return `<!doctype html><html><head>
-      <link rel="stylesheet" href="${fontsUrl}">
       <style>
+        ${inlineFontCss}
         body { margin:0; width:${width}px; height:${height}px; display:grid; place-items:center; background:${background}; color:${color}; }
         .lockup { display:inline-flex; align-items:center; gap:${gap}px; }
         .mark { width:${markSize}px; height:${markSize}px; flex:none; }
-        .word { font-family:${tokens.type.wordmark}; font-weight:${wordmarkWeight}; font-size:${fontSize}px; letter-spacing:-0.035em; line-height:1; text-transform:lowercase; }
+        .word { font-family:${tokens.type.wordmark}; font-weight:${wordmarkWeight}; font-size:${fontSize}px; letter-spacing:${displayTracking}; line-height:1; text-transform:lowercase; }
       </style>
     </head><body>
       <div class="lockup">${svg.replace('<svg ', '<svg class="mark" ')}<span class="word">${word}</span></div>
     </body></html>`;
   }
 
-  // The glass ribbon sits on the right, so the lockup moves left by shiftPercent of the width to keep clear of it.
+  // Uses the active monochrome stipple backdrop when present, falling back to flat lightCanvas.
   function dreamyBannerDoc(svg, word, width, height, fontSize, shiftPercent = -16) {
     const markSize = Math.round(fontSize * lockupScale);
     const gap = Math.round(fontSize * 0.24);
     const veilCenter = 50 + shiftPercent;
+    const backdropCss = bannerBackdropData
+      ? `background:url("${bannerBackdropData}") 100% 62% / cover no-repeat; transform:scale(1.08); transform-origin:100% 62%;`
+      : `background:${lightCanvas};`;
     return `<!doctype html><html><head>
-      <link rel="stylesheet" href="${fontsUrl}">
       <style>
+        ${inlineFontCss}
         * { box-sizing:border-box; }
         body {
           margin:0; width:${width}px; height:${height}px; position:relative; overflow:hidden;
           display:grid; place-items:center; background:${lightCanvas}; color:${lightInk};
         }
-        .backdrop {
-          position:absolute; inset:0; background:url("${dreamyBannerData}") 100% 62% / cover no-repeat;
-          transform:scale(1.15); transform-origin:100% 62%;
-        }
+        .backdrop { position:absolute; inset:0; ${backdropCss} }
         .veil {
           position:absolute; inset:0;
-          background:radial-gradient(ellipse 38% 60% at ${veilCenter}% 50%, rgba(255,255,255,0.72), rgba(255,255,255,0) 100%);
+          background:radial-gradient(ellipse 38% 60% at ${veilCenter}% 50%, rgba(250,250,250,0.82), rgba(250,250,250,0) 100%);
         }
         .lockup { position:relative; z-index:1; transform:translateX(${shiftPercent}vw); display:inline-flex; align-items:center; gap:${gap}px; }
         .mark { width:${markSize}px; height:${markSize}px; flex:none; }
-        .word { font-family:${tokens.type.wordmark}; font-weight:${wordmarkWeight}; font-size:${fontSize}px; letter-spacing:-0.035em; line-height:1; text-transform:lowercase; }
+        .word { font-family:${tokens.type.wordmark}; font-weight:${wordmarkWeight}; font-size:${fontSize}px; letter-spacing:${displayTracking}; line-height:1; text-transform:lowercase; }
       </style>
     </head><body>
       <div class="backdrop"></div>

@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// Syncs exported brand assets and @codepawlhq/theme files into any consumer repository.
+// Syncs exported local brand assets and theme files into any consumer repository.
 // Usage:
-//   codepawl-theme [sync] [--check] [--dir <path>] [--manifest <file>]
-//   codepawl-theme [--check] --target codepawl-web --dir <worktree-path>
-import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+//   node ~/Documents/brand/theme/sync-theme.mjs [sync] [--check] [--dir <path>] [--manifest <file>]
+//   node ~/Documents/brand/theme/sync-theme.mjs [--check] --target codepawl-web --dir <worktree-path>
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, extname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -36,11 +36,20 @@ const TARGET_MAPS = {
     ['theme/img/hero-wave-stipple-light.webp', 'public/assets/covers/hero-wave-stipple-light.webp'],
     ['theme/tokens.json', 'src/theme/tokens.json'],
     ['theme/tokens.css', 'src/theme/tokens.css'],
+    ['theme/tailwind.css', 'src/theme/tailwind.css'],
     ['theme/icons.svg', 'src/theme/icons.svg'],
     ['theme/brand.css', 'src/theme/brand.css'],
     ['theme/brand.js', 'src/theme/brand.js'],
+    ['theme/brand.d.ts', 'src/theme/brand.d.ts'],
     ['theme/site-shell.css', 'src/theme/site-shell.css'],
     ['theme/site-shell.js', 'src/theme/site-shell.js'],
+    ['theme/site-shell.d.ts', 'src/theme/site-shell.d.ts'],
+    ...(existsSync(resolve(themeFolder, 'fonts'))
+      ? readdirSync(resolve(themeFolder, 'fonts'))
+          .filter((name) => name.endsWith('.woff2') || name === 'OFL.txt')
+          .sort()
+          .map((name) => [`theme/fonts/${name}`, `public/assets/fonts/${name}`])
+      : []),
   ],
 };
 

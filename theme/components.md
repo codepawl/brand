@@ -1,14 +1,19 @@
 # CodePawl Brand Kit Component Index
 
-Single shared UI runtime for all CodePawl web apps, docs, and tools (`@codepawlhq/theme`: `tokens.css`, `tokens.json`, `tokens.dtcg.json`, `DESIGN.md`, `brand.css`, `brand.js`, `site-shell.css`, `site-shell.js`, `icons.svg`, and the `codepawl-theme` sync CLI). React 19+ apps pair it with `@codepawlhq/ui`. Import directly instead of building duplicate per-repo dropdowns, dialogs, sliders, syntax blocks, or agent controls.
+Local-only shared UI runtime and token bridge synced into CodePawl web apps, docs, and tools via `node ~/Documents/brand/theme/sync-theme.mjs`. No npm publish required.
 
 ## Quick start
 
+Add a `.brand.json` manifest in the target repo and sync locally:
+
 ```sh
-pnpm add @codepawlhq/theme
-# For React 19+ apps:
-pnpm add @codepawlhq/ui
+node ~/Documents/brand/theme/sync-theme.mjs --dir <repo-or-app>
+node ~/Documents/brand/theme/sync-theme.mjs sync --check --dir <repo-or-app>
 ```
+
+- **React + Tailwind v4 apps (`codepawl-web`):** import vendored `tokens.css` and `tailwind.css`, then copy any needed component from **shadcn/ui** into `src/components/ui/`.
+- **SolidJS + Tailwind v4 apps (`batten`):** import vendored `brand-tokens.css` and `brand-tailwind.css`, then copy any needed component from **Solid UI / `solidcn`** (Kobalte + corvu) into `src/components/ui/`.
+- **Static HTML / docs:** compile with `theme/build.mjs` or import vendored `tokens.css` + `brand.css` + `site-shell.css`, set `class="brand"` on `<body>` (plus `data-theme="light" | "dark"`), and call `initBrandUI()`.
 
 ```html
 <!-- Static HTML compiled with theme/build.mjs -->
@@ -21,8 +26,6 @@ pnpm add @codepawlhq/ui
 </body>
 ```
 
-For bundled apps, import `@codepawlhq/theme/brand.css` (or `@codepawlhq/theme/tokens.css` for tokens only), set `class="brand"` on `<body>` (plus `data-theme="light" | "dark"`), and call `initBrandUI()` from `@codepawlhq/theme/brand.js`. Use a `.brand.json` manifest with `codepawl-theme sync --check` to keep static favicons, marks, and covers in sync.
-
 ## Surfaces & glass
 
 | Primitive | Purpose | Notes |
@@ -34,9 +37,7 @@ For bundled apps, import `@codepawlhq/theme/brand.css` (or `@codepawlhq/theme/to
 | `.brand-glow-surface[data-glow]` | Pointer-tracked optical sheen | `180ms` hover enter, `320ms` calm unhover settle |
 | `.brand-frame` | Media frame (`6px` radius) | Pair with `21:9`, `16:9`, `16:10`, `4:5`, or `1:1` frames |
 | `.brand-empty` | Contextual blank slate | Supports first-use (`primary sm` CTA), zero-search, and `.brand-empty.is-error` retry variants |
-| `.brand-ambient` | Slow living page backdrop | Add to a page root (`body` or the top wrapper) that paints no opaque background of its own. Two fixed `::before` / `::after` layers (`z-index: -1`, `pointer-events: none`, `contain: strict`) cross-fade and drift the five pastel sweeps (`--ambient-blush-peach`, `--ambient-ice-periwinkle`, `--ambient-celadon-mint`, `--ambient-wisteria-lilac`, `--ambient-warm-champagne`, low alpha, deeper in dark). `transform` and `opacity` only, `47s` to `97s` loops, no script. Static under `prefers-reduced-motion`, hidden under `forced-colors` and print. Keep it off dense editor panels and data tables |
-| `.brand-ambient-quiet` | Faint backdrop for long reads | Add beside `.brand-ambient` on docs, legal, changelog and post pages. Sets `--ambient-strength: 22%` (default `60%`) so the field never competes with text |
-| `.brand-scroll` | Slim monochrome scrollbar | Every page gets it globally (`:root` and `*`); the class stays as an alias for the same look |
+| `.brand-scroll` | Slim monochrome scrollbar | Every page gets it globally (`:root` and `*`) |
 
 ## Actions & overlays
 
@@ -134,27 +135,26 @@ For bundled apps, import `@codepawlhq/theme/brand.css` (or `@codepawlhq/theme/to
 | `glass/floating-cap` | `blur <= 18px` | Reserve `.brand-glass` (`14px`) for HUDs, docks, menus, and drawers | Blur reading pages or exceed `18px` |
 | `glass/no-glass-on-glass` | `1 layer + fallback` | Keep floating glass single-layer and honor `prefers-reduced-transparency` | Stack nested `backdrop-filter` panels or drop high-contrast outlines |
 | `surface/no-dividers` | `0 border-y` | Separate rows with gaps, `--surface-2` pills, or `1px` inset rings | Stack `<hr>`, `border-top`, or `border-bottom` dividers |
-| `media/multi-ratio-6px` | `6px corners` | Ship `21:9`, `16:9`, `16:10`, `4:5`, `1:1` real UI/output captures or 1970s editorial covers | Put baked HUD text, borders, or white sidebars inside cover images |
+| `media/multi-ratio-6px` | `6px corners` | Ship `21:9`, `16:9`, `16:10`, `4:5`, `1:1` real UI/output captures | Put baked HUD text, borders, or white sidebars inside cover images |
 | `chrome/monochrome-cta` | `0 raw #hex` | Use monochrome `999px` pills (`--action`) and `tokens.json` vars | Put molten orange or icons inside topbar CTA buttons |
 | `icons/two-tier-mono` | `16 / 24px` | Pair bare `16-20px` indicators and `24-28px` `2px` icons with icon-free topbar buttons | Wrap icons in grey square tiles or stack pill badge clouds |
 | `a11y/focus-trap` | `Tab loop` | Trap Tab focus in dialogs, drawers, and command palettes and restore focus on Escape | Let keyboard focus escape overlays |
 | `layout/container-query` | `<= 380px stack` | Add `@container (max-width: 380px)` on cards, tool rows, and bars | Rely solely on window breakpoints or clip mono lines |
-| `motion/ambient-backdrop` | `<= 3 fields, >= 60s` | Drift and cross-fade low-alpha sweeps with `transform` and `opacity` only, static under reduced motion | Animate colour or blur, run a rAF loop, add noise canvases, or let text lose contrast |
 | `motion/asymmetric-gpu` | `180 / 320ms` | Animate `transform` & `opacity`, cancel rAF on `document.hidden` | Use `transition: all` or skip `prefers-reduced-motion` |
 | `overlay/portal-clamped` | `12px edge pad` | Portal open menus to `body`, anchor to trigger edge, clamp to `clientWidth` | Trap fixed popovers inside blur ancestors or measure closed scaled rects |
 | `agent/approval-gate` | `280ms slot` | Glide `.brand-approval-slot` cleanly when ready and confirm state | Pop unstyled confirm boxes mid-flight |
 | `code/active-line-tint` | `>= 4.5:1 AA` | Highlight focused lines via `--code-active-line` | Dim neighbor context lines below AA contrast |
-| `accent/reserved-tokens` | `X/Y/Z + molten` | Reserve `--axis-x/y/z` for plots/gizmos and `--molten` for product accents | Bleed molten orange into web CTAs or form focus rings |
+| `accent/reserved-tokens` | `molten only` | Keep chrome achromatic and reserve `--molten` for surgical media/data highlights | Bleed molten orange into web CTAs or form focus rings |
 | `copy/no-slop-punctuation` | `clean prose` | Write direct English/Vietnamese prose paired with crisp icons | Emit em/en dashes, middle dots, or semicolons |
 
 ## Shared icon sprite (`icons.svg`)
 
-- Exported from `@codepawlhq/theme/icons.svg` and injected into HTML templates with `<!--brand:icons-->` right after `<!--brand:sprite-->`.
-- All 32 symbols share a `24x24` grid with `2px` round-cap / round-join monochrome geometry (`currentColor` inherits parent contrast automatically).
+- Vendored locally from `theme/icons.svg` and injected into HTML templates with `<!--brand:icons-->` right after `<!--brand:sprite-->`.
+- All 29 symbols share a `24x24` grid with `2px` round-cap / round-join monochrome geometry (`currentColor` inherits parent contrast automatically).
 - Keep standard UI utility actions in Core UI (single MIT-style `2px` baseline) and craft bespoke monochrome geometry for lab tools and hero feature cards.
-- Render any symbol cleanly with `<svg aria-hidden="true"><use href="#i-gizmo"/></svg>` inside `.brand-button.icon-only`, `.brand-empty`, or `.brand-icon-grid` (`.brand-icon-card` + `.brand-icon-name`).
+- Render any symbol cleanly with `<svg aria-hidden="true"><use href="#i-spark"/></svg>` inside `.brand-button.icon-only`, `.brand-empty`, or `.brand-icon-grid` (`.brand-icon-card` + `.brand-icon-name`).
 - **Core UI (22)**: `i-check`, `i-cross`, `i-warn`, `i-info`, `i-search`, `i-x`, `i-tick`, `i-chevron`, `i-arrow-up`, `i-copy`, `i-down`, `i-upload`, `i-retry`, `i-play`, `i-stop`, `i-sliders`, `i-layers`, `i-lock`, `i-thumb-up`, `i-eye`, `i-trash`, `i-plus`.
-- **Media, Canvas & AI (10)**: `i-spark`, `i-cube`, `i-camera`, `i-gizmo`, `i-wireframe`, `i-glaze`, `i-keyframe`, `i-sun-light`, `i-viewport`, `i-code`.
+- **Media, Canvas & AI (7)**: `i-spark`, `i-cube`, `i-camera`, `i-glaze`, `i-keyframe`, `i-sun-light`, `i-code`.
 
 ## Verification pipeline
 

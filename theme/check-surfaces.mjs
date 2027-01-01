@@ -5,7 +5,7 @@
 // A new site goes into SURFACES the day it ships. Add a host's own extra icons only when the kit has the file.
 // Non-HTML or frozen/retired exclusions (not checked here): accounts.codepawl.com (frozen 503), agent.codepawl.com (deleted),
 // studio.codepawl.com (deleted), build.codepawl.com (retired), try.codepawl.com (retired), radar.codepawl.com (retired),
-// ohsnap.codepawl.com (retired), downloads.codepawl.com (R2 installer CDN), router.codepawl.com (OAuth aud / test string).
+// ohsnap.codepawl.com (retired), pho.codepawl.com (retired), downloads.codepawl.com (R2 installer CDN), router.codepawl.com (OAuth aud / test string).
 import { createHash } from 'node:crypto';
 import dns from 'node:dns';
 import { readFileSync } from 'node:fs';
@@ -19,7 +19,6 @@ const BRAND_ROOT = new URL('../', import.meta.url);
 const SURFACES = [
   { host: 'codepawl.com', brand: 'CodePawl' },
   { host: 'an.codepawl.com', brand: 'CodePawl' },
-  { host: 'pho.codepawl.com', brand: 'CodePawl' },
 ];
 
 function kitFile(brand, suffix) {

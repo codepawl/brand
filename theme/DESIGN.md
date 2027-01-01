@@ -1,19 +1,39 @@
 # CodePawl Design System (DESIGN.md)
 
 Generated from `theme/tokens.json` via `node theme/build.mjs`. Edit `tokens.json`, never this file.
-Applies to `codepawl.com` and `an.codepawl.com`.
+Local-only SSOT synced into `codepawl-web`, `batten`, and new apps via `node theme/sync-theme.mjs`.
 
-## Visual Identity
+## Agent Quick Spec (10-Second Rules)
 
-- **Style**: Light Liquid Glass + Dreamy Pure Geometry + OpenAI Minimalism (locked 2026-12-17)
-- **Chrome**: Flat near-achromatic minimal reading canvases (theme.light / theme.dark), paired with a restrained Light Liquid Glass layer (.brand-glass, 14px blur, 1px specular edge) reserved strictly for floating overlays, HUDs, command bars, popovers, and custom .brand-dropdown / .brand-menu.brand-glass menus. Full monochrome component primitives: 999px pill buttons (primary #181818 light / #ffffff dark, secondary 4%, outline, quiet, danger, glass), hairline inputs/select triggers/switches/sliders, GPU-gliding underline tabs, dashed empty slots, centered-X dialogs, GPU-only origin-aware motion (ease, ease-out, ease-in-out, ease-spring), bare flat monochrome marks, and 2px-stroke rounded monochrome icons. Zero halftone dot backgrounds, zero warm paper #f8f7f1, zero orange web buttons.
-- **Ambient**: Optional .brand-ambient backdrop: two stacked light-field layers of the 5 pastel sweeps (blush-peach, ice-periwinkle, celadon-mint, wisteria-lilac, warm champagne) at low alpha, cross-fading and drifting over about 90 seconds with transform and opacity only, static under reduced motion, hidden under forced colors. Reading canvases stay #ffffff / #111114.
+- **Single style:** Minimal Monochrome Gallery + Floating Glass.
+- **Canvas:** flat `#fafafa` light / `#111114` dark (`--bg`). Quiet secondary fills `--surface-2` (`4%` light / `5%` dark).
+- **Actions:** `999px` monochrome pill CTAs (`--action` `#181818` light / `#ffffff` dark, `--action-fg` inverted).
+- **Reserved accent:** `--molten: #fc9132` strictly for surgical media/data highlights, never buttons or focus rings.
+- **Glass:** `.brand-glass` (`14px` blur) strictly on floating overlays, menus, popovers, and command palettes (never nested, never on reading pages).
+- **Logo:** exact bare `CodePawl/codepawl-mark.svg` Concept A Tri-Pawl mark (`20px` next to `21px` lowercase `codepawl` in `Pawl Sans 700`), zero tiles, shadows, or subtitles.
+- **Never add:** pastel ambient haze, halftone dots, orange chrome, horizontal divider lines, eyebrow kickers, nested card borders, decorative pill chips, em/en dashes, or middle dots.
+
+### Page Archetypes
+
+| Archetype | Layout & density | Key tokens / primitives |
+| --- | --- | --- |
+| **Landing** (`codepawl.com`) | Flat canvas, `64px` icon-free topbar, calm hero + `999px` pill CTA, max 3 to 5 sections, quiet footer | `--bg`, `--surface-2`, `--action`, `--radius-pill`, `--radius-media` |
+| **Docs & Blog** | Centered prose (`623-660px`, `17px/28px`), wide `<figure>` media, syntax-highlighted code (`--code-bg`) | `--code-bg`, `--syn-*`, `--code-active-line`, `--font-mono` |
+| **Tool & App** (`batten`, `loupe`) | Working canvas fills 70%+ of viewport, compact `8px` controls (`36px` height), floating glass overlays | `tailwind.css` shadcn / `solidcn` bridge, `.brand-glass`, `--radius-control` |
+| **Experiment** | Focused single-column showcase, real live artifact + concise notes, zero marketing fluff | `--font-display`, `--font-mono`, real outputs |
+
+### Component Stack Routing (Local-Only, Zero npm Publish)
+
+- **React + Tailwind v4 apps:** copy any needed component directly from **shadcn/ui** into `src/components/ui/`, styled automatically via vendored `tailwind.css`.
+- **SolidJS + Tailwind v4 apps (`batten`):** copy any needed component from **Solid UI / `solidcn`** (Kobalte + corvu) into `src/components/ui/`, styled automatically via vendored `tailwind.css`.
+- **Static HTML / docs:** vendor `tokens.css` + `brand.css` + `site-shell.css`.
+- **Sync command:** `node ~/Documents/brand/theme/sync-theme.mjs --dir <repo-or-app>` (copies files into the target repo so CI/Cloudflare builds never depend on external paths or npm).
 
 ## Palette & Theme Tokens
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `white` | `#ffffff` | Primary light page canvas, dark-mode ink, primary button text on light |
+| `white` | `#ffffff` | Elevated light card surface, dark-mode ink, primary button text on light |
 | `paper` | `#ffffff` | Alias of pure white canvas for legacy surfaces and light icon tiles |
 | `ink` | `#0d0d0d` | Primary light-mode text, 2px monochrome icons, dark-mode primary button ink |
 | `ink-dark` | `#111114` | Primary dark page canvas (#111114) |
@@ -22,15 +42,15 @@ Applies to `codepawl.com` and `an.codepawl.com`.
 | `shadow` | `#181818` | Dark mark shade on light |
 | `shadow-on-dark` | `#1c1c20` | Dark mark shade on dark |
 | `face-shadow` | `#d4d4d8` | Soft neutral shade inside marks |
-| `molten` | `#fc9132` | Reserved strictly for media/data highlight glow, never web chrome or buttons |
+| `molten` | `#fc9132` | Reserved strictly for surgical media/data highlight markers, never web chrome or buttons |
 | `molten-deep` | `#df5829` | Reserved strictly for media/data highlight accents, never web chrome |
-| `molten-glow` | `#ffb25e` | Motion peak inside media/data glow only |
+| `molten-glow` | `#ffb25e` | Motion peak inside media/data highlight only |
 
 ### Light & Dark Semantic Roles
 
 | CSS Variable | Light | Dark |
 | --- | --- | --- |
-| `--bg` | `#ffffff` | `#111114` |
+| `--bg` | `#fafafa` | `#111114` |
 | `--surface` | `#ffffff` | `#18181c` |
 | `--surface-2` | `rgba(13, 13, 13, 0.04)` | `rgba(255, 255, 255, 0.05)` |
 | `--surface-hover` | `rgba(13, 13, 13, 0.06)` | `rgba(255, 255, 255, 0.09)` |
@@ -52,14 +72,13 @@ Applies to `codepawl.com` and `an.codepawl.com`.
 | `--info` | `#1d63b8` | `#6cb2ff` |
 | `--code-bg` | `#f6f6f8` | `#17161a` |
 | `--code-active-line` | `rgba(13, 13, 13, 0.05)` | `rgba(255, 255, 255, 0.06)` |
-| `--viewport-select` | `#fc9132` | `#fc9132` |
 
 ## Typography, Shape, Layout & Motion
 
-- **Wordmark font**: `"Plus Jakarta Sans", system-ui, sans-serif` (weight `600`, logos only)
-- **Display & UI font**: `"Inter", system-ui, sans-serif` (display weight `500`, tracking `-0.032em`)
-- **Mono font**: `"JetBrains Mono", ui-monospace, monospace`
-- **Fonts URL**: `https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Plus+Jakarta+Sans:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap`
+- **Wordmark font**: `"Pawl Sans", "Sarasa UI SC", "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans", "Microsoft YaHei UI", "Malgun Gothic", system-ui, sans-serif` (weight `700`, logos only)
+- **Display & UI font**: `"Pawl Sans", "Sarasa UI SC", "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans", "Microsoft YaHei UI", "Malgun Gothic", system-ui, sans-serif` (display weight `600`, tracking `-0.025em`)
+- **Mono font**: `"Pawl Mono", "Sarasa Mono SC", "Noto Sans Mono CJK SC", "MS Gothic", ui-monospace, monospace`
+- **Fonts URL**: `./theme/fonts.css`
 - **Spacing scale**: `4px`, `8px`, `12px`, `16px`, `24px`, `32px`, `48px`, `72px`
 - `--nav-container`: `min(1200px, calc(100% - 48px))`
 
@@ -102,40 +121,31 @@ Applies to `codepawl.com` and `an.codepawl.com`.
 - `--ease-in-out`: `cubic-bezier(0.77, 0, 0.175, 1)`
 - `--ease-spring`: `cubic-bezier(0.34, 1.24, 0.64, 1)`
 
-## Marks & Media Surfaces
+## Marks & Media
 
-- **Concept**: Concept A monochrome geometric (CodePawl Tri-Pawl aperture), rendered bare without square dark tiles or drop shadows. Never cartoon eyes, paw prints, ratchets, gears, or cogs.
-- **Lockup scale**: 1:1 with wordmark letter height (0.92em in .brand-lockup, 19-20px in navbars next to 21-22px lowercase Plus Jakarta Sans).
+- **Concept**: Concept A monochrome geometric (CodePawl Tri-Pawl aperture), rendered bare without square dark tiles or drop shadows. Never paw prints, gears, or cogs.
+- **Lockup scale**: 1:1 with wordmark letter height (0.92em in .brand-lockup, 19-20px in navbars next to 21-22px lowercase Pawl Sans).
 - **Subtitles**: Never place role subtitles under or beside logos.
 - **Media corner radius**: `6px`
-- **Product showcases**: Real product screenshots and minimal diagrams across multi-ratio surfaces (21:9 banners, 16:9 heroes and video cards, 16:10 viewports, and 1:1 galleries, zero baked HUD overlays).
-- **Editorial covers & banners**: Unified 1970s ink-and-watercolor editorial illustrations on warm cream paper for all new products, portfolio case studies, and blog/update covers. Aim for a softly faded, aged vintage print feel with muted contrast, sparse minimal linework, and a high-signal visual metaphor that clearly communicates what the product or post actually does. Generate with gemini-nano-banana-3 (3:2 at 2K, center-cropped to 1280x800 WebP q=90 method=6) using theme/img/editorial-1970s-ref.jpg as multimodal input. Shape-only prompts describing one centered iconic object on a plain surface with generous quiet margins for both 16:10 and 1:1 crops (no extra props/domes, no painting-style adjectives, full bleed, strictly no text, mastheads, borders, or white sidebars). Deduplicate covers per topic, render crisp static img elements (no live shader overlays or style switchers), and use gentle 650ms cubic-bezier(0.22, 1, 0.36, 1) hover motion.
-- **Post grid layout**: OpenAI News 3-column square-cover grid (repeat(3, minmax(0, 1fr)) desktop, 2 tablet, 1 mobile) for post feeds, complemented by 16:10 portfolio/featured cards and 1:1 square crops, left-aligned Inter 500 title, and quiet Category + Date line.
+- **Product showcases**: Real product screenshots, live tool outputs, and clean diagrams across multi-ratio surfaces (21:9, 16:9, 16:10, 1:1) with zero baked HUD overlays.
+- **Post grid layout**: Clean 3-column square-cover grid (repeat(3, minmax(0, 1fr)) desktop, 2 tablet, 1 mobile) for feeds, left-aligned Pawl Sans 600 title, and quiet Category + Date line.
 
 | Mark | Source File | ViewBox |
 | --- | --- | --- |
 | `codepawl` | `CodePawl/codepawl-mark.svg` | `0 0 64 64` |
 
-## Reusable Runtime & Agent Contract
+## Generated Files & Verification
 
-- `@codepawlhq/theme`: published npm package exposing `tokens.css`, `tokens.json`, `tokens.dtcg.json`, `brand.css`, `brand.js`, `site-shell.css`, `site-shell.js`, `icons.svg`, `DESIGN.md`, `components.md`, `assets/*`, and the `codepawl-theme` sync CLI.
-- `@codepawlhq/ui`: typed React 19+ component library built on `@codepawlhq/theme`.
-- `theme/tokens.json`: canonical source of truth for palette, type, shape, motion, marks, and art direction.
-- `theme/tokens.css`: token-only CSS custom properties export generated by `build.mjs`.
-- `theme/tokens.dtcg.json`: W3C DTCG 2025.10 export generated by `build.mjs`.
-- `theme/brand.css` & `theme/brand.js`: shared component styles and runtime (`initBrandUI()`).
-- `theme/components.md`: component index, agent decision contract, and quantitative bounds.
-- `theme/icons.svg`: shared `24x24` `2px`-stroke monochrome icon sprite (`<!--brand:icons-->`).
-
-## Hard Slop Bans & Verification
-
-- No decorative `rounded-full` pill badge chips, status dots, or grey square icon tiles.
-- No `<hr>` dividers, eyebrow labels above headings, colored left-border callouts, or card-in-card stacked borders.
-- No `backdrop-filter: blur(>18px)` full-page glass cards or glass-on-glass stacking.
-- No orange web CTAs or focus rings (molten orange is reserved strictly for media/data highlight accents).
-- No em dashes, en dashes, middle dots, or semicolons in UI and editorial prose.
+- `theme/tokens.json`: canonical SSOT.
+- `theme/tokens.css`: framework-agnostic CSS custom properties.
+- `theme/tailwind.css`: Tailwind v4 `@theme inline` bridge mapping standard shadcn/ui and `solidcn` variables (`--background`, `--foreground`, `--card`, `--popover`, `--primary`, `--secondary`, `--muted`, `--accent`, `--destructive`, `--border`, `--input`, `--ring`, `--radius`) straight to CodePawl tokens.
+- `theme/fonts.css` & `theme/fonts/`: self-hosted `Pawl Sans` + `Pawl Mono` v0.2.0 (`core`/`sym` WOFF2s, SIL OFL 1.1).
+- `theme/brand.css` & `theme/brand.js`: shared vanilla CSS primitives and runtime (`initBrandUI()`).
+- `theme/site-shell.css` & `theme/site-shell.js`: shared topbar and page shell.
+- `theme/icons.svg`: shared `24x24` `2px`-stroke monochrome icon sprite.
 
 ```sh
 node theme/build.mjs
 node theme/check-brand.mjs brandkit.html theme/brand.js theme/icons.svg CodePawl
+house-lint --only ui brandkit.html theme/brand.css
 ```
