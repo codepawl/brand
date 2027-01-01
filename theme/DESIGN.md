@@ -12,6 +12,9 @@ Local-only SSOT synced into `codepawl-web`, `batten`, and new apps via `node the
 - **Glass:** `.brand-glass` (`14px` blur) strictly on floating overlays, menus, popovers, and command palettes (never nested, never on reading pages).
 - **Logo:** exact bare `CodePawl/codepawl-mark.svg` CP-1 one-stroke Posca-marker `cp` doodle mark (`20px` next to `21px` lowercase `codepawl` in `Pawl Sans 700`), zero tiles, shadows, or subtitles.
 - **Blueprint covers:** pure-vector Figma-style `.bp-cover` / `.bp-stage` / `.bp-scene` primitives live in `theme/brand.css` (dot-grid canvas, `--bp-card` fill, `--signal` Proof Red callouts, zero raster glass covers).
+- **Device-relative sizing:** scale gutters, spacing, and headings relatively with `--gutter`, `--section-gap`, `--section-pad`, `--group-gap`, `--prose-max`, `clamp()`, and `@container` so phone, tablet, laptop, and ultrawide each fit naturally.
+- **Syntax-highlighted code:** render multi-line code inside `.brand-code-block` or `.brand-editor` on adaptive `--code-bg` (`#f6f6f8` light / `#17161a` dark) with `--syn-*` WCAG-AA tokens and a quiet language/copy header.
+- **Role-based sections:** give each band one clear job via `.brand-section` / `.brand-section-band` with `>= 2.5x` macro-vs-micro gap instead of cramming mixed roles together.
 - **Never add:** pastel ambient haze, halftone dots, orange chrome, horizontal divider lines, eyebrow kickers, fake corner HUD telemetry, nested card borders, decorative pill chips, em/en dashes, or middle dots.
 
 ### Page Archetypes
@@ -76,6 +79,15 @@ Local-only SSOT synced into `codepawl-web`, `batten`, and new apps via `node the
 | `--info` | `#1d63b8` | `#6cb2ff` |
 | `--code-bg` | `#f6f6f8` | `#17161a` |
 | `--code-active-line` | `rgba(13, 13, 13, 0.05)` | `rgba(255, 255, 255, 0.06)` |
+| `--syn-comment` | `#6e6e77` | `#8a8a96` |
+| `--syn-keyword` | `#9b3b1e` | `#ff8f6b` |
+| `--syn-string` | `#236b43` | `#6ad196` |
+| `--syn-fn` | `#1d5fa8` | `#7ab8ff` |
+| `--syn-number` | `#a85a00` | `#f3b859` |
+| `--syn-prop` | `#4f46a5` | `#c4b5fd` |
+| `--syn-type` | `#0f6b74` | `#5cd3d9` |
+| `--syn-op` | `#5a5a66` | `#b4b4c2` |
+| `--syn-punct` | `#6e6e77` | `#9b9ba8` |
 
 ## Typography, Shape, Layout & Motion
 
@@ -85,6 +97,11 @@ Local-only SSOT synced into `codepawl-web`, `batten`, and new apps via `node the
 - **Fonts URL**: `./theme/fonts.css`
 - **Spacing scale**: `4px`, `8px`, `12px`, `16px`, `24px`, `32px`, `48px`, `72px`
 - `--nav-container`: `min(1200px, calc(100% - 48px))`
+- `--gutter`: `clamp(16px, 4vw, 48px)`
+- `--section-gap`: `clamp(56px, 8vw, 104px)`
+- `--section-pad`: `clamp(40px, 6vw, 80px)`
+- `--group-gap`: `clamp(16px, 2.5vw, 28px)`
+- `--prose-max`: `68ch`
 
 ### Type Scale
 

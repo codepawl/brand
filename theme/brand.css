@@ -31,6 +31,11 @@
   --mark-lockup-scale: 0.92em;
   --navbar-mark-px: 20px;
   --nav-container: min(1200px, calc(100% - 48px));
+  --gutter: clamp(16px, 4vw, 48px);
+  --section-gap: clamp(56px, 8vw, 104px);
+  --section-pad: clamp(40px, 6vw, 80px);
+  --group-gap: clamp(16px, 2.5vw, 28px);
+  --prose-max: 68ch;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -89,6 +94,8 @@
   --syn-fn: #1d5fa8;
   --syn-number: #a85a00;
   --syn-prop: #4f46a5;
+  --syn-type: #0f6b74;
+  --syn-op: #5a5a66;
   --syn-punct: #6e6e77;
   --glow-core: rgba(255, 255, 255, 0.72);
   --glow-warm: rgba(252, 198, 152, 0.24);
@@ -131,6 +138,8 @@
     --syn-fn: #7ab8ff;
     --syn-number: #f3b859;
     --syn-prop: #c4b5fd;
+    --syn-type: #5cd3d9;
+    --syn-op: #b4b4c2;
     --syn-punct: #9b9ba8;
     --glow-core: rgba(255, 255, 255, 0.16);
     --glow-warm: rgba(252, 165, 108, 0.14);
@@ -174,6 +183,8 @@
   --syn-fn: #7ab8ff;
   --syn-number: #f3b859;
   --syn-prop: #c4b5fd;
+  --syn-type: #5cd3d9;
+  --syn-op: #b4b4c2;
   --syn-punct: #9b9ba8;
   --glow-core: rgba(255, 255, 255, 0.16);
   --glow-warm: rgba(252, 165, 108, 0.14);
@@ -215,6 +226,8 @@
   --syn-fn: #1d5fa8;
   --syn-number: #a85a00;
   --syn-prop: #4f46a5;
+  --syn-type: #0f6b74;
+  --syn-op: #5a5a66;
   --syn-punct: #6e6e77;
   --glow-core: rgba(255, 255, 255, 0.72);
   --glow-warm: rgba(252, 198, 152, 0.24);
@@ -1566,7 +1579,52 @@ footer .brand,
 .syn-fn { color: var(--syn-fn); }
 .syn-number { color: var(--syn-number); }
 .syn-prop { color: var(--syn-prop); }
+.syn-type { color: var(--syn-type); }
+.syn-op { color: var(--syn-op); }
 .syn-punct { color: var(--syn-punct); }
+
+/* Reusable readable code block (adaptive light/dark --code-bg, fluid horizontal scroll) */
+.brand-code-block {
+  border-radius: var(--radius-card);
+  background: var(--code-bg);
+  box-shadow: inset 0 0 0 1px var(--line);
+  overflow: hidden;
+  display: grid;
+  min-width: 0;
+  container-type: inline-size;
+}
+.brand-code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px 8px 16px;
+  background: var(--surface-2);
+  font: 500 12px/1.2 var(--font-mono);
+  color: var(--muted);
+}
+.brand-code-pre {
+  margin: 0;
+  padding: 14px 16px;
+  font: 400 13.5px/1.65 var(--font-mono);
+  color: var(--fg);
+  tab-size: 2;
+  overflow-x: auto;
+  min-width: 0;
+}
+
+/* Role-based section spacing and quiet alternating band */
+.brand-section {
+  padding-inline: var(--gutter);
+  margin-block: var(--section-gap);
+  min-width: 0;
+}
+.brand-section-band {
+  padding-block: var(--section-pad);
+  padding-inline: var(--gutter);
+  background: var(--surface-2);
+  min-width: 0;
+}
 
 .brand-editor {
   border-radius: var(--radius-plate);
