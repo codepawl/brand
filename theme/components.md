@@ -144,7 +144,7 @@ node ~/Documents/brand/theme/sync-theme.mjs sync --check --dir <repo-or-app>
 | `overlay/portal-clamped` | `12px edge pad` | Portal open menus to `body`, anchor to trigger edge, clamp to `clientWidth` | Trap fixed popovers inside blur ancestors or measure closed scaled rects |
 | `agent/approval-gate` | `280ms slot` | Glide `.brand-approval-slot` cleanly when ready and confirm state | Pop unstyled confirm boxes mid-flight |
 | `code/active-line-tint` | `>= 4.5:1 AA` | Highlight focused lines via `--code-active-line` | Dim neighbor context lines below AA contrast |
-| `accent/reserved-tokens` | `molten only` | Keep chrome achromatic and reserve `--molten` for surgical media/data highlights | Bleed molten orange into web CTAs or form focus rings |
+| `accent/reserved-tokens` | `proof red` | Keep chrome achromatic and reserve `--signal` Proof Red (`#c83226` / `#f05248`) for surgical media/blueprint/data highlights | Bleed accent color into web CTAs or form focus rings |
 | `copy/no-slop-punctuation` | `clean prose` | Write direct English/Vietnamese prose paired with crisp icons | Emit em/en dashes, middle dots, or semicolons |
 
 ## Shared icon sprite (`icons.svg`)

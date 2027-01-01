@@ -1560,12 +1560,12 @@ h2 { font-size: 22px; }
       </div>
       <div class="usage-rule" data-domain="code">
         <div class="usage-rule-head">
-          <span class="usage-rule-id">accent/molten-glow</span>
-          <span class="brand-chip brand-mono">X/Y/Z + orange</span>
+          <span class="usage-rule-id">accent/proof-red</span>
+          <span class="brand-chip brand-mono">Proof Red</span>
         </div>
         <div class="usage-lines">
-          <div class="usage-line is-do"><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Do:</strong> Keep chrome achromatic and reserve molten highlight strictly for media or data markers.</span></div>
-          <div class="usage-line is-dont"><svg aria-hidden="true"><use href="#i-cross"/></svg><span><strong>Don't:</strong> Bleed molten orange into web CTAs or form focus rings.</span></div>
+          <div class="usage-line is-do"><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Do:</strong> Keep chrome achromatic and reserve Proof Red (<code>--signal</code>) strictly for blueprint datum marks or key data highlights.</span></div>
+          <div class="usage-line is-dont"><svg aria-hidden="true"><use href="#i-cross"/></svg><span><strong>Don't:</strong> Bleed Proof Red into web CTAs or form focus rings.</span></div>
         </div>
       </div>
     </div>
@@ -1724,7 +1724,7 @@ const PALETTE = [
   { name: "Action", hex: "#181818", share: 10 },
   { name: "Dark Surface", hex: "#222226", share: 5 },
   { name: "Neutral Shade", hex: "#d4d4d8", share: 2 },
-  { name: "Molten (glow)", hex: "#fc9132", share: 1 },
+  { name: "Proof Red", hex: "#c83226", share: 1 },
 ];
 const PAIRS = [
   { text: "#0d0d0d", background: "#ffffff" },
@@ -1752,7 +1752,7 @@ const SYNTAX_SWATCH_TOKENS = [
   { name: "Series A", cssVar: "--bad" },
   { name: "Series B", cssVar: "--ok" },
   { name: "Series C", cssVar: "--info" },
-  { name: "Highlight", cssVar: "--molten" },
+  { name: "Signal", cssVar: "--signal" },
 ];
 function renderDynamicSwatches(containerId, list) {
   const host = document.getElementById(containerId);

@@ -42,9 +42,12 @@ Local-only SSOT synced into `codepawl-web`, `batten`, and new apps via `node the
 | `shadow` | `#181818` | Dark mark shade on light |
 | `shadow-on-dark` | `#1c1c20` | Dark mark shade on dark |
 | `face-shadow` | `#d4d4d8` | Soft neutral shade inside marks |
-| `molten` | `#fc9132` | Reserved strictly for surgical media/data highlight markers, never web chrome or buttons |
-| `molten-deep` | `#df5829` | Reserved strictly for media/data highlight accents, never web chrome |
-| `molten-glow` | `#ffb25e` | Motion peak inside media/data highlight only |
+| `proof` | `#c83226` | Proof Red surgical highlight for blueprint datum lines, media markers, and winning chart series (light #c83226, dark #f05248) |
+| `proof-deep` | `#a4241a` | Deep Proof Red for hover/active data emphasis |
+| `proof-bright` | `#f05248` | Dark-mode Proof Red surgical highlight (#f05248) |
+| `molten` | `#c83226` | Legacy alias mapped to Proof Red (#c83226) for older stylesheets |
+| `molten-deep` | `#a4241a` | Legacy alias mapped to Proof Red Deep (#a4241a) |
+| `molten-glow` | `#f05248` | Legacy alias mapped to Proof Red Bright (#f05248) |
 
 ### Light & Dark Semantic Roles
 
@@ -123,7 +126,7 @@ Local-only SSOT synced into `codepawl-web`, `batten`, and new apps via `node the
 
 ## Marks & Media
 
-- **Concept**: Concept A monochrome geometric (CodePawl Tri-Pawl aperture), rendered bare without square dark tiles or drop shadows. Never paw prints, gears, or cogs.
+- **Concept**: Bare monochrome CP-1 one-stroke Posca-marker cp doodle mark, rendered without square dark tiles or drop shadows. Never paw prints, gears, or cogs.
 - **Lockup scale**: 1:1 with wordmark letter height (0.92em in .brand-lockup, 19-20px in navbars next to 21-22px lowercase Pawl Sans).
 - **Subtitles**: Never place role subtitles under or beside logos.
 - **Media corner radius**: `6px`
