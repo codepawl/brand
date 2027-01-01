@@ -14,4 +14,4 @@ jobs:
         with:
           node-version: 24
       - run: node theme/build.mjs
-      - run: git diff --exit-code theme/brandkit.html theme/tokens.css theme/tailwind.css
+      - run: git diff --exit-code brandkit.html theme/tokens.css theme/tailwind.css
