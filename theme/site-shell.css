@@ -1,6 +1,6 @@
 /* Shared cross-site UI/UX shell synced locally from ~/Documents/brand/theme/sync-theme.mjs.
    Single source of truth for cross-document View Transitions, Morphing Liquid Glass topbar,
-   Wave Stipple hero backdrop, and grained closing CTA surface. Zero literal hex colors. */
+   Wave Stipple hero backdrop, and blueprint closing CTA plate. Zero literal hex colors. */
 
 @view-transition {
   navigation: auto;
@@ -25,8 +25,6 @@
   --cp-shell-surface: var(--surface);
   --cp-shell-border: var(--line);
   --cp-shell-shadow: var(--glass-shadow);
-  --cp-shell-glow-warm: var(--glow-warm, color-mix(in srgb, var(--action) 16%, transparent));
-  --cp-shell-glow-cool: var(--glow-cool, color-mix(in srgb, var(--info) 16%, transparent));
   --cp-shell-glass-top: color-mix(in srgb, var(--cp-shell-surface) 66%, transparent);
   --cp-shell-glass-bottom: color-mix(in srgb, var(--cp-shell-bg) 54%, transparent);
   --cp-shell-glass-highlight: color-mix(in srgb, var(--surface) 78%, transparent);
@@ -184,11 +182,14 @@ body:not(:has(#root)):not(.themed) [data-site-header] {
   object-position: center top;
 }
 
-/* Shared atmospheric grained Closing CTA surface */
+/* Shared monochrome Figma blueprint Closing CTA plate */
 .cp-closing-band {
   position: relative;
   overflow: hidden;
-  border-radius: var(--radius-plate, 16px);
+  border-radius: var(--radius-card, 12px);
+  background-color: var(--cp-shell-surface);
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--fg) 10%, transparent) 1px, transparent 1px);
+  background-size: 16px 16px;
   box-shadow: inset 0 0 0 1px var(--cp-shell-border);
 }
 
@@ -198,21 +199,17 @@ body:not(:has(#root)):not(.themed) [data-site-header] {
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  background:
-    radial-gradient(56% 85% at 24% 85%, var(--cp-shell-glow-warm), transparent 72%),
-    radial-gradient(54% 82% at 78% 18%, var(--cp-shell-glow-cool), transparent 72%);
+  background: radial-gradient(ellipse 68% 78% at 50% 50%, var(--cp-shell-surface) 32%, transparent 82%);
 }
 
 .cp-closing-band::after {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: 10px;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.22;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='cg'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23cg)' opacity='0.55'/%3E%3C/svg%3E");
-  background-size: 160px 160px;
-  mix-blend-mode: overlay;
+  border: 1px dashed color-mix(in srgb, var(--fg) 13%, transparent);
+  border-radius: max(0px, calc(var(--radius-card, 12px) - 6px));
 }
 
 .cp-closing-band > * {
